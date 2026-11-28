@@ -1,6 +1,6 @@
 {
   "attribution": "Fantasy data provided by Yahoo Fantasy",
-  "updated": "2026-11-27T20:44:32.998Z",
+  "updated": "2026-11-28T19:36:39.886Z",
   "league": {
     "id": "390478",
     "key": "nfl.l.390478",
@@ -2041,8 +2041,8 @@
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/9fdf07d09c8037a5a200eefa5fd0f5e0ebad2f66a3f84870a5b842142e619b92.png",
             "points": 50.64,
-            "projected": 129.04,
-            "win_probability": 0.5700000000000001
+            "projected": 129.75,
+            "win_probability": 0.58
           },
           {
             "team_key": "470.l.390478.t.2",
@@ -2053,8 +2053,8 @@
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/d11af83255247059bad7fc43a0fa798193928d1e4a62dd8abe5d37b164780f7f.jpg",
             "points": 35.5,
-            "projected": 121.82,
-            "win_probability": 0.42999999999999994
+            "projected": 121.43,
+            "win_probability": 0.42000000000000004
           }
         ]
       },
@@ -2075,8 +2075,8 @@
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/25185453132_cda7cf627a.jpg",
             "points": 108.5,
-            "projected": 128.34,
-            "win_probability": 0.97
+            "projected": 127.99,
+            "win_probability": 0.98
           },
           {
             "team_key": "470.l.390478.t.4",
@@ -2086,9 +2086,9 @@
               "nick"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
-            "points": 59.14,
-            "projected": 114.17,
-            "win_probability": 0.030000000000000027
+            "points": 63.44,
+            "projected": 113.46,
+            "win_probability": 0.020000000000000018
           }
         ]
       },
@@ -2109,8 +2109,8 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 29.5,
-            "projected": 110.35,
-            "win_probability": 0.77
+            "projected": 111.63,
+            "win_probability": 0.8
           },
           {
             "team_key": "470.l.390478.t.6",
@@ -2120,9 +2120,9 @@
               "Eric"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_8_e.png",
-            "points": 25.2,
-            "projected": 116.35,
-            "win_probability": 0.22999999999999998
+            "points": 34,
+            "projected": 117.71,
+            "win_probability": 0.19999999999999996
           }
         ]
       },
@@ -2142,9 +2142,9 @@
               "Benjamin"
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/35978639133_e214fc.jpg",
-            "points": 20.4,
-            "projected": 124.47,
-            "win_probability": 0.25
+            "points": 21.4,
+            "projected": 124.21,
+            "win_probability": 0.31000000000000005
           },
           {
             "team_key": "470.l.390478.t.10",
@@ -2154,9 +2154,9 @@
               "Tom"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_6.png",
-            "points": 33.9,
-            "projected": 129.55,
-            "win_probability": 0.75
+            "points": 36.9,
+            "projected": 129.14,
+            "win_probability": 0.69
           }
         ]
       },
@@ -2177,7 +2177,7 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 18.32,
-            "projected": 113.36,
+            "projected": 113.28,
             "win_probability": 0.07000000000000006
           },
           {
@@ -2189,7 +2189,7 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 76.4,
-            "projected": 122.04,
+            "projected": 121.29,
             "win_probability": 0.9299999999999999
           }
         ]
@@ -8280,12 +8280,6 @@
         "slot": "BN"
       },
       {
-        "name": "Bhayshul Tuten",
-        "team": "Jax",
-        "pos": "RB",
-        "slot": "BN"
-      },
-      {
         "name": "Kaelon Black",
         "team": "SF",
         "pos": "RB",
@@ -8302,6 +8296,12 @@
         "team": "Chi",
         "pos": "RB",
         "slot": "BN"
+      },
+      {
+        "name": "Bhayshul Tuten",
+        "team": "Jax",
+        "pos": "RB",
+        "slot": "IR"
       },
       {
         "name": "De'Zhaun Stribling",
@@ -8710,8 +8710,8 @@
     ],
     "470.l.390478.t.6": [
       {
-        "name": "Brock Purdy",
-        "team": "SF",
+        "name": "Deshaun Watson",
+        "team": "Cle",
         "pos": "QB",
         "slot": "QB"
       },
@@ -8758,6 +8758,12 @@
         "slot": "W/R/T"
       },
       {
+        "name": "Brock Purdy",
+        "team": "SF",
+        "pos": "QB",
+        "slot": "BN"
+      },
+      {
         "name": "Josh Downs",
         "team": "KC",
         "pos": "WR",
@@ -8779,12 +8785,6 @@
         "name": "Josh Jacobs",
         "team": "GB",
         "pos": "RB",
-        "slot": "BN"
-      },
-      {
-        "name": "Deshaun Watson",
-        "team": "Cle",
-        "pos": "QB",
         "slot": "BN"
       },
       {
