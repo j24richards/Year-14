@@ -1,6 +1,6 @@
 {
   "attribution": "Fantasy data provided by Yahoo Fantasy",
-  "updated": "2026-11-30T04:15:49.687Z",
+  "updated": "2026-12-01T01:13:39.888Z",
   "league": {
     "id": "390478",
     "key": "nfl.l.390478",
@@ -2041,7 +2041,7 @@
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/9fdf07d09c8037a5a200eefa5fd0f5e0ebad2f66a3f84870a5b842142e619b92.png",
             "points": 124.54,
-            "projected": 129.29,
+            "projected": 129.35,
             "win_probability": 0.63
           },
           {
@@ -2053,7 +2053,7 @@
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/d11af83255247059bad7fc43a0fa798193928d1e4a62dd8abe5d37b164780f7f.jpg",
             "points": 131.72,
-            "projected": 120.89,
+            "projected": 120.82,
             "win_probability": 0.37
           }
         ]
@@ -2075,7 +2075,7 @@
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/25185453132_cda7cf627a.jpg",
             "points": 188.6,
-            "projected": 128.11,
+            "projected": 128.19,
             "win_probability": 0.99
           },
           {
@@ -2087,7 +2087,7 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 90.04,
-            "projected": 105.25,
+            "projected": 105.29,
             "win_probability": 0.010000000000000009
           }
         ]
@@ -2109,7 +2109,7 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 114.62,
-            "projected": 120.23,
+            "projected": 120.44,
             "win_probability": 0.99
           },
           {
@@ -2121,7 +2121,7 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_8_e.png",
             "points": 64,
-            "projected": 114.36,
+            "projected": 96.29,
             "win_probability": 0.010000000000000009
           }
         ]
@@ -2143,7 +2143,7 @@
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/35978639133_e214fc.jpg",
             "points": 139.74,
-            "projected": 127.91,
+            "projected": 128.11,
             "win_probability": 0.96
           },
           {
@@ -2155,7 +2155,7 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_6.png",
             "points": 130.34,
-            "projected": 120.74,
+            "projected": 120.78,
             "win_probability": 0.040000000000000036
           }
         ]
@@ -2177,7 +2177,7 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 91.32,
-            "projected": 119.41,
+            "projected": 109.46,
             "win_probability": 0
           },
           {
@@ -2189,7 +2189,7 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 143.24,
-            "projected": 120.58,
+            "projected": 120.65,
             "win_probability": 1
           }
         ]
@@ -2197,6 +2197,31 @@
     ]
   },
   "transactions": [
+    {
+      "id": 309,
+      "type": "add/drop",
+      "status": "successful",
+      "timestamp": 1796086039,
+      "date": "2026-12-01T00:47:19.000Z",
+      "players": [
+        {
+          "name": "Buccaneers",
+          "team": "TB",
+          "pos": "DEF",
+          "action": "add",
+          "from": "freeagents",
+          "to": "470.l.390478.t.1"
+        },
+        {
+          "name": "Kaelon Black",
+          "team": "SF",
+          "pos": "RB",
+          "action": "drop",
+          "from": "470.l.390478.t.1",
+          "to": "waivers"
+        }
+      ]
+    },
     {
       "id": 308,
       "type": "add",
@@ -4484,7 +4509,7 @@
       "players": [
         {
           "name": "Dameon Pierce",
-          "team": "Phi",
+          "team": "Chi",
           "pos": "RB",
           "action": "drop",
           "from": "470.l.390478.t.2",
@@ -5368,7 +5393,7 @@
       "players": [
         {
           "name": "Dameon Pierce",
-          "team": "Phi",
+          "team": "Chi",
           "pos": "RB",
           "action": "add",
           "from": "freeagents",
@@ -8308,12 +8333,6 @@
         "slot": "BN"
       },
       {
-        "name": "Kaelon Black",
-        "team": "SF",
-        "pos": "RB",
-        "slot": "BN"
-      },
-      {
         "name": "Quinshon Judkins",
         "team": "Cle",
         "pos": "RB",
@@ -8354,6 +8373,12 @@
         "team": "Cin",
         "pos": "DEF",
         "slot": "DEF"
+      },
+      {
+        "name": "Buccaneers",
+        "team": "TB",
+        "pos": "DEF",
+        "slot": "BN"
       }
     ],
     "470.l.390478.t.5": [
