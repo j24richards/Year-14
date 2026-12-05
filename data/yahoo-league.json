@@ -1,6 +1,6 @@
 {
   "attribution": "Fantasy data provided by Yahoo Fantasy",
-  "updated": "2026-12-04T20:23:25.288Z",
+  "updated": "2026-12-05T19:56:18.212Z",
   "league": {
     "id": "390478",
     "key": "nfl.l.390478",
@@ -2213,7 +2213,7 @@
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/9fdf07d09c8037a5a200eefa5fd0f5e0ebad2f66a3f84870a5b842142e619b92.png",
             "points": 12,
-            "projected": 128.72,
+            "projected": 127.86,
             "win_probability": 0.54
           },
           {
@@ -2225,7 +2225,7 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_6.png",
             "points": 0,
-            "projected": 121.63,
+            "projected": 121.37,
             "win_probability": 0.45999999999999996
           }
         ]
@@ -2247,8 +2247,8 @@
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/d11af83255247059bad7fc43a0fa798193928d1e4a62dd8abe5d37b164780f7f.jpg",
             "points": 2,
-            "projected": 115.87,
-            "win_probability": 0.4
+            "projected": 116.42,
+            "win_probability": 0.41000000000000003
           },
           {
             "team_key": "470.l.390478.t.9",
@@ -2259,8 +2259,8 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 0,
-            "projected": 117.3,
-            "win_probability": 0.6
+            "projected": 116.8,
+            "win_probability": 0.59
           }
         ]
       },
@@ -2281,8 +2281,8 @@
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/25185453132_cda7cf627a.jpg",
             "points": 32.7,
-            "projected": 124.18,
-            "win_probability": 0.5700000000000001
+            "projected": 125.13,
+            "win_probability": 0.58
           },
           {
             "team_key": "470.l.390478.t.7",
@@ -2293,8 +2293,8 @@
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/35978639133_e214fc.jpg",
             "points": 0,
-            "projected": 116.26,
-            "win_probability": 0.42999999999999994
+            "projected": 115.62,
+            "win_probability": 0.42000000000000004
           }
         ]
       },
@@ -2315,8 +2315,8 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 4.9,
-            "projected": 107.06,
-            "win_probability": 0.31000000000000005
+            "projected": 98.14,
+            "win_probability": 0.22999999999999998
           },
           {
             "team_key": "470.l.390478.t.5",
@@ -2327,8 +2327,8 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 0,
-            "projected": 124.34,
-            "win_probability": 0.69
+            "projected": 125.79,
+            "win_probability": 0.77
           }
         ]
       },
@@ -2349,8 +2349,8 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_8_e.png",
             "points": 7.2,
-            "projected": 71.65,
-            "win_probability": 0.20999999999999996
+            "projected": 112.96,
+            "win_probability": 0.67
           },
           {
             "team_key": "470.l.390478.t.8",
@@ -2361,14 +2361,81 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 0,
-            "projected": 98.58,
-            "win_probability": 0.79
+            "projected": 93.08,
+            "win_probability": 0.32999999999999996
           }
         ]
       }
     ]
   },
   "transactions": [
+    {
+      "id": 331,
+      "type": "add/drop",
+      "status": "successful",
+      "timestamp": 1796480219,
+      "date": "2026-12-05T14:16:59.000Z",
+      "players": [
+        {
+          "name": "Dalton Schultz",
+          "team": "Hou",
+          "pos": "TE",
+          "action": "add",
+          "from": "freeagents",
+          "to": "470.l.390478.t.6"
+        },
+        {
+          "name": "Xavier Hutchinson",
+          "team": "Hou",
+          "pos": "WR",
+          "action": "drop",
+          "from": "470.l.390478.t.6",
+          "to": "waivers"
+        }
+      ]
+    },
+    {
+      "id": 330,
+      "type": "add/drop",
+      "status": "successful",
+      "timestamp": 1796461373,
+      "date": "2026-12-05T09:02:53.000Z",
+      "players": [
+        {
+          "name": "Dalton Kincaid",
+          "team": "Buf",
+          "pos": "TE",
+          "action": "add",
+          "from": "waivers",
+          "to": "470.l.390478.t.5"
+        },
+        {
+          "name": "Dallas Goedert",
+          "team": "Phi",
+          "pos": "TE",
+          "action": "drop",
+          "from": "470.l.390478.t.5",
+          "to": "waivers"
+        }
+      ]
+    },
+    {
+      "id": 329,
+      "type": "add",
+      "status": "successful",
+      "timestamp": 1796422266,
+      "date": "2026-12-04T22:11:06.000Z",
+      "players": [
+        {
+          "name": "Kyle Pitts Sr.",
+          "team": "Atl",
+          "pos": "TE",
+          "action": "add",
+          "from": "freeagents",
+          "to": "470.l.390478.t.5"
+        }
+      ]
+    },
     {
       "id": 328,
       "type": "add/drop",
@@ -8449,8 +8516,8 @@
         "slot": "RB"
       },
       {
-        "name": "Chuba Hubbard",
-        "team": "Car",
+        "name": "Zach Charbonnet",
+        "team": "Sea",
         "pos": "RB",
         "slot": "RB"
       },
@@ -8485,8 +8552,8 @@
         "slot": "W/R/T"
       },
       {
-        "name": "Zach Charbonnet",
-        "team": "Sea",
+        "name": "Chuba Hubbard",
+        "team": "Car",
         "pos": "RB",
         "slot": "BN"
       },
@@ -8975,8 +9042,8 @@
         "slot": "WR"
       },
       {
-        "name": "Juwan Johnson",
-        "team": "NO",
+        "name": "Kyle Pitts Sr.",
+        "team": "Atl",
         "pos": "TE",
         "slot": "TE"
       },
@@ -8987,15 +9054,15 @@
         "slot": "W/R/T"
       },
       {
-        "name": "Bryce Young",
-        "team": "Car",
-        "pos": "QB",
+        "name": "Juwan Johnson",
+        "team": "NO",
+        "pos": "TE",
         "slot": "BN"
       },
       {
-        "name": "Dallas Goedert",
-        "team": "Phi",
-        "pos": "TE",
+        "name": "Bryce Young",
+        "team": "Car",
+        "pos": "QB",
         "slot": "BN"
       },
       {
@@ -9008,6 +9075,12 @@
         "name": "Parker Washington",
         "team": "Jax",
         "pos": "WR",
+        "slot": "BN"
+      },
+      {
+        "name": "Dalton Kincaid",
+        "team": "Buf",
+        "pos": "TE",
         "slot": "BN"
       },
       {
@@ -9325,6 +9398,12 @@
     ],
     "470.l.390478.t.6": [
       {
+        "name": "Brock Purdy",
+        "team": "SF",
+        "pos": "QB",
+        "slot": "QB"
+      },
+      {
         "name": "Jonah Coleman",
         "team": "Den",
         "pos": "RB",
@@ -9355,21 +9434,27 @@
         "slot": "WR"
       },
       {
+        "name": "Dalton Schultz",
+        "team": "Hou",
+        "pos": "TE",
+        "slot": "TE"
+      },
+      {
+        "name": "Josh Jacobs",
+        "team": "GB",
+        "pos": "RB",
+        "slot": "W/R/T"
+      },
+      {
         "name": "Brenton Strange",
         "team": "Jax",
         "pos": "TE",
-        "slot": "TE"
+        "slot": "BN"
       },
       {
         "name": "Breece Hall",
         "team": "NYJ",
         "pos": "RB",
-        "slot": "BN"
-      },
-      {
-        "name": "Brock Purdy",
-        "team": "SF",
-        "pos": "QB",
         "slot": "BN"
       },
       {
@@ -9381,18 +9466,6 @@
       {
         "name": "Braelon Allen",
         "team": "NYJ",
-        "pos": "RB",
-        "slot": "BN"
-      },
-      {
-        "name": "Xavier Hutchinson",
-        "team": "Hou",
-        "pos": "WR",
-        "slot": "BN"
-      },
-      {
-        "name": "Josh Jacobs",
-        "team": "GB",
         "pos": "RB",
         "slot": "BN"
       },
@@ -9412,7 +9485,7 @@
         "name": "Drew Stevens",
         "team": "Was",
         "pos": "K",
-        "slot": "BN"
+        "slot": "K"
       },
       {
         "name": "Texans",
