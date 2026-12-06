@@ -1,6 +1,6 @@
 {
   "attribution": "Fantasy data provided by Yahoo Fantasy",
-  "updated": "2026-12-06T22:15:04.052Z",
+  "updated": "2026-12-06T22:23:07.969Z",
   "league": {
     "id": "390478",
     "key": "nfl.l.390478",
@@ -2212,9 +2212,9 @@
               "Jimmie Legs"
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/9fdf07d09c8037a5a200eefa5fd0f5e0ebad2f66a3f84870a5b842142e619b92.png",
-            "points": 97.44,
+            "points": 100.44,
             "projected": 127.58,
-            "win_probability": 0.5
+            "win_probability": 0.52
           },
           {
             "team_key": "470.l.390478.t.10",
@@ -2226,7 +2226,7 @@
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_6.png",
             "points": 81.8,
             "projected": 120.45,
-            "win_probability": 0.5
+            "win_probability": 0.48
           }
         ]
       },
@@ -2246,7 +2246,7 @@
               "Stephen"
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/d11af83255247059bad7fc43a0fa798193928d1e4a62dd8abe5d37b164780f7f.jpg",
-            "points": 65.56,
+            "points": 66.56,
             "projected": 116.34,
             "win_probability": 0.06000000000000005
           },
@@ -2258,7 +2258,7 @@
               "Rick"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
-            "points": 78.06,
+            "points": 79.96,
             "projected": 117.83,
             "win_probability": 0.94
           }
@@ -2282,7 +2282,7 @@
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/25185453132_cda7cf627a.jpg",
             "points": 82.3,
             "projected": 126.93,
-            "win_probability": 0.43999999999999995
+            "win_probability": 0.41000000000000003
           },
           {
             "team_key": "470.l.390478.t.7",
@@ -2292,9 +2292,9 @@
               "Benjamin"
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/35978639133_e214fc.jpg",
-            "points": 75.2,
+            "points": 77.7,
             "projected": 116.63,
-            "win_probability": 0.56
+            "win_probability": 0.59
           }
         ]
       },
@@ -2316,7 +2316,7 @@
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 48.1,
             "projected": 106.7,
-            "win_probability": 0.09000000000000008
+            "win_probability": 0.07000000000000006
           },
           {
             "team_key": "470.l.390478.t.5",
@@ -2326,9 +2326,9 @@
               "CJD"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
-            "points": 103.6,
+            "points": 107.7,
             "projected": 126.36,
-            "win_probability": 0.9099999999999999
+            "win_probability": 0.9299999999999999
           }
         ]
       },
@@ -2348,7 +2348,7 @@
               "Eric"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_8_e.png",
-            "points": 87.32,
+            "points": 87.52,
             "projected": 114.35,
             "win_probability": 0.79
           },
@@ -2360,7 +2360,7 @@
               "MIke"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
-            "points": 89.92,
+            "points": 90.92,
             "projected": 113.36,
             "win_probability": 0.20999999999999996
           }
