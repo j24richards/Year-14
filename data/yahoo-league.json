@@ -1,6 +1,6 @@
 {
   "attribution": "Fantasy data provided by Yahoo Fantasy",
-  "updated": "2026-12-06T22:31:11.449Z",
+  "updated": "2026-12-06T22:39:14.516Z",
   "league": {
     "id": "390478",
     "key": "nfl.l.390478",
@@ -2212,9 +2212,9 @@
               "Jimmie Legs"
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/9fdf07d09c8037a5a200eefa5fd0f5e0ebad2f66a3f84870a5b842142e619b92.png",
-            "points": 102.34,
+            "points": 101.34,
             "projected": 127.58,
-            "win_probability": 0.54
+            "win_probability": 0.53
           },
           {
             "team_key": "470.l.390478.t.10",
@@ -2226,7 +2226,7 @@
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_6.png",
             "points": 81.8,
             "projected": 120.45,
-            "win_probability": 0.45999999999999996
+            "win_probability": 0.47
           }
         ]
       },
@@ -2246,7 +2246,7 @@
               "Stephen"
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/d11af83255247059bad7fc43a0fa798193928d1e4a62dd8abe5d37b164780f7f.jpg",
-            "points": 66.56,
+            "points": 66.96,
             "projected": 116.34,
             "win_probability": 0.06000000000000005
           },
@@ -2258,7 +2258,7 @@
               "Rick"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
-            "points": 79.96,
+            "points": 80.26,
             "projected": 117.82,
             "win_probability": 0.94
           }
@@ -2280,9 +2280,9 @@
               "Joe Tardif"
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/25185453132_cda7cf627a.jpg",
-            "points": 82.3,
+            "points": 85.2,
             "projected": 126.93,
-            "win_probability": 0.4
+            "win_probability": 0.47
           },
           {
             "team_key": "470.l.390478.t.7",
@@ -2292,9 +2292,9 @@
               "Benjamin"
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/35978639133_e214fc.jpg",
-            "points": 79.7,
+            "points": 79.8,
             "projected": 116.63,
-            "win_probability": 0.6
+            "win_probability": 0.53
           }
         ]
       },
