@@ -1,6 +1,6 @@
 {
   "attribution": "Fantasy data provided by Yahoo Fantasy",
-  "updated": "2026-12-07T02:25:47.343Z",
+  "updated": "2026-12-07T02:29:48.756Z",
   "league": {
     "id": "390478",
     "key": "nfl.l.390478",
@@ -2258,7 +2258,7 @@
               "Rick"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
-            "points": 97.66,
+            "points": 98.46,
             "projected": 117.81,
             "win_probability": 0.99
           }
@@ -2292,7 +2292,7 @@
               "Benjamin"
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/35978639133_e214fc.jpg",
-            "points": 129.76,
+            "points": 129.88,
             "projected": 116.62,
             "win_probability": 0.95
           }
