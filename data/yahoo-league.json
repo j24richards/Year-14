@@ -1,6 +1,6 @@
 {
   "attribution": "Fantasy data provided by Yahoo Fantasy",
-  "updated": "2026-12-07T03:28:33.397Z",
+  "updated": "2026-12-07T03:38:00.634Z",
   "league": {
     "id": "390478",
     "key": "nfl.l.390478",
@@ -2214,7 +2214,7 @@
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/9fdf07d09c8037a5a200eefa5fd0f5e0ebad2f66a3f84870a5b842142e619b92.png",
             "points": 115.58,
             "projected": 127.58,
-            "win_probability": 0.54
+            "win_probability": 0.55
           },
           {
             "team_key": "470.l.390478.t.10",
@@ -2224,9 +2224,9 @@
               "Tom"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_6.png",
-            "points": 100.6,
+            "points": 101,
             "projected": 120.47,
-            "win_probability": 0.45999999999999996
+            "win_probability": 0.44999999999999996
           }
         ]
       },
@@ -2292,7 +2292,7 @@
               "Benjamin"
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/35978639133_e214fc.jpg",
-            "points": 136.62,
+            "points": 137.22,
             "projected": 116.62,
             "win_probability": 0.96
           }
@@ -2326,7 +2326,7 @@
               "CJD"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
-            "points": 130.1,
+            "points": 131.1,
             "projected": 126.37,
             "win_probability": 0.98
           }
@@ -2348,9 +2348,9 @@
               "Eric"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_8_e.png",
-            "points": 104.82,
+            "points": 105.82,
             "projected": 114.36,
-            "win_probability": 0.94
+            "win_probability": 0.95
           },
           {
             "team_key": "470.l.390478.t.8",
@@ -2362,7 +2362,7 @@
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 98.12,
             "projected": 113.36,
-            "win_probability": 0.06000000000000005
+            "win_probability": 0.050000000000000044
           }
         ]
       }
