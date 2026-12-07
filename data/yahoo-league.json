@@ -1,6 +1,6 @@
 {
   "attribution": "Fantasy data provided by Yahoo Fantasy",
-  "updated": "2026-12-07T03:13:41.327Z",
+  "updated": "2026-12-07T03:17:46.062Z",
   "league": {
     "id": "390478",
     "key": "nfl.l.390478",
@@ -2214,7 +2214,7 @@
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/9fdf07d09c8037a5a200eefa5fd0f5e0ebad2f66a3f84870a5b842142e619b92.png",
             "points": 115.58,
             "projected": 127.58,
-            "win_probability": 0.54
+            "win_probability": 0.53
           },
           {
             "team_key": "470.l.390478.t.10",
@@ -2224,9 +2224,9 @@
               "Tom"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_6.png",
-            "points": 99.3,
+            "points": 100.6,
             "projected": 120.47,
-            "win_probability": 0.45999999999999996
+            "win_probability": 0.47
           }
         ]
       },
@@ -2316,7 +2316,7 @@
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 58.9,
             "projected": 106.72,
-            "win_probability": 0.030000000000000027
+            "win_probability": 0.020000000000000018
           },
           {
             "team_key": "470.l.390478.t.5",
@@ -2328,7 +2328,7 @@
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 130.1,
             "projected": 126.37,
-            "win_probability": 0.97
+            "win_probability": 0.98
           }
         ]
       },
