@@ -1,6 +1,6 @@
 {
   "attribution": "Fantasy data provided by Yahoo Fantasy",
-  "updated": "2026-12-08T01:23:45.140Z",
+  "updated": "2026-12-08T10:49:22.785Z",
   "league": {
     "id": "390478",
     "key": "nfl.l.390478",
@@ -8,7 +8,7 @@
     "season": "2026",
     "num_teams": 10,
     "scoring_type": "head",
-    "current_week": 13,
+    "current_week": 14,
     "start_week": 1,
     "end_week": 17,
     "playoff_start_week": 15,
@@ -20,23 +20,6 @@
   },
   "standings": [
     {
-      "team_key": "470.l.390478.t.3",
-      "team_id": 3,
-      "name": "Tradition",
-      "managers": [
-        "Joe Tardif"
-      ],
-      "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/25185453132_cda7cf627a.jpg",
-      "points": 1699.82,
-      "rank": 1,
-      "wins": 8,
-      "losses": 4,
-      "ties": 0,
-      "pct": 0.667,
-      "points_for": 1699.82,
-      "points_against": 1423.3600000000001
-    },
-    {
       "team_key": "470.l.390478.t.9",
       "team_id": 9,
       "name": "Terry Glenn",
@@ -44,14 +27,31 @@
         "Rick"
       ],
       "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
-      "points": 1591.74,
-      "rank": 2,
-      "wins": 8,
+      "points": 1694.2,
+      "rank": 1,
+      "wins": 9,
       "losses": 4,
       "ties": 0,
-      "pct": 0.667,
-      "points_for": 1591.74,
-      "points_against": 1469.48
+      "pct": 0.692,
+      "points_for": 1694.2,
+      "points_against": 1538.74
+    },
+    {
+      "team_key": "470.l.390478.t.3",
+      "team_id": 3,
+      "name": "Tradition",
+      "managers": [
+        "Joe Tardif"
+      ],
+      "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/25185453132_cda7cf627a.jpg",
+      "points": 1822.82,
+      "rank": 2,
+      "wins": 8,
+      "losses": 5,
+      "ties": 0,
+      "pct": 0.615,
+      "points_for": 1822.82,
+      "points_against": 1560.5800000000002
     },
     {
       "team_key": "470.l.390478.t.10",
@@ -61,31 +61,14 @@
         "Tom"
       ],
       "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_6.png",
-      "points": 1541.94,
+      "points": 1657.72,
       "rank": 3,
       "wins": 7,
-      "losses": 5,
+      "losses": 6,
       "ties": 0,
-      "pct": 0.583,
-      "points_for": 1541.94,
-      "points_against": 1380.26
-    },
-    {
-      "team_key": "470.l.390478.t.4",
-      "team_id": 4,
-      "name": "Huge Ditka",
-      "managers": [
-        "nick"
-      ],
-      "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
-      "points": 1308.3,
-      "rank": 4,
-      "wins": 7,
-      "losses": 5,
-      "ties": 0,
-      "pct": 0.583,
-      "points_for": 1308.3,
-      "points_against": 1552.3799999999997
+      "pct": 0.538,
+      "points_for": 1657.72,
+      "points_against": 1500.04
     },
     {
       "team_key": "470.l.390478.t.1",
@@ -95,14 +78,14 @@
         "Jimmie Legs"
       ],
       "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/9fdf07d09c8037a5a200eefa5fd0f5e0ebad2f66a3f84870a5b842142e619b92.png",
-      "points": 1505.3,
-      "rank": 5,
-      "wins": 6,
+      "points": 1625.08,
+      "rank": 4,
+      "wins": 7,
       "losses": 6,
       "ties": 0,
-      "pct": 0.5,
-      "points_for": 1505.3,
-      "points_against": 1479.2
+      "pct": 0.538,
+      "points_for": 1625.08,
+      "points_against": 1594.98
     },
     {
       "team_key": "470.l.390478.t.5",
@@ -112,31 +95,31 @@
         "CJD"
       ],
       "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
-      "points": 1448.7,
-      "rank": 6,
-      "wins": 6,
+      "points": 1579.8,
+      "rank": 5,
+      "wins": 7,
       "losses": 6,
       "ties": 0,
-      "pct": 0.5,
-      "points_for": 1448.7,
-      "points_against": 1358.14
+      "pct": 0.538,
+      "points_for": 1579.8,
+      "points_against": 1445.2600000000002
     },
     {
-      "team_key": "470.l.390478.t.2",
-      "team_id": 2,
-      "name": "To Infinity And Bijan",
+      "team_key": "470.l.390478.t.4",
+      "team_id": 4,
+      "name": "Huge Ditka",
       "managers": [
-        "Stephen"
+        "nick"
       ],
-      "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/d11af83255247059bad7fc43a0fa798193928d1e4a62dd8abe5d37b164780f7f.jpg",
-      "points": 1400.54,
-      "rank": 7,
-      "wins": 6,
+      "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
+      "points": 1395.42,
+      "rank": 6,
+      "wins": 7,
       "losses": 6,
       "ties": 0,
-      "pct": 0.5,
-      "points_for": 1400.54,
-      "points_against": 1420.3799999999997
+      "pct": 0.538,
+      "points_for": 1395.42,
+      "points_against": 1683.4799999999996
     },
     {
       "team_key": "470.l.390478.t.7",
@@ -146,31 +129,31 @@
         "Benjamin"
       ],
       "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/35978639133_e214fc.jpg",
-      "points": 1472.14,
-      "rank": 8,
-      "wins": 5,
+      "points": 1609.36,
+      "rank": 7,
+      "wins": 6,
       "losses": 7,
       "ties": 0,
-      "pct": 0.417,
-      "points_for": 1472.14,
-      "points_against": 1518.38
+      "pct": 0.462,
+      "points_for": 1609.36,
+      "points_against": 1641.38
     },
     {
-      "team_key": "470.l.390478.t.8",
-      "team_id": 8,
-      "name": "Run CMC",
+      "team_key": "470.l.390478.t.2",
+      "team_id": 2,
+      "name": "To Infinity And Bijan",
       "managers": [
-        "MIke"
+        "Stephen"
       ],
-      "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
-      "points": 1221.28,
-      "rank": 9,
-      "wins": 4,
-      "losses": 8,
+      "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/d11af83255247059bad7fc43a0fa798193928d1e4a62dd8abe5d37b164780f7f.jpg",
+      "points": 1469.8,
+      "rank": 8,
+      "wins": 6,
+      "losses": 7,
       "ties": 0,
-      "pct": 0.333,
-      "points_for": 1221.28,
-      "points_against": 1351.88
+      "pct": 0.462,
+      "points_for": 1469.8,
+      "points_against": 1522.8399999999997
     },
     {
       "team_key": "470.l.390478.t.6",
@@ -180,14 +163,31 @@
         "Eric"
       ],
       "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_8_e.png",
-      "points": 1209.74,
-      "rank": 10,
-      "wins": 3,
+      "points": 1321.36,
+      "rank": 9,
+      "wins": 4,
       "losses": 9,
       "ties": 0,
-      "pct": 0.25,
-      "points_for": 1209.74,
-      "points_against": 1446.0400000000002
+      "pct": 0.308,
+      "points_for": 1321.36,
+      "points_against": 1544.1600000000003
+    },
+    {
+      "team_key": "470.l.390478.t.8",
+      "team_id": 8,
+      "name": "Run CMC",
+      "managers": [
+        "MIke"
+      ],
+      "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
+      "points": 1319.4,
+      "rank": 10,
+      "wins": 4,
+      "losses": 9,
+      "ties": 0,
+      "pct": 0.308,
+      "points_for": 1319.4,
+      "points_against": 1463.5
     }
   ],
   "scores": {
@@ -2363,6 +2363,178 @@
             "points": 98.12,
             "projected": 112.96,
             "win_probability": 0.030000000000000027
+          }
+        ]
+      }
+    ],
+    "14": [
+      {
+        "week": 14,
+        "status": "midevent",
+        "is_playoffs": false,
+        "is_consolation": false,
+        "is_tied": false,
+        "winner_team_key": null,
+        "teams": [
+          {
+            "team_key": "470.l.390478.t.1",
+            "team_id": 1,
+            "name": "Leeroy Judkins",
+            "managers": [
+              "Jimmie Legs"
+            ],
+            "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/9fdf07d09c8037a5a200eefa5fd0f5e0ebad2f66a3f84870a5b842142e619b92.png",
+            "points": 0,
+            "projected": 105.81,
+            "win_probability": 0.4
+          },
+          {
+            "team_key": "470.l.390478.t.9",
+            "team_id": 9,
+            "name": "Terry Glenn",
+            "managers": [
+              "Rick"
+            ],
+            "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
+            "points": 0,
+            "projected": 116.91,
+            "win_probability": 0.6
+          }
+        ]
+      },
+      {
+        "week": 14,
+        "status": "midevent",
+        "is_playoffs": false,
+        "is_consolation": false,
+        "is_tied": false,
+        "winner_team_key": null,
+        "teams": [
+          {
+            "team_key": "470.l.390478.t.2",
+            "team_id": 2,
+            "name": "To Infinity And Bijan",
+            "managers": [
+              "Stephen"
+            ],
+            "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/d11af83255247059bad7fc43a0fa798193928d1e4a62dd8abe5d37b164780f7f.jpg",
+            "points": 0,
+            "projected": 104.93,
+            "win_probability": 0.56
+          },
+          {
+            "team_key": "470.l.390478.t.6",
+            "team_id": 6,
+            "name": "My Ball Zach Ertz",
+            "managers": [
+              "Eric"
+            ],
+            "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_8_e.png",
+            "points": 0,
+            "projected": 98.93,
+            "win_probability": 0.43999999999999995
+          }
+        ]
+      },
+      {
+        "week": 14,
+        "status": "midevent",
+        "is_playoffs": false,
+        "is_consolation": false,
+        "is_tied": false,
+        "winner_team_key": null,
+        "teams": [
+          {
+            "team_key": "470.l.390478.t.3",
+            "team_id": 3,
+            "name": "Tradition",
+            "managers": [
+              "Joe Tardif"
+            ],
+            "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/25185453132_cda7cf627a.jpg",
+            "points": 0,
+            "projected": 126.59,
+            "win_probability": 0.69
+          },
+          {
+            "team_key": "470.l.390478.t.10",
+            "team_id": 10,
+            "name": "White Pool Covers",
+            "managers": [
+              "Tom"
+            ],
+            "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_6.png",
+            "points": 0,
+            "projected": 103.6,
+            "win_probability": 0.31000000000000005
+          }
+        ]
+      },
+      {
+        "week": 14,
+        "status": "midevent",
+        "is_playoffs": false,
+        "is_consolation": false,
+        "is_tied": false,
+        "winner_team_key": null,
+        "teams": [
+          {
+            "team_key": "470.l.390478.t.4",
+            "team_id": 4,
+            "name": "Huge Ditka",
+            "managers": [
+              "nick"
+            ],
+            "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
+            "points": 0,
+            "projected": 85.48,
+            "win_probability": 0.31000000000000005
+          },
+          {
+            "team_key": "470.l.390478.t.8",
+            "team_id": 8,
+            "name": "Run CMC",
+            "managers": [
+              "MIke"
+            ],
+            "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
+            "points": 0,
+            "projected": 103.19,
+            "win_probability": 0.69
+          }
+        ]
+      },
+      {
+        "week": 14,
+        "status": "midevent",
+        "is_playoffs": false,
+        "is_consolation": false,
+        "is_tied": false,
+        "winner_team_key": null,
+        "teams": [
+          {
+            "team_key": "470.l.390478.t.5",
+            "team_id": 5,
+            "name": "Jimmy Jones' Cutlets",
+            "managers": [
+              "CJD"
+            ],
+            "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
+            "points": 0,
+            "projected": 112.95,
+            "win_probability": 0.49
+          },
+          {
+            "team_key": "470.l.390478.t.7",
+            "team_id": 7,
+            "name": "Prestige Worldwide",
+            "managers": [
+              "Benjamin"
+            ],
+            "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/35978639133_e214fc.jpg",
+            "points": 0,
+            "projected": 114.2,
+            "win_probability": 0.51
           }
         ]
       }
