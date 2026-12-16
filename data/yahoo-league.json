@@ -1,6 +1,6 @@
 {
   "attribution": "Fantasy data provided by Yahoo Fantasy",
-  "updated": "2026-12-15T19:26:26.783Z",
+  "updated": "2026-12-16T04:03:23.410Z",
   "league": {
     "id": "390478",
     "key": "nfl.l.390478",
@@ -2557,7 +2557,7 @@
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/9fdf07d09c8037a5a200eefa5fd0f5e0ebad2f66a3f84870a5b842142e619b92.png",
             "points": 0,
-            "projected": 132.72,
+            "projected": 133.6,
             "win_probability": 0.5700000000000001
           },
           {
@@ -2569,7 +2569,7 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 0,
-            "projected": 124.13,
+            "projected": 124.72,
             "win_probability": 0.42999999999999994
           }
         ]
@@ -2591,7 +2591,7 @@
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/d11af83255247059bad7fc43a0fa798193928d1e4a62dd8abe5d37b164780f7f.jpg",
             "points": 0,
-            "projected": 112.75,
+            "projected": 113.2,
             "win_probability": 0.38
           },
           {
@@ -2603,7 +2603,7 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_6.png",
             "points": 0,
-            "projected": 126.5,
+            "projected": 127.17,
             "win_probability": 0.62
           }
         ]
@@ -2611,6 +2611,23 @@
     ]
   },
   "transactions": [
+    {
+      "id": 352,
+      "type": "drop",
+      "status": "successful",
+      "timestamp": 1797358213,
+      "date": "2026-12-15T18:10:13.000Z",
+      "players": [
+        {
+          "name": "Eli Raridon",
+          "team": "NE",
+          "pos": "TE",
+          "action": "drop",
+          "from": "470.l.390478.t.1",
+          "to": "waivers"
+        }
+      ]
+    },
     {
       "id": 351,
       "type": "add/drop",
@@ -9486,8 +9503,8 @@
         "slot": "RB"
       },
       {
-        "name": "Kyle Monangai",
-        "team": "Chi",
+        "name": "Bhayshul Tuten",
+        "team": "Jax",
         "pos": "RB",
         "slot": "RB"
       },
@@ -9498,14 +9515,14 @@
         "slot": "WR"
       },
       {
-        "name": "Emeka Egbuka",
-        "team": "TB",
+        "name": "Jaxon Smith-Njigba",
+        "team": "Sea",
         "pos": "WR",
         "slot": "WR"
       },
       {
-        "name": "Jaxon Smith-Njigba",
-        "team": "Sea",
+        "name": "Jordyn Tyson",
+        "team": "NO",
         "pos": "WR",
         "slot": "WR"
       },
@@ -9522,19 +9539,19 @@
         "slot": "W/R/T"
       },
       {
-        "name": "Devaughn Vele",
-        "team": "NO",
+        "name": "Emeka Egbuka",
+        "team": "TB",
         "pos": "WR",
         "slot": "BN"
       },
       {
-        "name": "Eli Raridon",
-        "team": "NE",
-        "pos": "TE",
+        "name": "Kyle Monangai",
+        "team": "Chi",
+        "pos": "RB",
         "slot": "BN"
       },
       {
-        "name": "Jordyn Tyson",
+        "name": "Devaughn Vele",
         "team": "NO",
         "pos": "WR",
         "slot": "BN"
@@ -9546,16 +9563,10 @@
         "slot": "BN"
       },
       {
-        "name": "Bhayshul Tuten",
-        "team": "Jax",
-        "pos": "RB",
-        "slot": "BN"
-      },
-      {
         "name": "Quinshon Judkins",
         "team": "Cle",
         "pos": "RB",
-        "slot": "IR"
+        "slot": "BN"
       },
       {
         "name": "De'Zhaun Stribling",
@@ -9700,12 +9711,6 @@
         "slot": "RB"
       },
       {
-        "name": "Jameson Williams",
-        "team": "Det",
-        "pos": "WR",
-        "slot": "WR"
-      },
-      {
         "name": "Chris Olave",
         "team": "NO",
         "pos": "WR",
@@ -9718,8 +9723,14 @@
         "slot": "WR"
       },
       {
-        "name": "Hunter Henry",
-        "team": "NE",
+        "name": "Jaylen Waddle",
+        "team": "Den",
+        "pos": "WR",
+        "slot": "WR"
+      },
+      {
+        "name": "Tyler Warren",
+        "team": "Ind",
         "pos": "TE",
         "slot": "TE"
       },
@@ -9730,15 +9741,15 @@
         "slot": "W/R/T"
       },
       {
-        "name": "Tyler Warren",
-        "team": "Ind",
-        "pos": "TE",
+        "name": "Jameson Williams",
+        "team": "Det",
+        "pos": "WR",
         "slot": "BN"
       },
       {
-        "name": "Jaylen Waddle",
-        "team": "Den",
-        "pos": "WR",
+        "name": "Hunter Henry",
+        "team": "NE",
+        "pos": "TE",
         "slot": "BN"
       },
       {
