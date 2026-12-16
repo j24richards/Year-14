@@ -1,6 +1,6 @@
 {
   "attribution": "Fantasy data provided by Yahoo Fantasy",
-  "updated": "2026-12-16T05:38:07.903Z",
+  "updated": "2026-12-16T20:49:54.447Z",
   "league": {
     "id": "390478",
     "key": "nfl.l.390478",
@@ -2557,8 +2557,8 @@
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/9fdf07d09c8037a5a200eefa5fd0f5e0ebad2f66a3f84870a5b842142e619b92.png",
             "points": 0,
-            "projected": 133.61,
-            "win_probability": 0.5700000000000001
+            "projected": 139.44,
+            "win_probability": 0.74
           },
           {
             "team_key": "470.l.390478.t.5",
@@ -2569,8 +2569,8 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 0,
-            "projected": 124.94,
-            "win_probability": 0.42999999999999994
+            "projected": 107.82,
+            "win_probability": 0.26
           }
         ]
       },
@@ -2591,8 +2591,8 @@
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/d11af83255247059bad7fc43a0fa798193928d1e4a62dd8abe5d37b164780f7f.jpg",
             "points": 0,
-            "projected": 113.32,
-            "win_probability": 0.38
+            "projected": 113.42,
+            "win_probability": 0.42999999999999994
           },
           {
             "team_key": "470.l.390478.t.10",
@@ -2603,14 +2603,266 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_6.png",
             "points": 0,
-            "projected": 127.17,
-            "win_probability": 0.62
+            "projected": 121.79,
+            "win_probability": 0.5700000000000001
           }
         ]
       }
     ]
   },
   "transactions": [
+    {
+      "id": 365,
+      "type": "add",
+      "status": "successful",
+      "timestamp": 1797435227,
+      "date": "2026-12-16T15:33:47.000Z",
+      "players": [
+        {
+          "name": "Kenny Gainwell",
+          "team": "TB",
+          "pos": "RB",
+          "action": "add",
+          "from": "freeagents",
+          "to": "470.l.390478.t.1"
+        }
+      ]
+    },
+    {
+      "id": 364,
+      "type": "add",
+      "status": "successful",
+      "timestamp": 1797422911,
+      "date": "2026-12-16T12:08:31.000Z",
+      "players": [
+        {
+          "name": "Bo Nix",
+          "team": "Den",
+          "pos": "QB",
+          "action": "add",
+          "from": "freeagents",
+          "to": "470.l.390478.t.2"
+        }
+      ]
+    },
+    {
+      "id": 363,
+      "type": "add",
+      "status": "successful",
+      "timestamp": 1797415482,
+      "date": "2026-12-16T10:04:42.000Z",
+      "players": [
+        {
+          "name": "Tank Dell",
+          "team": "Hou",
+          "pos": "WR",
+          "action": "add",
+          "from": "freeagents",
+          "to": "470.l.390478.t.4"
+        }
+      ]
+    },
+    {
+      "id": 362,
+      "type": "add",
+      "status": "successful",
+      "timestamp": 1797415413,
+      "date": "2026-12-16T10:03:33.000Z",
+      "players": [
+        {
+          "name": "Jonathon Brooks",
+          "team": "Car",
+          "pos": "RB",
+          "action": "add",
+          "from": "freeagents",
+          "to": "470.l.390478.t.4"
+        }
+      ]
+    },
+    {
+      "id": 361,
+      "type": "drop",
+      "status": "successful",
+      "timestamp": 1797415343,
+      "date": "2026-12-16T10:02:23.000Z",
+      "players": [
+        {
+          "name": "Joe Milton",
+          "team": "Phi",
+          "pos": "QB",
+          "action": "drop",
+          "from": "470.l.390478.t.4",
+          "to": "waivers"
+        }
+      ]
+    },
+    {
+      "id": 360,
+      "type": "drop",
+      "status": "successful",
+      "timestamp": 1797415332,
+      "date": "2026-12-16T10:02:12.000Z",
+      "players": [
+        {
+          "name": "Sione Vaki",
+          "team": "Det",
+          "pos": "RB",
+          "action": "drop",
+          "from": "470.l.390478.t.4",
+          "to": "waivers"
+        }
+      ]
+    },
+    {
+      "id": 358,
+      "type": "add/drop",
+      "status": "successful",
+      "timestamp": 1797412857,
+      "date": "2026-12-16T09:20:57.000Z",
+      "players": [
+        {
+          "name": "Kaelon Black",
+          "team": "SF",
+          "pos": "RB",
+          "action": "add",
+          "from": "waivers",
+          "to": "470.l.390478.t.6"
+        },
+        {
+          "name": "Texans",
+          "team": "Hou",
+          "pos": "DEF",
+          "action": "drop",
+          "from": "470.l.390478.t.6",
+          "to": "waivers"
+        }
+      ]
+    },
+    {
+      "id": 357,
+      "type": "add/drop",
+      "status": "successful",
+      "timestamp": 1797412857,
+      "date": "2026-12-16T09:20:57.000Z",
+      "players": [
+        {
+          "name": "Chiefs",
+          "team": "KC",
+          "pos": "DEF",
+          "action": "add",
+          "from": "waivers",
+          "to": "470.l.390478.t.10"
+        },
+        {
+          "name": "Eagles",
+          "team": "Phi",
+          "pos": "DEF",
+          "action": "drop",
+          "from": "470.l.390478.t.10",
+          "to": "waivers"
+        }
+      ]
+    },
+    {
+      "id": 356,
+      "type": "add/drop",
+      "status": "successful",
+      "timestamp": 1797412857,
+      "date": "2026-12-16T09:20:57.000Z",
+      "players": [
+        {
+          "name": "Ted Hurst III",
+          "team": "TB",
+          "pos": "WR",
+          "action": "add",
+          "from": "waivers",
+          "to": "470.l.390478.t.6"
+        },
+        {
+          "name": "Konata Mumpfield",
+          "team": "LAR",
+          "pos": "WR",
+          "action": "drop",
+          "from": "470.l.390478.t.6",
+          "to": "waivers"
+        }
+      ]
+    },
+    {
+      "id": 355,
+      "type": "add/drop",
+      "status": "successful",
+      "timestamp": 1797412857,
+      "date": "2026-12-16T09:20:57.000Z",
+      "players": [
+        {
+          "name": "Matthew Stafford",
+          "team": "LAR",
+          "pos": "QB",
+          "action": "add",
+          "from": "waivers",
+          "to": "470.l.390478.t.10"
+        },
+        {
+          "name": "Tucker Kraft",
+          "team": "GB",
+          "pos": "TE",
+          "action": "drop",
+          "from": "470.l.390478.t.10",
+          "to": "waivers"
+        }
+      ]
+    },
+    {
+      "id": 354,
+      "type": "add/drop",
+      "status": "successful",
+      "timestamp": 1797412857,
+      "date": "2026-12-16T09:20:57.000Z",
+      "players": [
+        {
+          "name": "Isiah Pacheco",
+          "team": "Det",
+          "pos": "RB",
+          "action": "add",
+          "from": "waivers",
+          "to": "470.l.390478.t.2"
+        },
+        {
+          "name": "Matt Gay",
+          "team": "LV",
+          "pos": "K",
+          "action": "drop",
+          "from": "470.l.390478.t.2",
+          "to": "waivers"
+        }
+      ]
+    },
+    {
+      "id": 353,
+      "type": "add/drop",
+      "status": "successful",
+      "timestamp": 1797412857,
+      "date": "2026-12-16T09:20:57.000Z",
+      "players": [
+        {
+          "name": "Deebo Samuel Sr.",
+          "team": "SF",
+          "pos": "WR",
+          "action": "add",
+          "from": "waivers",
+          "to": "470.l.390478.t.1"
+        },
+        {
+          "name": "Devaughn Vele",
+          "team": "NO",
+          "pos": "WR",
+          "action": "drop",
+          "from": "470.l.390478.t.1",
+          "to": "waivers"
+        }
+      ]
+    },
     {
       "id": 352,
       "type": "drop",
@@ -9441,12 +9693,6 @@
         "slot": "W/R/T"
       },
       {
-        "name": "Tucker Kraft",
-        "team": "GB",
-        "pos": "TE",
-        "slot": "BN"
-      },
-      {
         "name": "Jalen Coker",
         "team": "Car",
         "pos": "WR",
@@ -9471,6 +9717,12 @@
         "slot": "BN"
       },
       {
+        "name": "Matthew Stafford",
+        "team": "LAR",
+        "pos": "QB",
+        "slot": "BN"
+      },
+      {
         "name": "Drake Maye",
         "team": "NE",
         "pos": "QB",
@@ -9483,10 +9735,10 @@
         "slot": "K"
       },
       {
-        "name": "Eagles",
-        "team": "Phi",
+        "name": "Chiefs",
+        "team": "KC",
         "pos": "DEF",
-        "slot": "DEF"
+        "slot": "BN"
       }
     ],
     "470.l.390478.t.1": [
@@ -9521,8 +9773,8 @@
         "slot": "WR"
       },
       {
-        "name": "Jordyn Tyson",
-        "team": "NO",
+        "name": "Deebo Samuel Sr.",
+        "team": "SF",
         "pos": "WR",
         "slot": "WR"
       },
@@ -9539,6 +9791,12 @@
         "slot": "W/R/T"
       },
       {
+        "name": "Jordyn Tyson",
+        "team": "NO",
+        "pos": "WR",
+        "slot": "BN"
+      },
+      {
         "name": "Emeka Egbuka",
         "team": "TB",
         "pos": "WR",
@@ -9548,12 +9806,6 @@
         "name": "Kyle Monangai",
         "team": "Chi",
         "pos": "RB",
-        "slot": "BN"
-      },
-      {
-        "name": "Devaughn Vele",
-        "team": "NO",
-        "pos": "WR",
         "slot": "BN"
       },
       {
@@ -9572,6 +9824,12 @@
         "name": "De'Zhaun Stribling",
         "team": "SF",
         "pos": "WR",
+        "slot": "IR"
+      },
+      {
+        "name": "Kenny Gainwell",
+        "team": "TB",
+        "pos": "RB",
         "slot": "IR"
       },
       {
@@ -9759,6 +10017,18 @@
         "slot": "BN"
       },
       {
+        "name": "Isiah Pacheco",
+        "team": "Det",
+        "pos": "RB",
+        "slot": "BN"
+      },
+      {
+        "name": "Bo Nix",
+        "team": "Den",
+        "pos": "QB",
+        "slot": "BN"
+      },
+      {
         "name": "David Montgomery",
         "team": "Hou",
         "pos": "RB",
@@ -9769,12 +10039,6 @@
         "team": "Dal",
         "pos": "K",
         "slot": "K"
-      },
-      {
-        "name": "Matt Gay",
-        "team": "LV",
-        "pos": "K",
-        "slot": "BN"
       },
       {
         "name": "Vikings",
@@ -9845,21 +10109,21 @@
         "slot": "BN"
       },
       {
-        "name": "Joe Milton",
-        "team": "Phi",
-        "pos": "QB",
-        "slot": "BN"
-      },
-      {
         "name": "Rico Dowdle",
         "team": "Pit",
         "pos": "RB",
         "slot": "BN"
       },
       {
-        "name": "Sione Vaki",
-        "team": "Det",
+        "name": "Jonathon Brooks",
+        "team": "Car",
         "pos": "RB",
+        "slot": "BN"
+      },
+      {
+        "name": "Tank Dell",
+        "team": "Hou",
+        "pos": "WR",
         "slot": "BN"
       },
       {
@@ -10091,8 +10355,8 @@
         "slot": "RB"
       },
       {
-        "name": "Saquon Barkley",
-        "team": "Phi",
+        "name": "Breece Hall",
+        "team": "NYJ",
         "pos": "RB",
         "slot": "RB"
       },
@@ -10109,8 +10373,8 @@
         "slot": "WR"
       },
       {
-        "name": "Josh Downs",
-        "team": "KC",
+        "name": "George Pickens",
+        "team": "Dal",
         "pos": "WR",
         "slot": "WR"
       },
@@ -10127,21 +10391,21 @@
         "slot": "W/R/T"
       },
       {
-        "name": "Dalton Schultz",
-        "team": "Hou",
-        "pos": "TE",
-        "slot": "BN"
-      },
-      {
-        "name": "Breece Hall",
-        "team": "NYJ",
+        "name": "Saquon Barkley",
+        "team": "Phi",
         "pos": "RB",
         "slot": "BN"
       },
       {
-        "name": "George Pickens",
-        "team": "Dal",
+        "name": "Josh Downs",
+        "team": "KC",
         "pos": "WR",
+        "slot": "BN"
+      },
+      {
+        "name": "Dalton Schultz",
+        "team": "Hou",
+        "pos": "TE",
         "slot": "BN"
       },
       {
@@ -10151,9 +10415,15 @@
         "slot": "BN"
       },
       {
-        "name": "Konata Mumpfield",
-        "team": "LAR",
+        "name": "Ted Hurst III",
+        "team": "TB",
         "pos": "WR",
+        "slot": "BN"
+      },
+      {
+        "name": "Kaelon Black",
+        "team": "SF",
+        "pos": "RB",
         "slot": "BN"
       },
       {
@@ -10173,12 +10443,6 @@
         "team": "Was",
         "pos": "K",
         "slot": "K"
-      },
-      {
-        "name": "Texans",
-        "team": "Hou",
-        "pos": "DEF",
-        "slot": "DEF"
       }
     ]
   },
