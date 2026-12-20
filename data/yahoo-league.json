@@ -1,6 +1,6 @@
 {
   "attribution": "Fantasy data provided by Yahoo Fantasy",
-  "updated": "2026-12-20T20:03:10.666Z",
+  "updated": "2026-12-20T20:11:19.362Z",
   "league": {
     "id": "390478",
     "key": "nfl.l.390478",
@@ -2568,7 +2568,7 @@
               "CJD"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
-            "points": 42.32,
+            "points": 42.8,
             "projected": 106.67,
             "win_probability": 0.09999999999999998
           }
@@ -2590,7 +2590,7 @@
               "Stephen"
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/d11af83255247059bad7fc43a0fa798193928d1e4a62dd8abe5d37b164780f7f.jpg",
-            "points": 28,
+            "points": 28.2,
             "projected": 115.62,
             "win_probability": 0.15000000000000002
           },
@@ -2602,7 +2602,7 @@
               "Tom"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_6.png",
-            "points": 42.5,
+            "points": 42.9,
             "projected": 137.79,
             "win_probability": 0.85
           }
