@@ -1,6 +1,6 @@
 {
   "attribution": "Fantasy data provided by Yahoo Fantasy",
-  "updated": "2026-12-20T23:43:20.977Z",
+  "updated": "2026-12-20T23:51:31.914Z",
   "league": {
     "id": "390478",
     "key": "nfl.l.390478",
@@ -2556,7 +2556,7 @@
               "Jimmie Legs"
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/9fdf07d09c8037a5a200eefa5fd0f5e0ebad2f66a3f84870a5b842142e619b92.png",
-            "points": 120.14,
+            "points": 120.64,
             "projected": 142.3,
             "win_probability": 0.99
           },
@@ -2590,9 +2590,9 @@
               "Stephen"
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/d11af83255247059bad7fc43a0fa798193928d1e4a62dd8abe5d37b164780f7f.jpg",
-            "points": 87.18,
+            "points": 88.18,
             "projected": 115.77,
-            "win_probability": 0.19999999999999996
+            "win_probability": 0.15000000000000002
           },
           {
             "team_key": "470.l.390478.t.10",
@@ -2602,9 +2602,9 @@
               "Tom"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_6.png",
-            "points": 99.24,
+            "points": 105.3,
             "projected": 138.25,
-            "win_probability": 0.8
+            "win_probability": 0.85
           }
         ]
       }
