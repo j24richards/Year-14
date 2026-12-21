@@ -1,6 +1,6 @@
 {
   "attribution": "Fantasy data provided by Yahoo Fantasy",
-  "updated": "2026-12-21T03:31:26.035Z",
+  "updated": "2026-12-21T03:36:53.433Z",
   "league": {
     "id": "390478",
     "key": "nfl.l.390478",
@@ -2590,7 +2590,7 @@
               "Stephen"
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/d11af83255247059bad7fc43a0fa798193928d1e4a62dd8abe5d37b164780f7f.jpg",
-            "points": 106.94,
+            "points": 107.94,
             "projected": 115.79,
             "win_probability": 0.010000000000000009
           },
