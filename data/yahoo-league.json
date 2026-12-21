@@ -1,6 +1,6 @@
 {
   "attribution": "Fantasy data provided by Yahoo Fantasy",
-  "updated": "2026-12-21T03:53:11.652Z",
+  "updated": "2026-12-21T04:04:04.278Z",
   "league": {
     "id": "390478",
     "key": "nfl.l.390478",
@@ -2602,7 +2602,7 @@
               "Tom"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_6.png",
-            "points": 126.2,
+            "points": 128,
             "projected": 139.62,
             "win_probability": 0.99
           }
