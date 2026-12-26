@@ -1,6 +1,6 @@
 {
   "attribution": "Fantasy data provided by Yahoo Fantasy",
-  "updated": "2026-12-26T05:02:30.374Z",
+  "updated": "2026-12-26T16:53:23.433Z",
   "league": {
     "id": "390478",
     "key": "470.l.390478",
@@ -2918,8 +2918,8 @@
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/9fdf07d09c8037a5a200eefa5fd0f5e0ebad2f66a3f84870a5b842142e619b92.png",
             "points": 62.84,
-            "projected": 135.35,
-            "win_probability": 0.71
+            "projected": 134.98,
+            "win_probability": 0.7
           },
           {
             "team_key": "470.l.390478.t.9",
@@ -2930,8 +2930,8 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 69.26,
-            "projected": 127.04,
-            "win_probability": 0.29000000000000004
+            "projected": 127.3,
+            "win_probability": 0.30000000000000004
           }
         ]
       },
@@ -2952,8 +2952,8 @@
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/d11af83255247059bad7fc43a0fa798193928d1e4a62dd8abe5d37b164780f7f.jpg",
             "points": 33.44,
-            "projected": 86.42,
-            "win_probability": 0.21999999999999997
+            "projected": 86.49,
+            "win_probability": 0.22999999999999998
           },
           {
             "team_key": "470.l.390478.t.5",
@@ -2964,8 +2964,8 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 22.6,
-            "projected": 104.84,
-            "win_probability": 0.78
+            "projected": 104.52,
+            "win_probability": 0.77
           }
         ]
       },
@@ -2986,7 +2986,7 @@
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/25185453132_cda7cf627a.jpg",
             "points": 37.9,
-            "projected": 136.32,
+            "projected": 136.28,
             "win_probability": 0.37
           },
           {
@@ -2998,7 +2998,7 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_6.png",
             "points": 0,
-            "projected": 146.22,
+            "projected": 145.69,
             "win_probability": 0.63
           }
         ]
@@ -3020,7 +3020,7 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 39.8,
-            "projected": 121.38,
+            "projected": 121.43,
             "win_probability": 0.95
           },
           {
@@ -3032,7 +3032,7 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_8_e.png",
             "points": 15,
-            "projected": 97.31,
+            "projected": 97.34,
             "win_probability": 0.050000000000000044
           }
         ]
@@ -3054,8 +3054,8 @@
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/35978639133_e214fc.jpg",
             "points": 43.56,
-            "projected": 125.25,
-            "win_probability": 0.61
+            "projected": 125.62,
+            "win_probability": 0.62
           },
           {
             "team_key": "470.l.390478.t.8",
@@ -3066,14 +3066,124 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 12.5,
-            "projected": 110.21,
-            "win_probability": 0.39
+            "projected": 110.25,
+            "win_probability": 0.38
           }
         ]
       }
     ]
   },
   "transactions": [
+    {
+      "id": 386,
+      "type": "add",
+      "status": "successful",
+      "timestamp": 1798300703,
+      "date": "2026-12-26T15:58:23.000Z",
+      "players": [
+        {
+          "name": "Reggie Virgil",
+          "team": "Ari",
+          "pos": "WR",
+          "action": "add",
+          "from": "freeagents",
+          "to": "470.l.390478.t.6"
+        }
+      ]
+    },
+    {
+      "id": 385,
+      "type": "add",
+      "status": "successful",
+      "timestamp": 1798300599,
+      "date": "2026-12-26T15:56:39.000Z",
+      "players": [
+        {
+          "name": "Seth McGowan",
+          "team": "Ind",
+          "pos": "RB",
+          "action": "add",
+          "from": "freeagents",
+          "to": "470.l.390478.t.6"
+        }
+      ]
+    },
+    {
+      "id": 384,
+      "type": "drop",
+      "status": "successful",
+      "timestamp": 1798300323,
+      "date": "2026-12-26T15:52:03.000Z",
+      "players": [
+        {
+          "name": "Davante Adams",
+          "team": "LAR",
+          "pos": "WR",
+          "action": "drop",
+          "from": "470.l.390478.t.6",
+          "to": "waivers"
+        }
+      ]
+    },
+    {
+      "id": 383,
+      "type": "drop",
+      "status": "successful",
+      "timestamp": 1798300227,
+      "date": "2026-12-26T15:50:27.000Z",
+      "players": [
+        {
+          "name": "Drew Stevens",
+          "team": "Was",
+          "pos": "K",
+          "action": "drop",
+          "from": "470.l.390478.t.6",
+          "to": "waivers"
+        }
+      ]
+    },
+    {
+      "id": 382,
+      "type": "add/drop",
+      "status": "successful",
+      "timestamp": 1798236100,
+      "date": "2026-12-25T22:01:40.000Z",
+      "players": [
+        {
+          "name": "Elic Ayomanor",
+          "team": "Ten",
+          "pos": "WR",
+          "action": "add",
+          "from": "freeagents",
+          "to": "470.l.390478.t.1"
+        },
+        {
+          "name": "Kyle Monangai",
+          "team": "Chi",
+          "pos": "RB",
+          "action": "drop",
+          "from": "470.l.390478.t.1",
+          "to": "waivers"
+        }
+      ]
+    },
+    {
+      "id": 381,
+      "type": "add",
+      "status": "successful",
+      "timestamp": 1798229730,
+      "date": "2026-12-25T20:15:30.000Z",
+      "players": [
+        {
+          "name": "Chargers",
+          "team": "LAC",
+          "pos": "DEF",
+          "action": "add",
+          "from": "freeagents",
+          "to": "470.l.390478.t.1"
+        }
+      ]
+    },
     {
       "id": 380,
       "type": "add/drop",
@@ -10512,14 +10622,14 @@
         "slot": "WR"
       },
       {
-        "name": "Jordyn Tyson",
-        "team": "NO",
+        "name": "Harrison Wallace III",
+        "team": "Ari",
         "pos": "WR",
         "slot": "WR"
       },
       {
-        "name": "Harrison Wallace III",
-        "team": "Ari",
+        "name": "Elic Ayomanor",
+        "team": "Ten",
         "pos": "WR",
         "slot": "WR"
       },
@@ -10536,8 +10646,8 @@
         "slot": "W/R/T"
       },
       {
-        "name": "Carnell Tate",
-        "team": "Ten",
+        "name": "Jordyn Tyson",
+        "team": "NO",
         "pos": "WR",
         "slot": "BN"
       },
@@ -10554,12 +10664,6 @@
         "slot": "BN"
       },
       {
-        "name": "Kyle Monangai",
-        "team": "Chi",
-        "pos": "RB",
-        "slot": "BN"
-      },
-      {
         "name": "Emmett Johnson",
         "team": "KC",
         "pos": "RB",
@@ -10572,6 +10676,12 @@
         "slot": "BN"
       },
       {
+        "name": "Carnell Tate",
+        "team": "Ten",
+        "pos": "WR",
+        "slot": "IR"
+      },
+      {
         "name": "De'Zhaun Stribling",
         "team": "SF",
         "pos": "WR",
@@ -10582,6 +10692,12 @@
         "team": "LV",
         "pos": "K",
         "slot": "K"
+      },
+      {
+        "name": "Chargers",
+        "team": "LAC",
+        "pos": "DEF",
+        "slot": "DEF"
       }
     ],
     "470.l.390478.t.5": [
@@ -11130,12 +11246,6 @@
         "slot": "W/R/T"
       },
       {
-        "name": "Saquon Barkley",
-        "team": "Phi",
-        "pos": "RB",
-        "slot": "BN"
-      },
-      {
         "name": "Josh Downs",
         "team": "KC",
         "pos": "WR",
@@ -11166,9 +11276,21 @@
         "slot": "BN"
       },
       {
-        "name": "Davante Adams",
-        "team": "LAR",
+        "name": "Seth McGowan",
+        "team": "Ind",
+        "pos": "RB",
+        "slot": "BN"
+      },
+      {
+        "name": "Reggie Virgil",
+        "team": "Ari",
         "pos": "WR",
+        "slot": "BN"
+      },
+      {
+        "name": "Saquon Barkley",
+        "team": "Phi",
+        "pos": "RB",
         "slot": "IR"
       },
       {
@@ -11176,12 +11298,6 @@
         "team": "Sea",
         "pos": "RB",
         "slot": "IR"
-      },
-      {
-        "name": "Drew Stevens",
-        "team": "Was",
-        "pos": "K",
-        "slot": "K"
       }
     ]
   },
