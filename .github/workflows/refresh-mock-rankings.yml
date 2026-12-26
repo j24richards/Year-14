@@ -25,17 +25,16 @@ jobs:
   fetch:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: Fetch FFC ADP
         env:
           FFC_SCORING: "half-ppr"
           FFC_TEAMS: "10"
-          FFC_YEAR: "2026"
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
         run: node scripts/fetch-mock-rankings.mjs
 

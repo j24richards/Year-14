@@ -7,8 +7,10 @@ name: Fetch league data from Yahoo
 # When it runs (all times UTC, so they line up with US game windows):
 #   - game days are handled by the separate "Live scores (game days)"
 #     workflow, which checks every minute or so
-#   - Tuesday 09:00, once Monday night is final
-#   - daily at 12:00, to pick up waiver moves and trades
+#   - Tuesday 09:23, once Monday night is final
+#   - daily at 11:17 and 16:47, to pick up waiver moves and trades (two
+#     runs, off the top of the hour, because GitHub often starts scheduled
+#     runs late or skips them)
 # A run only commits when something actually changed, so quiet stretches add
 # nothing to the history.
 #
@@ -19,8 +21,9 @@ name: Fetch league data from Yahoo
 
 on:
   schedule:
-    - cron: "0 9 * 9-12,1 2"
-    - cron: "0 12 * 9-12,1 *"
+    - cron: "23 9 * 9-12,1 2"
+    - cron: "17 11 * 9-12,1 *"
+    - cron: "47 16 * 9-12,1 *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -50,11 +53,11 @@ jobs:
   fetch:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: Fetch Yahoo league data
         env:

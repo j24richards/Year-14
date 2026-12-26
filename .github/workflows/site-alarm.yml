@@ -1,0 +1,56 @@
+name: Site alarm
+
+# Tells you when the site stops updating, by opening a GitHub issue (GitHub
+# emails you about new issues in your own repository, if your notifications
+# are on). See scripts/site-alarm.mjs for what it checks.
+#
+#   - after each run of the update workflows below: a failed run opens an
+#     issue with the likely cause and fix; the next good run closes it
+#   - once a day: during the season, an issue if the Yahoo data is more than
+#     30 hours old
+#
+# Uses only the built-in GitHub token; no setup needed.
+
+on:
+  workflow_run:
+    workflows:
+      - "Fetch league data from Yahoo"
+      - "Live scores (game days)"
+      - "Weekly Firestore backup"
+      - "Fetch past seasons from Yahoo"
+      - "Keep scheduled jobs switched on"
+      - "Refresh ADP from Yahoo"
+      - "Update home-screen icon and name"
+    types: [completed]
+  schedule:
+    - cron: "29 16 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+
+concurrency:
+  group: site-alarm
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MODE: ${{ github.event_name == 'workflow_run' && 'run' || 'fresh' }}
+          RUN_NAME: ${{ github.event.workflow_run.name }}
+          RUN_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+        run: node scripts/site-alarm.mjs

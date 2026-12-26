@@ -4,11 +4,15 @@ name: Fetch past seasons from Yahoo
 # results) to data/yahoo-history.json for the Rivalries, Record Book and Draft
 # History pages. Only finished seasons are saved, never the current one.
 #
-# Run it by hand from the Actions tab: once now, then again each year after
-# the season ends, to add that season. Same Yahoo secrets and YAHOO_LEAGUE_ID
-# variable as "Fetch league data from Yahoo".
+# It runs by itself on January 8 and 22 and February 8 and 22, so a season is
+# added once Yahoo marks it finished, with nothing to do by hand. It saves
+# nothing while the season is still going, and commits only when something
+# changed. You can also run it by hand from the Actions tab. Same Yahoo
+# secrets and YAHOO_LEAGUE_ID variable as "Fetch league data from Yahoo".
 
 on:
+  schedule:
+    - cron: "13 14 8,22 1,2 *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -27,11 +31,11 @@ jobs:
   fetch:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: Fetch past seasons from Yahoo
         env:

@@ -1,6 +1,6 @@
 name: Refresh ADP from Yahoo
 
-# The draft grades score every pick against MOCK_DRAFT_POOL_RAW in index.html,
+# The draft grades score every pick against the ADP list in adp-pool.js,
 # so that list is the yardstick -- if it goes stale, every grade quietly skews.
 # This refreshes it from Yahoo's current average draft position data.
 #
@@ -30,11 +30,11 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: Refresh the ADP pool
         env:
@@ -48,12 +48,12 @@ jobs:
       - name: Commit if the list changed
         if: ${{ github.event.inputs.dry_run != 'true' }}
         run: |
-          if [[ -z "$(git status --porcelain index.html)" ]]; then
+          if [[ -z "$(git status --porcelain adp-pool.js)" ]]; then
             echo "No change to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html
+          git add adp-pool.js
           git commit -m "Refresh ADP pool from Yahoo"
           git push

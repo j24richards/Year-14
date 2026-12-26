@@ -1,0 +1,62 @@
+name: Keep scheduled jobs switched on
+
+# GitHub switches off scheduled workflows in a public repository after 60
+# days with no activity. The off-season (February to August) can go that long
+# without a commit, and then the Yahoo updates would not start in September.
+#
+# Twice a month this:
+#   1. turns back on any workflow GitHub switched off for inactivity (one you
+#      switched off yourself is left alone), and
+#   2. if nothing has been committed for 25 days, commits a one-line
+#      heartbeat file so the repository counts as active.
+# During the season the daily Yahoo commits keep things active, so step 2
+# does nothing then.
+
+on:
+  schedule:
+    - cron: "41 10 1,15 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  keep-on:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Turn back on workflows GitHub switched off
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${GITHUB_REPOSITORY}/actions/workflows?per_page=100" \
+            --jq '.workflows[] | "\(.id)\t\(.state)\t\(.name)"' > workflows.tsv
+          cat workflows.tsv
+          while IFS=$'\t' read -r id state name; do
+            if [ "$state" = "disabled_inactivity" ]; then
+              echo "Turning back on: $name"
+              gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/$id/enable"
+            fi
+          done < workflows.tsv
+          rm -f workflows.tsv
+
+      - name: Commit a heartbeat if the repository has been quiet
+        run: |
+          last=$(git log -1 --format=%ct)
+          now=$(date +%s)
+          days=$(( (now - last) / 86400 ))
+          echo "Last commit was $days days ago."
+          if [ "$days" -lt 25 ]; then
+            echo "Recent enough; nothing to do."
+            exit 0
+          fi
+          mkdir -p .github
+          date -u +"Repository kept active on %Y-%m-%d (see keep-schedules-on.yml)." > .github/heartbeat.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/heartbeat.txt
+          git commit -m "Keep scheduled jobs switched on"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push
