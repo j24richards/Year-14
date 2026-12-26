@@ -1895,7 +1895,6 @@
   input[type="text"], input[type="search"], select { border-radius: 8px; }
 
 </style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
 <style>
   /* text on accent backgrounds, Soft dark */
   :root[data-theme="softdark"] .mobile-nav-item.active,
@@ -2005,7 +2004,7 @@
   <button data-tab="rules" data-grp="more">Rules &amp; Export</button>
   <div class="yh-hidden-tabs" aria-hidden="true">
     <button data-tab="results" data-grp="season" tabindex="-1">Results</button>
-    <button data-tab="waivers" data-grp="season" tabindex="-1">Waivers</button>
+    <button data-tab="waivers" data-grp="season" tabindex="-1">Moves</button>
     <button data-tab="trades" data-grp="season" tabindex="-1">Trades</button>
     <button data-tab="freeagents" data-grp="season" tabindex="-1">Free Agents</button>
     <button data-tab="teams2026" data-grp="season" tabindex="-1">Teams</button>
@@ -2030,7 +2029,7 @@
     <button type="button" class="mobile-nav-group-label" data-grp="season" aria-expanded="false">Season</button>
     <button type="button" class="mobile-nav-item" data-tab="yahoolive" data-g="season" hidden>Live Scores</button>
     <button type="button" class="mobile-nav-item" data-tab="results" data-g="season" hidden>Results</button>
-    <button type="button" class="mobile-nav-item" data-tab="waivers" data-g="season" hidden>Waivers</button>
+    <button type="button" class="mobile-nav-item" data-tab="waivers" data-g="season" hidden>Moves</button>
     <button type="button" class="mobile-nav-item" data-tab="trades" data-g="season" hidden>Trades</button>
     <button type="button" class="mobile-nav-item" data-tab="freeagents" data-g="season" hidden>Free Agents</button>
     <button type="button" class="mobile-nav-item" data-tab="teams2026" data-g="season" hidden>Teams</button>
@@ -2209,6 +2208,7 @@
 
   <section id="trades">
     <h2>Trades</h2>
+    <p class="yh-note">This is the commissioner's trade log. Every add, drop and trade from Yahoo is on <a href="#/waivers">League moves</a>.</p>
     <div class="card">
       <table>
         <thead>
@@ -2221,7 +2221,7 @@
   </section>
 
   <section id="waivers">
-    <h2>Waivers</h2>
+    <h2>League moves</h2>
     <div class="card">
       <table>
         <thead>
@@ -2253,7 +2253,7 @@
 
   <section id="keeperplanner">
     <h2>Keeper Planner</h2>
-    <p style="color: var(--muted); margin-top: -6px;">What each player on a roster would cost to keep next year, based on this season's draft, plus a picker that applies the league's same-round rule. Costs for every player are shown below. Keeper picks are made by the commissioner for now, and nothing here is saved.</p>
+    <p style="color: var(--muted); margin-top: -6px;">What each player on a roster would cost to keep next year, based on this season's draft, plus a picker that applies the league's same-round rule: if two keepers would cost the same round, one moves up to the round before (see <a href="#/rules">Rules</a>). Costs for every player are shown below. Keeper picks are made by the commissioner for now, and nothing here is saved.</p>
     <div class="card">
       <div class="admin-field">
         <label for="kp-team">Team</label>
@@ -2394,6 +2394,7 @@
           <div class="admin-field">
             <label for="admin-note">Commissioner's Note</label>
             <textarea id="admin-note"></textarea>
+            <label style="display:flex;gap:8px;align-items:center;margin-top:6px;font-weight:500"><input type="checkbox" id="admin-note-pin"> Keep this note on Home (otherwise it drops off three weeks after you post it)</label>
           </div>
           <div class="admin-field">
             <label for="admin-draftdate">Draft Date &amp; Time</label>
@@ -2589,6 +2590,7 @@
   <section id="yahoolive">
     <h2>Live Scores</h2>
     <p class="yl-meta" id="yl-meta"></p>
+    <p class="yl-links">Tap a game to see both lineups. Standings are on <a href="#/home/standings">Home</a>, each team's roster is on its team page, and adds, drops and trades are on <a href="#/waivers">League moves</a>.</p>
     <div class="yl-tabs" id="yl-tabs">
       <button type="button" class="yl-btn active" data-yl="scores">Scores</button>
       <button type="button" class="yl-btn" data-yl="standings">Standings</button>
@@ -5411,6 +5413,26 @@ function siteUpdatedDate(data) {
   return best;
 }
 
+// The commissioner's note shows with the day it was posted, and drops off Home three
+// weeks later unless the commissioner pins it. A note saved before dates were kept
+// counts as old.
+function renderCommishNote(data) {
+  const el = document.getElementById("commish-note"); if (!el) return;
+  const note = String((data && data.commissionerNote) || "").trim(), d = data && data.commissionerNoteDate;
+  let show = !!note && !!(data.commissionerNotePinned || d);
+  if (show && !data.commissionerNotePinned) {
+    const p = String(d).split("-"), posted = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    show = !isNaN(posted) && (Date.now() - posted.getTime()) / 86400000 <= 21;
+  }
+  el.textContent = "";
+  if (!show) return;
+  el.appendChild(document.createTextNode(note));
+  if (d) {
+    const p = String(d).split("-"), dt = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    if (!isNaN(dt)) { const sp = document.createElement("span"); sp.className = "commish-date"; sp.textContent = "Posted " + dt.toLocaleDateString(undefined, { month: "short", day: "numeric" }); el.appendChild(sp); }
+  }
+}
+
 function formatLastUpdated(dateStr) {
   if (!dateStr) return "";
   const d = new Date(dateStr + "T00:00:00");
@@ -6026,6 +6048,7 @@ function renderKeeperPlanner(data) {
     sel.appendChild(o);
   });
   if (prevTeam && teams.some(t => t.team === prevTeam)) sel.value = prevTeam;
+  else if (window.YH_mySiteTeam) { const mt = window.YH_mySiteTeam(); if (mt && teams.some(t => t.team === mt)) sel.value = mt; }
   if (empty) empty.style.display = teams.length ? "none" : "";
   const teamCount = (data.teams || []).length || 10;
 
@@ -6083,7 +6106,7 @@ function renderKeeperPlanner(data) {
     if (resolved.some(r => r.moved)) {
       const p2 = document.createElement("p");
       p2.style.color = "var(--muted)";
-      p2.textContent = "Some picks share a round, so the league's same-round rule moves them (shown as old → new in the cost column).";
+      p2.textContent = "Some picks would cost the same round, so one moves up to the round before (shown as old → new in the cost column).";
       summary.appendChild(p2);
     }
     if (resolved.some(r => r.bumped)) {
@@ -7733,6 +7756,7 @@ function srRenderAdminGradeStatus(data) {
 
 function buildAdminForm(data) {
   document.getElementById("admin-note").value = data.commissionerNote || "";
+  { const pin = document.getElementById("admin-note-pin"); if (pin) pin.checked = !!data.commissionerNotePinned; }
   srBuildAdmin(data);
   const ppgEl = document.getElementById("admin-ppg");
   if (ppgEl) ppgEl.value = Object.keys(data.playerPpg || {}).map(n => n + ", " + data.playerPpg[n]).join("\n");
@@ -10252,6 +10276,12 @@ function refreshPublicSections(data) {
 // and badges.
 window.SiteTeams = {
   match: name => yahooMatchName(CURRENT_DATA, name),
+  keeperCost: (teamName, playerName) => {
+    try {
+      const d = CURRENT_DATA; if (!d) return null;
+      return keeperPlannerCost(keeperPlannerContext(d), teamName, { player: playerName }).base || null;
+    } catch (e) { return null; }
+  },
   badge: name => teamBadgeHtml(name),
   kept: (teamName, playerName) => {
     try {
@@ -10295,7 +10325,7 @@ function renderCore(LEAGUE_DATA) {
     pageHeadingEl.textContent = leagueName;
   }
   document.getElementById("footer-league-name").textContent = leagueName;
-  document.getElementById("commish-note").textContent = LEAGUE_DATA.commissionerNote;
+  renderCommishNote(LEAGUE_DATA);
   document.getElementById("season-heading").textContent = LEAGUE_DATA.currentSeason.year + " Season Standings";
   document.getElementById("updated-date").textContent = formatLastUpdated(siteUpdatedDate(LEAGUE_DATA)).replace(/^Updated /, "") || LEAGUE_DATA.lastUpdated;
   document.getElementById("header-last-updated").textContent = formatLastUpdated(siteUpdatedDate(LEAGUE_DATA));
@@ -10644,7 +10674,7 @@ function ensureYear14KeeperRuleRows(data) {
 }
 
 function refreshPublicSectionsCore(data) {
-  document.getElementById("commish-note").textContent = data.commissionerNote;
+  renderCommishNote(data);
   document.getElementById("updated-date").textContent = formatLastUpdated(siteUpdatedDate(data)).replace(/^Updated /, "") || data.lastUpdated;
   document.getElementById("header-last-updated").textContent = formatLastUpdated(siteUpdatedDate(data));
   renderStandingsBody(data);
@@ -10670,7 +10700,12 @@ document.getElementById("admin-save-btn").addEventListener("click", async () => 
     statusEl.textContent = "Not connected yet — try again in a moment.";
     return;
   }
-  CURRENT_DATA.commissionerNote = document.getElementById("admin-note").value;
+  {
+    const newNote = document.getElementById("admin-note").value;
+    if (String(newNote).trim() !== String(CURRENT_DATA.commissionerNote || "").trim() || !CURRENT_DATA.commissionerNoteDate) CURRENT_DATA.commissionerNoteDate = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+    CURRENT_DATA.commissionerNote = newNote;
+    const pin = document.getElementById("admin-note-pin"); if (pin) CURRENT_DATA.commissionerNotePinned = !!pin.checked;
+  }
   srCommitAdminRows(CURRENT_DATA);
   const ppgBox = document.getElementById("admin-ppg");
   if (ppgBox) {
@@ -11129,6 +11164,7 @@ document.getElementById("export-download-btn").addEventListener("click", async (
 
   statusEl.textContent = "Building workbook...";
 
+  try { await window.YH_loadExcel(); } catch (err) { statusEl.textContent = err.message; return; }
   const workbook = new ExcelJS.Workbook();
   workbook.creator = data.leagueName || "Year 14";
   workbook.created = new Date();
@@ -11293,6 +11329,7 @@ fetchWeeklyMatchups();
   window.addEventListener("yh-model-ready", function () { if (DATA) render(); });
 
   function renderScores() {
+    if (window.YH_mxHtml) { var mh = window.YH_mxHtml(); if (mh) return '<div id="yl-mx">' + mh + "</div>"; }
     var weeks = Object.keys(DATA.scores).map(Number).sort(function (a, b) { return a - b; });
     if (!weeks.length) return '<p class="yl-empty">No scores yet.</p>';
     if (week == null || weeks.indexOf(week) < 0) week = weeks[weeks.length - 1];
@@ -12322,6 +12359,7 @@ fetchWeeklyMatchups();
     var inner = avatar(name, key) + "<span>" + esc(name) + (mg ? '<span class="yh-mgr">' + esc(mg) + "</span>" : "") + "</span>";
     return '<td class="standings-team-cell">' + (id ? '<a class="yh-tlink" href="#/team/' + id + '">' + inner + "</a>" : inner) + "</td>";
   }
+  function ord(n) { var s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
   function short(s, n) { s = String(s || ""); return s.length > n ? s.slice(0, n - 1) + "…" : s; }
   function dateLabel(iso) {
     if (!iso) return "";
@@ -12827,6 +12865,11 @@ fetchWeeklyMatchups();
     var h = Math.round(mins / 60); if (h < 36) return h + (h === 1 ? " hour ago" : " hours ago");
     return Math.round(h / 24) + " days ago";
   }
+  function freshText() {
+    var mins = DATA && DATA.updated ? (Date.now() - new Date(DATA.updated).getTime()) / 60000 : 1e9;
+    if (hasLive() && mins < 30) return 'Updated <span id="yh-ago">' + esc(agoText()) + "</span> · live games, checking for new scores every 2 minutes";
+    return 'Last Yahoo update <span id="yh-ago">' + esc(agoText()) + "</span>" + (hasLive() ? ". Scores refresh while NFL games are on." : "");
+  }
   function renderPhase() {
     if (!phEl || !DATA || !M) return;
     var lg = DATA.league || {}, cw = Number(lg.current_week) || 0, ps = lg.playoff_start_week, ew = lg.end_week, cut = lg.num_playoff_teams;
@@ -12849,7 +12892,7 @@ fetchWeeklyMatchups();
       if (ps) chips.push('<span class="yh-chip">Playoffs start <b>Week ' + ps + "</b>" + (cut ? " · top " + cut : "") + "</span>");
     }
     phEl.innerHTML = '<div class="' + cls + '"><div class="yh-eyebrow">' + esc(eyebrow) + '</div><div class="yh-title">' + esc(title) + '</div><div class="yh-chips">' + chips.join("") + "</div>" +
-      '<div class="yh-fresh"><span class="yh-dot' + (hasLive() ? "" : "") + '"></span>Updated <span id="yh-ago">' + esc(agoText()) + "</span>" + (hasLive() ? " · live games, checking for new scores every 2 minutes" : "") + "</div></div>";
+      '<div class="yh-fresh"><span class="yh-dot"></span>' + freshText() + "</div></div>";
     phEl.style.display = "";
   }
   function tickAgo() {
@@ -12909,27 +12952,125 @@ fetchWeeklyMatchups();
       return ' <span class="yh-kept" title="Kept for this season' + (k.round ? " (" + ord(k.round) + " round)" : "") + '">&#9733;' + (k.round ? " " + ord(k.round) : "") + "</span>";
     } catch (e) { return ""; }
   }
+  function myKey() { try { return localStorage.getItem("yhMyTeam:" + String(location.pathname.split("/")[1] || "site")) || null; } catch (e) { return null; } }
+  function plink(name) { return '<button type="button" class="yh-plink" data-player="' + esc(name) + '">' + esc(name) + "</button>"; }
+  function isBench(s) { return s === "BN" || s === "IR"; }
+  // How many of each starting slot the league uses, from the fullest lineups saved that week.
+  function expectedSlots(src, wk) {
+    var exp = {}, all = src && src[String(wk)];
+    if (!all) return exp;
+    Object.keys(all).forEach(function (k) {
+      var c = {}; (all[k] || []).forEach(function (p) { if (p.slot && !isBench(p.slot)) c[p.slot] = (c[p.slot] || 0) + 1; });
+      Object.keys(c).forEach(function (s) { if (!exp[s] || c[s] > exp[s]) exp[s] = c[s]; });
+    });
+    return exp;
+  }
+  function withEmpty(rows, exp) {
+    var have = {}, out = rows.slice();
+    rows.forEach(function (p) { if (p.slot && !isBench(p.slot)) have[p.slot] = (have[p.slot] || 0) + 1; });
+    Object.keys(exp).forEach(function (s) { for (var i = have[s] || 0; i < exp[s]; i++) out.push({ slot: s, empty: true }); });
+    return out.sort(function (a, b) { return slotRank(a.slot) - slotRank(b.slot); });
+  }
+  // Lineups come from Yahoo's last update, so an older reading says when it is from.
+  function asOfText() {
+    var u = window.YH_LINEUPS_UPDATED; if (!u) return "";
+    var t = new Date(u); if (isNaN(t) || Date.now() - t.getTime() < 2 * 3600000) return "";
+    return " as of " + t.toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) + " ET";
+  }
+  function openSlots(team, wk) {
+    var src = LINEUPS || DATA.lineups, rows = src && src[String(wk)] && src[String(wk)][team.team_key];
+    if (!rows || !rows.length) return 0;
+    return withEmpty(rows, expectedSlots(src, wk)).filter(function (p) { return p.empty; }).length;
+  }
+  function lineupRows(team, wk) {
+    var src = LINEUPS || DATA.lineups, rows = src && src[String(wk)] && src[String(wk)][team.team_key];
+    if (!rows || !rows.length) return null;
+    return withEmpty(rows, expectedSlots(src, wk));
+  }
   function lineupTable(team, wk) {
     var src = LINEUPS || DATA.lineups;
     if (!src) return "<h4>" + esc(team.name) + '</h4><p class="yl-empty">Loading lineups&hellip;</p>';
-    var rows = src[String(wk)] && src[String(wk)][team.team_key];
-    if (!rows || !rows.length) return "<h4>" + esc(team.name) + '</h4><p class="yl-empty">No lineup saved for this week.</p>';
-    rows = rows.slice().sort(function (a, b) { return slotRank(a.slot) - slotRank(b.slot); });
+    var rows = lineupRows(team, wk);
+    if (!rows) return "<h4>" + esc(team.name) + '</h4><p class="yl-empty">No lineup saved for this week.</p>';
     var total = 0;
     var body = rows.map(function (p) {
-      var bench = p.slot === "BN" || p.slot === "IR";
+      if (p.empty) return '<tr class="yh-empty-slot"><td>' + esc(p.slot) + '</td><td>Empty' + (asOfText() ? ' <span class="yh-sub" style="display:inline;font-weight:400">' + esc(asOfText().trim()) + "</span>" : "") + '</td><td class="n">&ndash;</td></tr>';
+      var bench = isBench(p.slot);
       if (!bench && p.points != null) total += p.points;
-      return '<tr class="' + (bench ? "bn" : "") + '"><td>' + esc(p.slot || "") + "</td><td>" + esc(p.name) + keptMark(team, p.name) + ' <span class="yh-sub" style="display:inline">' +
+      return '<tr class="' + (bench ? "bn" : "") + '"><td>' + esc(p.slot || "") + "</td><td>" + plink(p.name) + keptMark(team, p.name) + ' <span class="yh-sub" style="display:inline">' +
         esc(p.pos || "") + (p.team ? " · " + esc(String(p.team).toUpperCase()) : "") + '</span></td><td class="n">' + (p.points == null ? "–" : fmt(p.points)) + "</td></tr>";
     }).join("");
-    var e = lineupEff(rows);
+    var e = lineupEff(rows.filter(function (p) { return !p.empty; }));
     return "<h4>" + esc(team.name) + '</h4><table><thead><tr><th>Slot</th><th>Player</th><th class="n">Pts</th></tr></thead><tbody>' + body +
       '<tr class="tot"><td colspan="2">Starters</td><td class="n">' + fmt(total) + "</td></tr></tbody></table>" +
       '<p class="yh-note" style="margin-top:4px">Best possible lineup: ' + fmt(e.best) + "</p>";
   }
-  function renderMatchups() {
+  // Phones: one row per starting slot, both teams side by side; bench folded away.
+  function h2hTable(a, b, wk) {
+    var ra = lineupRows(a, wk), rb = lineupRows(b, wk);
+    if (!ra || !rb) return '<p class="yl-empty">' + (LINEUPS || DATA.lineups ? "No lineups saved for this week." : "Loading lineups&hellip;") + "</p>";
+    function starters(r) { return r.filter(function (p) { return !isBench(p.slot); }); }
+    var sa = starters(ra), sb = starters(rb), slots = [];
+    sa.concat(sb).forEach(function (p) { if (slots.indexOf(p.slot) < 0) slots.push(p.slot); });
+    slots.sort(function (x, y) { return slotRank(x) - slotRank(y); });
+    function cell(p, right) {
+      if (!p) return "<td" + (right ? ' class="b"' : "") + "></td>";
+      if (p.empty) return '<td class="' + (right ? "b " : "") + 'yh-empty-cell" style="color:var(--bad);font-weight:650">Empty</td>';
+      return "<td" + (right ? ' class="b"' : "") + ">" + plink(p.name) + keptMark(right ? b : a, p.name) + '<span class="pts">' + (p.points == null ? "–" : fmt(p.points)) + "</span></td>";
+    }
+    var ta = 0, tb = 0, body = "";
+    sa.forEach(function (p) { if (!p.empty && p.points != null) ta += p.points; });
+    sb.forEach(function (p) { if (!p.empty && p.points != null) tb += p.points; });
+    slots.forEach(function (s) {
+      var xa = sa.filter(function (p) { return p.slot === s; }), xb = sb.filter(function (p) { return p.slot === s; });
+      for (var i = 0; i < Math.max(xa.length, xb.length); i++) body += "<tr>" + cell(xa[i], false) + '<td class="s">' + esc(s) + "</td>" + cell(xb[i], true) + "</tr>";
+    });
+    function bench(r, t) {
+      var bn = r.filter(function (p) { return isBench(p.slot); });
+      return "<div><b>" + esc(t.name) + "</b>" + (bn.length ? "<ul style=\"margin:4px 0 0;padding-left:18px\">" + bn.map(function (p) { return "<li>" + plink(p.name) + ' <span class="yh-sub" style="display:inline">' + esc(p.slot) + " · " + (p.points == null ? "–" : fmt(p.points)) + "</span></li>"; }).join("") + "</ul>" : '<p class="yh-note">No bench players.</p>') + "</div>";
+    }
+    return '<table><thead><tr><th>' + esc(a.name) + '</th><th class="s"></th><th class="b">' + esc(b.name) + "</th></tr></thead><tbody>" + body +
+      '<tr class="tot"><td>' + fmt(ta) + '</td><td class="s">Total</td><td class="b">' + fmt(tb) + "</td></tr></tbody></table>" +
+      "<details><summary>Bench</summary>" + bench(ra, a) + bench(rb, b) + "</details>";
+  }
+  function roundName(w) {
+    var lg = DATA.league || {}, ps = Number(lg.playoff_start_week), ew = Number(lg.end_week);
+    if (!ps || !ew || w < ps) return "";
+    var left = ew - w;
+    return left === 0 ? "Championship" : left === 1 ? "Semifinals" : left === 2 ? "Quarterfinals" : "Round " + (w - ps + 1);
+  }
+  function gameHtml(m, idx) {
+    var final = m.status === "postevent", label = final ? "Final" : m.status === "midevent" ? "In progress" : "Upcoming", key = week + ":" + idx, mine = myKey();
+    var showProb = !final && m.teams.length === 2 && m.teams.every(function (t) { return t.win_probability != null; });
+    var open = 0;
+    if (!final && (LINEUPS || DATA.lineups)) (m.teams || []).forEach(function (t) { open += openSlots(t, week); });
+    var rows = (m.teams || []).map(function (t) {
+      var win = m.winner_team_key && t.team_key === m.winner_team_key, sub = "";
+      var lead = !final && m.status === "midevent" && m.teams.length === 2 && m.teams.every(function (x) { return x.points != null; }) && t.points > Math.max.apply(null, m.teams.filter(function (x) { return x !== t; }).map(function (x) { return x.points; }));
+      if (!final && t.projected != null) sub = '<span class="yh-sub">Proj ' + fmt(m.status === "midevent" && t.points != null ? Math.max(t.projected, t.points) : t.projected) + (showProb ? " · " + Math.round(t.win_probability * 100) + "% to win" : "") + "</span>";
+      return '<div class="yl-row' + (win ? " win" : "") + (lead ? " lead" : "") + '"><span class="yl-name">' + avatar(t.name, t.team_key) + '<span class="yh-nm">' + esc(t.name) + sub + '</span></span><span class="yl-pts">' + (t.points == null ? "–" : fmt(t.points)) + "</span></div>";
+    }).join("");
+    var bar = "";
+    if (showProb) {
+      var pa = Math.round(m.teams[0].win_probability * 100), pb = 100 - pa;
+      bar = '<div class="yh-probwrap"><span>' + pa + '%</span><div class="yh-prob" role="img" aria-label="Win chance: ' + esc(m.teams[0].name) + " " + pa + "%, " + esc(m.teams[1].name) + " " + pb + '%"><span style="width:' + pa + '%"></span></div><span>' + pb + "%</span></div>";
+    }
+    var isMine = mine && (m.teams || []).some(function (t) { return t.team_key === mine; });
+    var gh = '<div class="yh-gh"><span class="yh-chip2' + (m.status === "midevent" ? " live" : "") + '">' + (m.status === "midevent" ? "<i></i>" : "") + label + (m.is_playoffs ? (m.is_consolation ? " · Consolation" : " · Playoffs") : "") +
+      (open ? '<span class="yh-open" title="A starting spot had no player in Yahoo\'s last update">' + open + (open === 1 ? " open slot" : " open slots") + esc(asOfText()) + "</span>" : "") + '</span><span class="yh-chev" aria-hidden="true">' + (openKey === key ? "\u2303" : "\u203A") + "</span></div>";
+    var html = '<div class="yl-game yh-game' + (final ? " fin" : m.status === "midevent" ? " live" : " up") + (openKey === key ? " open" : "") + (isMine ? " yh-mine" : "") + '" data-key="' + key + '" role="button" tabindex="0" aria-expanded="' + (openKey === key) + '" title="Show lineups">' +
+      gh + rows + bar + "</div>";
+    if (openKey === key) {
+      html += '<div class="yh-lineup"><button type="button" class="yh-close" data-close="1" aria-label="Close lineups">&times;</button><div class="yh-lineup-cols">' +
+        m.teams.map(function (t) { return "<div>" + lineupTable(t, week) + "</div>"; }).join("") + "</div>" +
+        (m.teams.length === 2 ? '<div class="yh-h2h">' + h2hTable(m.teams[0], m.teams[1], week) + "</div>" : "") + "</div>";
+    }
+    return html;
+  }
+  function matchupsHtml() {
+    if (!DATA) return "";
     var ws = weeksList();
-    if (!ws.length) { mxEl.innerHTML = '<p class="yl-empty">No matchups yet.</p>'; return; }
+    if (!ws.length) return '<p class="yl-empty">No matchups yet.</p>';
     if (week == null || ws.indexOf(week) < 0) {
       var cw = DATA.league && Number(DATA.league.current_week);
       week = ws.indexOf(cw) >= 0 ? cw : ws[ws.length - 1];
@@ -12938,29 +13079,33 @@ fetchWeeklyMatchups();
     var picker = '<div class="yh-weeknav"><button type="button" class="yh-wk" data-wk="-1" aria-label="Previous week"' + (wi <= 0 ? " disabled" : "") + '>&lsaquo;</button><select id="yh-week" aria-label="Choose a week">' + ws.map(function (w) {
       return '<option value="' + w + '"' + (w === week ? " selected" : "") + ">Week " + w + "</option>";
     }).join("") + '</select><button type="button" class="yh-wk" data-wk="1" aria-label="Next week"' + (wi >= ws.length - 1 ? " disabled" : "") + '>&rsaquo;</button></div>';
-    var ms = DATA.scores[String(week)] || [];
-    var games = ms.map(function (m, idx) {
-      var final = m.status === "postevent", label = final ? "Final" : m.status === "midevent" ? "In progress" : "Upcoming", key = week + ":" + idx;
-      var showProb = !final && m.teams.length === 2 && m.teams.every(function (t) { return t.win_probability != null; });
-      var rows = (m.teams || []).map(function (t) {
-        var win = m.winner_team_key && t.team_key === m.winner_team_key, sub = "";
-        var lead = !final && m.status === "midevent" && m.teams.length === 2 && m.teams.every(function (x) { return x.points != null; }) && t.points > Math.max.apply(null, m.teams.filter(function (x) { return x !== t; }).map(function (x) { return x.points; }));
-        if (!final && t.projected != null) sub = '<span class="yh-sub">Proj ' + fmt(m.status === "midevent" && t.points != null ? Math.max(t.projected, t.points) : t.projected) + (showProb ? " · " + Math.round(t.win_probability * 100) + "% to win" : "") + "</span>";
-        return '<div class="yl-row' + (win ? " win" : "") + (lead ? " lead" : "") + '"><span class="yl-name">' + avatar(t.name, t.team_key) + '<span class="yh-nm">' + esc(t.name) + sub + '</span></span><span class="yl-pts">' + (t.points == null ? "–" : fmt(t.points)) + "</span></div>";
-      }).join("");
-      var bar = showProb ? '<div class="yh-prob" title="Win probability"><span style="width:' + Math.round(m.teams[0].win_probability * 100) + '%"></span></div>' : "";
-      var gh = '<div class="yh-gh"><span class="yh-chip2' + (m.status === "midevent" ? " live" : "") + '">' + (m.status === "midevent" ? "<i></i>" : "") + label + (m.is_playoffs ? (m.is_consolation ? " · Consolation" : " · Playoffs") : "") + '</span><span class="yh-chev" aria-hidden="true">' + (openKey === key ? "\u2303" : "\u203A") + "</span></div>";
-      var html = '<div class="yl-game yh-game' + (final ? " fin" : m.status === "midevent" ? " live" : " up") + (openKey === key ? " open" : "") + '" data-key="' + key + '" role="button" tabindex="0" aria-expanded="' + (openKey === key) + '" title="Show lineups">' +
-        gh + rows + bar + "</div>";
-      if (openKey === key) {
-        html += '<div class="yh-lineup"><button type="button" class="yh-close" data-close="1" aria-label="Close lineups">&times;</button><div class="yh-lineup-cols">' +
-          m.teams.map(function (t) { return "<div>" + lineupTable(t, week) + "</div>"; }).join("") + "</div></div>";
-      }
-      return html;
+    var ms = DATA.scores[String(week)] || [], mine = myKey();
+    var items = ms.map(function (m, idx) { return { m: m, idx: idx, mine: !!(mine && (m.teams || []).some(function (t) { return t.team_key === mine; })) }; });
+    var groups = [];
+    var anyPlayoff = ms.some(function (m) { return m.is_playoffs; });
+    var mineItems = items.filter(function (x) { return x.mine; });
+    var rest = items.filter(function (x) { return !x.mine; });
+    if (mineItems.length) groups.push({ label: "Your game", items: mineItems });
+    if (anyPlayoff) {
+      var rn = roundName(week);
+      var po = rest.filter(function (x) { return x.m.is_playoffs && !x.m.is_consolation; }), co = rest.filter(function (x) { return x.m.is_consolation; }), other = rest.filter(function (x) { return !x.m.is_playoffs; });
+      if (po.length) groups.push({ label: "Playoffs" + (rn ? ": " + rn : ""), items: po });
+      if (co.length) groups.push({ label: "Consolation", items: co });
+      if (other.length) groups.push({ label: "Other games", items: other });
+    } else if (rest.length) groups.push({ label: mineItems.length ? "Rest of the league" : "", items: rest });
+    var games = groups.map(function (g) {
+      return (g.label && groups.length > 1 || (g.label && anyPlayoff) ? '<div class="yh-grp">' + esc(g.label) + "</div>" : "") + g.items.map(function (x) { return gameHtml(x.m, x.idx); }).join("");
     }).join("");
-    mxEl.innerHTML = '<div class="wr-head"><h3 style="margin: 0;">Week ' + week + ' Matchups</h3><a href="#" class="wr-all-link" id="yh-all">Live Scores &rarr;</a></div>' +
+    return '<div class="wr-head"><h3 style="margin: 0;">Week ' + week + ' Matchups</h3><a href="#" class="wr-all-link" id="yh-all">Live Scores &rarr;</a></div>' +
       picker + '<div class="yl-games">' + (games || '<p class="yl-empty">No games this week.</p>') + "</div>";
   }
+  function renderMatchups() {
+    var h = matchupsHtml();
+    mxEl.innerHTML = h;
+    var lv = document.getElementById("yl-mx");
+    if (lv) lv.innerHTML = h.replace('id="yh-week"', 'id="yh-week-live"').replace('id="yh-all"', 'id="yh-all-live"');
+  }
+  window.YH_mxHtml = function () { var h = matchupsHtml(); return h.replace('id="yh-week"', 'id="yh-week-live"').replace('id="yh-all"', 'id="yh-all-live"'); };
 
   // ---- playoff picture / bracket ------------------------------------------------
   function renderPlayoffs() {
@@ -13062,9 +13207,11 @@ fetchWeeklyMatchups();
   function teamKeyOf(id) { return M.order.filter(function (k) { return tid(k) === String(id); })[0]; }
   function statTile(k, v) { return '<div class="yh-stat"><div class="k">' + k + '</div><div class="v">' + v + "</div></div>"; }
   function teamBars(key) {
-    var ws = M.fw.filter(function (w) { return M.wk[key][w] != null; });
+    var pts = {};
+    M.games.forEach(function (g) { if (!g.final) return; if (g.a.team_key === key) pts[g.w] = g.a.points; else if (g.b.team_key === key) pts[g.w] = g.b.points; });
+    var ws = Object.keys(pts).map(Number).filter(function (w) { return pts[w] != null; }).sort(function (a, b) { return a - b; });
     if (ws.length < 2) return "";
-    var W = window.innerWidth < 640 ? 340 : 640, H = window.innerWidth < 640 ? 160 : 170, pl = 8, pb = 22, pt = 18, n = ws.length, vals = ws.map(function (w) { return M.wk[key][w]; });
+    var W = window.innerWidth < 640 ? 340 : 640, H = window.innerWidth < 640 ? 160 : 170, pl = 8, pb = 22, pt = 18, n = ws.length, vals = ws.map(function (w) { return pts[w]; });
     var mx = Math.max.apply(null, vals.concat([M.lg])) * 1.08, bw = (W - pl * 2) / n, ph = H - pt - pb;
     function y(v) { return H - pb - (v / mx) * ph; }
     var bars = ws.map(function (w, i) {
@@ -13119,7 +13266,33 @@ fetchWeeklyMatchups();
       '<div class="yh-stats">' + tiles + "</div></div>" +
       (bars ? '<div class="card"><h3>Points by week</h3>' + bars + "</div>" : "") +
       '<div class="yh-two"><div class="card"><h3>Schedule &amp; results</h3><div style="overflow-x:auto"><table><thead><tr><th>Wk</th><th>Opponent</th><th class="n">Score</th><th class="n">Result</th></tr></thead><tbody>' +
-      (rows || '<tr><td colspan="4">No games yet.</td></tr>') + "</tbody></table></div>" + (mine.some(function (g) { return g.playoff; }) ? '<p class="yh-note">P = playoffs, C = consolation.</p>' : "") + "</div>" + lineup + "</div>";
+      (rows || '<tr><td colspan="4">No games yet.</td></tr>') + "</tbody></table></div>" + (mine.some(function (g) { return g.playoff; }) ? '<p class="yh-note">P = playoffs, C = consolation.</p>' : "") + "</div>" + lineup + "</div>" + teamExtra(key);
+  }
+  function teamExtra(key) {
+    var t = M.byKey[key], movesId = document.getElementById("waivers2026") ? "waivers2026" : "waivers";
+    function nmk(k) { var x = M.byKey[k]; return x ? x.name : k === "freeagents" ? "free agents" : k === "waivers" ? "waivers" : ""; }
+    var tx = (DATA.transactions || []).filter(function (x) { return x.status === "successful" && (x.players || []).some(function (p) { return p.to === key || p.from === key; }); })
+      .sort(function (a, b) { return (b.timestamp || 0) - (a.timestamp || 0); });
+    var moves = tx.slice(0, 8).map(function (x) {
+      var d = new Date((x.timestamp || 0) * 1000).toLocaleDateString(undefined, { month: "short", day: "numeric", timeZone: "America/New_York" });
+      var parts = (x.players || []).filter(function (p) { return p.to === key || p.from === key; }).map(function (p) {
+        if (x.type === "trade") return (p.to === key ? "Got " : "Sent ") + plink(p.name) + " " + (p.to === key ? "from " + esc(nmk(p.from)) : "to " + esc(nmk(p.to)));
+        return (p.action === "add" ? "Added " : "Dropped ") + plink(p.name) + ' <span class="yh-sub" style="display:inline">' + esc(p.pos || "") + "</span>";
+      });
+      return '<li><span class="yh-sub" style="display:inline">' + esc(d) + "</span> " + parts.join(", ") + "</li>";
+    }).join("");
+    var roster = (DATA.rosters && DATA.rosters[key]) || [], costs = "";
+    if (roster.length && window.SiteTeams && window.SiteTeams.keeperCost) {
+      var sn = window.SiteTeams.match(t.name), rows = roster.map(function (p) {
+        var c = null; try { c = window.SiteTeams.keeperCost(sn, p.name); } catch (e) {}
+        return { p: p, c: c };
+      }).filter(function (r) { return r.p.pos !== "DEF" && r.p.pos !== "K"; }).sort(function (a, b) { return (a.c || 99) - (b.c || 99); });
+      costs = "<table><thead><tr><th>Player</th><th>Pos</th><th class=\"n\">Round</th></tr></thead><tbody>" + rows.map(function (r) {
+        return "<tr><td>" + plink(r.p.name) + "</td><td>" + esc(r.p.pos || "") + '</td><td class="n">' + (r.c ? ord(r.c) : "&ndash;") + "</td></tr>";
+      }).join("") + '</tbody></table><p class="yh-note">What each player would cost to keep next year under this league\'s rules. The <a href="#/keeperplanner">Keeper Planner</a> shows the full picture.</p>';
+    }
+    return '<div class="yh-two yh-team-extra"><div class="card"><h3>Recent moves</h3>' + (moves ? "<ul>" + moves + "</ul>" : '<p class="yl-empty">No adds, drops or trades yet.</p>') +
+      '<p class="yh-note"><a href="#/' + movesId + '">All league moves</a></p></div>' + (costs ? '<div class="card"><h3>Keeper cost next year</h3>' + costs + "</div>" : "") + "</div>";
   }
   function showTeam(id, fromRoute) {
     if (!teamEl) return;
@@ -13242,9 +13415,10 @@ fetchWeeklyMatchups();
   }
 
   // ---- events -------------------------------------------------------------------
-  mxEl.addEventListener("change", function (e) {
-    if (e.target && e.target.id === "yh-week") { week = Number(e.target.value); openKey = null; renderMatchups(); }
-  });
+  function mxChange(e) {
+    if (e.target && (e.target.id === "yh-week" || e.target.id === "yh-week-live")) { week = Number(e.target.value); openKey = null; renderMatchups(); }
+  }
+  mxEl.addEventListener("change", mxChange);
   function loadLineups(force) {
     if (lineupsLoading || (!force && (LINEUPS || DATA.lineups))) return;
     lineupsLoading = true;
@@ -13252,26 +13426,28 @@ fetchWeeklyMatchups();
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
         LINEUPS = (j && j.lineups) || {};
-        if (window.YH_LIVE_LAST && window.YH_LIVE_LAST.lineups) LINEUPS = Object.assign({}, LINEUPS, window.YH_LIVE_LAST.lineups);
+        window.YH_LINEUPS_UPDATED = j && j.updated;
+        var lv = window.YH_LIVE_LAST;
+        if (lv && lv.lineups && (!j || !j.updated || !lv.updated || String(lv.updated) > String(j.updated))) { LINEUPS = Object.assign({}, LINEUPS, lv.lineups); window.YH_LINEUPS_UPDATED = lv.updated; }
       })
       .catch(function () { LINEUPS = LINEUPS || {}; })
       .then(function () { lineupsLoading = false; if (DATA) { renderMatchups(); renderBody(); refreshTeam(); } });
   }
   function toggleGame(el) {
-    var k = el.getAttribute("data-key");
+    var k = el.getAttribute("data-key"), root = el.closest("#yl-mx") ? document.getElementById("yl-mx") : mxEl;
     openKey = openKey === k ? null : k;
     renderMatchups();
-    var open = mxEl.querySelector(".yh-lineup");
+    var open = (document.getElementById(root.id) || mxEl).querySelector(".yh-lineup");
     if (open && open.scrollIntoView) open.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
-  mxEl.addEventListener("click", function (e) {
+  function mxClick(e) {
     var wb = e.target.closest("[data-wk]");
     if (wb) {
-      var sel = document.getElementById("yh-week"), ni = sel ? sel.selectedIndex + Number(wb.getAttribute("data-wk")) : -1;
+      var nav = wb.closest(".yh-weeknav"), sel = nav ? nav.querySelector("select") : document.getElementById("yh-week"), ni = sel ? sel.selectedIndex + Number(wb.getAttribute("data-wk")) : -1;
       if (sel && ni >= 0 && ni < sel.options.length) { sel.selectedIndex = ni; week = Number(sel.value); openKey = null; renderMatchups(); }
       return;
     }
-    if (e.target.closest("#yh-all")) {
+    if (e.target.closest("#yh-all, #yh-all-live")) {
       e.preventDefault();
       var nav = document.querySelector('nav button[data-tab="yahoolive"]'); if (nav) nav.click();
       return;
@@ -13279,12 +13455,20 @@ fetchWeeklyMatchups();
     if (e.target.closest("[data-close]")) { openKey = null; renderMatchups(); return; }
     if (e.target.closest(".yh-lineup")) return;
     var g = e.target.closest(".yh-game"); if (g) toggleGame(g);
-  });
-  mxEl.addEventListener("keydown", function (e) {
+  }
+  function mxKey(e) {
     if (e.key !== "Enter" && e.key !== " ") return;
     var g = e.target.closest && e.target.closest(".yh-game");
     if (g && e.target === g) { e.preventDefault(); toggleGame(g); }
-  });
+  }
+  mxEl.addEventListener("click", mxClick);
+  mxEl.addEventListener("keydown", mxKey);
+  var lsBody = document.getElementById("yl-body");
+  if (lsBody) {
+    lsBody.addEventListener("click", function (e) { if (e.target.closest("#yl-mx")) mxClick(e); });
+    lsBody.addEventListener("change", function (e) { if (e.target.closest("#yl-mx")) mxChange(e); });
+    lsBody.addEventListener("keydown", function (e) { if (e.target.closest && e.target.closest("#yl-mx")) mxKey(e); });
+  }
   if (inEl) {
     inEl.addEventListener("click", function (e) {
       var t = e.target.closest("[data-itab]");
@@ -13304,7 +13488,8 @@ fetchWeeklyMatchups();
       else if (e.target.id === "yh-chart-team") { chartTeam = e.target.value; renderBody(); }
     });
   }
-  window.addEventListener("site-data-ready", function () { if (DATA && M) { renderStandings(); renderPlayoffs(); } });
+  window.addEventListener("site-data-ready", function () { if (DATA && M) { renderStandings(); renderPlayoffs(); renderMatchups(); renderInsights(); refreshTeam(); } });
+  window.addEventListener("yh-myteam", function () { if (DATA && M) { renderMatchups(); refreshTeam(); } });
 
   // ---- load and keep fresh ---------------------------------------------------------
   function apply(j, first) {
@@ -13364,7 +13549,7 @@ fetchWeeklyMatchups();
   function apply(p) {
     root.setAttribute("data-theme-pref", p);
     root.setAttribute("data-theme", p === "auto" ? (mq && mq.matches ? "softdark" : "paper") : p);
-    btn.textContent = "\u25D0 " + label(p);
+    btn.innerHTML = '<svg class="yh-ticon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>' + label(p);
     btn.setAttribute("aria-label", "Color theme: " + label(p) + ". Tap to change.");
     btn.setAttribute("aria-haspopup", "menu");
     var bs = menu.querySelectorAll("button");
@@ -13386,7 +13571,7 @@ fetchWeeklyMatchups();
   apply(pref());
 })();
 </script>
-<script>window.YH_GROUPS = [{"id": "season", "label": "Season", "tabs": [["yahoolive", "Live Scores"], ["results", "Results"], ["waivers", "Waivers"], ["trades", "Trades"], ["freeagents", "Free Agents"], ["teams2026", "Teams"]]}, {"id": "keepers", "label": "Keepers & Draft", "tabs": [["keepers", "Keepers"], ["keeperplanner", "Keeper Planner"], ["tradeanalyzer", "Trade Analyzer"], ["draft", "2026 Draft"], ["draftorder", "Draft Order"], ["mockdraft", "Mock Draft"]]}, {"id": "archive", "label": "2025 Archive", "tabs": [["teams", "2025 Teams"], ["draft2025", "2025 Draft"], ["trades2025", "2025 Trades"], ["history", "History"]]}, {"id": "more", "label": "Rules & Export", "tabs": [["rules", "Rules"], ["export", "Export"]]}];</script>
+<script>window.YH_GROUPS = [{"id": "season", "label": "Season", "tabs": [["yahoolive", "Live Scores"], ["results", "Results"], ["waivers", "Moves"], ["trades", "Trades"], ["freeagents", "Free Agents"], ["teams2026", "Teams"]]}, {"id": "keepers", "label": "Keepers & Draft", "tabs": [["keepers", "Keepers"], ["keeperplanner", "Keeper Planner"], ["tradeanalyzer", "Trade Analyzer"], ["draft", "2026 Draft"], ["draftorder", "Draft Order"], ["mockdraft", "Mock Draft"]]}, {"id": "archive", "label": "2025 Archive", "tabs": [["teams", "2025 Teams"], ["draft2025", "2025 Draft"], ["trades2025", "2025 Trades"], ["history", "History"]]}, {"id": "more", "label": "Rules & Export", "tabs": [["rules", "Rules"], ["export", "Export"]]}];</script>
 <script>
 /* Season labels ("2026 Draft", "2025 Archive", ...) follow the season saved in the
    league data (currentSeason.year). The page is written for 2026; when the data
@@ -13626,10 +13811,10 @@ fetchWeeklyMatchups();
       rows.slice(0, shown).map(function (p) {
         var inj = p.status ? '<span class="fa-inj" title="Injury status">' + esc(p.status) + "</span>" : "";
         var tr = p.delta == null ? "–" : p.delta > 0 ? '<span class="fa-up">&#9650;' + p.delta + "</span>" : p.delta < 0 ? '<span class="fa-down">&#9660;' + Math.abs(p.delta) + "</span>" : "0";
-        return "<tr><td>" + esc(p.name) + inj + '<span class="fa-sub">' + esc(p.pos) + (p.team ? " · " + esc(String(p.team).toUpperCase()) : "") + (p.bye ? " · bye wk " + p.bye : "") + '</span></td><td class="n">' + (p.points == null ? "–" : Number(p.points).toFixed(1)) + '</td><td class="n">' + (p.owned == null ? "–" : p.owned + "%") + '</td><td class="n">' + tr + "</td></tr>";
+        return '<tr><td><button type="button" class="yh-plink" data-player="' + esc(p.name) + '">' + esc(p.name) + "</button>" + inj + '<span class="fa-sub">' + esc(p.pos) + (p.team ? " · " + esc(String(p.team).toUpperCase()) : "") + (p.bye ? " · bye wk " + p.bye : "") + '</span></td><td class="n">' + (p.points == null ? "–" : Number(p.points).toFixed(1)) + '</td><td class="n">' + (p.owned == null ? "–" : p.owned + "%") + '</td><td class="n">' + tr + "</td></tr>";
       }).join("") + "</tbody></table></div>" +
       (more ? '<button type="button" class="fa-chip fa-more" id="fa-more">Show more (' + (rows.length - shown) + ")</button>" : "") +
-      '<p class="yh-note">Players not on any team in this league, best season scorers first. Top 25 at each position. Owned % is across all of Yahoo; trend is the recent change. Add players in the Yahoo app. ' + (when ? "Updated " + esc(when) + ". " : "") +
+      '<p class="yh-note">Players not on any team in this league, best season scorers first. Top 25 at each position. Owned % is across all of Yahoo; trend is the recent change. ' + (window.YH_YAHOO_PLAYERS ? 'Add players on <a href="' + esc(window.YH_YAHOO_PLAYERS) + '" target="_blank" rel="noopener noreferrer">Yahoo</a>. ' : "Add players in the Yahoo app. ") + (when ? "Updated " + esc(when) + ". " : "") +
       'Fantasy data provided by <a href="https://sports.yahoo.com/developer/" target="_blank" rel="noopener noreferrer">Yahoo Fantasy</a>.</p>';
   }
   function load() {
@@ -13983,8 +14168,8 @@ fetchWeeklyMatchups();
     sheet.classList.remove("open");
   }
   function buildSheet() {
-    var html = "";
-    (window.YH_GROUPS || []).forEach(function (g) {
+    var html = window.YH_sheetTop ? window.YH_sheetTop() : "";
+    ((window.YH_sheetGroups && window.YH_sheetGroups()) || window.YH_GROUPS || []).forEach(function (g) {
       html += '<div class="grp">' + g.label + "</div>";
       g.tabs.forEach(function (t) { html += '<button type="button" role="menuitem" data-tab-go="' + t[0] + '">' + t[1] + "</button>"; });
     });
@@ -14005,7 +14190,7 @@ fetchWeeklyMatchups();
     var b = e.target.closest("button[data-go]"); if (!b) return;
     var id = b.getAttribute("data-go");
     if (id === "more") {
-      if (!sheet.innerHTML) buildSheet();
+      buildSheet();
       var open = sheet.classList.toggle("open"); b.setAttribute("aria-expanded", open ? "true" : "false"); mark();
     } else go(id);
   });
@@ -14017,6 +14202,453 @@ fetchWeeklyMatchups();
   setTimeout(mark, 300);
 })();
 </script>
+<style>
+  /* ---- Usability batch (Dec 2026): your team, League moves, player cards, season menu ---- */
+  .yh-plink { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; text-decoration: underline dotted color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 3px; }
+  .yh-plink:hover { color: var(--link); }
+  .yh-mycard { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; margin: 0 0 16px; }
+  .yh-mycard h3 { margin: 0 0 4px; font-size: 1.02rem; }
+  .yh-mycard p { margin: 0 0 10px; color: var(--muted); font-size: 0.9rem; }
+  .yh-mycard .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .yh-mycard select { flex: 1 1 220px; min-height: 44px; font-size: 1rem; }
+  .yh-btn { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+  .yh-btn.primary { background: var(--link); border-color: var(--link); color: var(--panel); }
+  .yh-since { margin: -6px 0 16px; padding: 10px 14px; border-radius: 12px; background: var(--panel); border: 1px solid var(--border); font-size: 0.92rem; color: var(--text); }
+  .yh-since a { color: var(--link); font-weight: 600; }
+  .yl-game.yh-mine { box-shadow: 0 0 0 2px var(--link); }
+  tr.yh-mine > td { background: color-mix(in srgb, var(--link) 11%, transparent) !important; }
+  .yh-grp { margin: 18px 0 8px; font-size: 0.78rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); grid-column: 1 / -1; }
+  .yh-grp:first-child { margin-top: 4px; }
+  .yh-open { margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, var(--bad) 16%, transparent); color: var(--bad); font-size: 0.72rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
+  tr.yh-empty-slot td { color: var(--bad); font-weight: 650; }
+  .yh-probwrap { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .yh-probwrap .yh-prob { flex: 1; margin: 0 !important; }
+  .yh-h2h { display: none; }
+  .yh-h2h table { width: 100%; font-size: 0.86rem; }
+  .yh-h2h td { padding: 7px 4px; vertical-align: top; }
+  .yh-h2h td.s { text-align: center; color: var(--muted); font-size: 0.72rem; font-weight: 700; white-space: nowrap; width: 46px; }
+  .yh-h2h td.b { text-align: right; }
+  .yh-h2h .pts { display: block; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.8rem; }
+  .yh-h2h tr.tot td { font-weight: 750; border-top: 1px solid var(--border); }
+  .yh-h2h details { margin-top: 8px; }
+  .yh-h2h summary { cursor: pointer; color: var(--link); font-weight: 600; min-height: 36px; display: flex; align-items: center; }
+  @media (max-width: 699px) { .yh-lineup-cols { display: none !important; } .yh-h2h { display: block; } }
+  #yahoolive #yl-mx .wr-head { display: none; }
+  #yahoolive #yl-tabs { display: none !important; }
+  .yl-links { font-size: 0.88rem; color: var(--muted); margin: 0 0 12px; }
+  .yl-links a { color: var(--link); }
+  .commish-date { display: block; margin-top: 4px; font-size: 0.74rem; color: var(--muted); font-weight: 500; }
+  /* League moves */
+  .mv-ctl { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .mv-ctl input[type="search"] { flex: 1 1 100%; min-height: 44px; font-size: 1rem; padding: 0 12px; }
+  .mv-ctl select { flex: 1 1 140px; min-height: 44px; font-size: 0.95rem; }
+  .mv-chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; margin-bottom: 10px; }
+  .mv-chip { flex: 0 0 auto; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); font: inherit; font-size: 0.9rem; cursor: pointer; }
+  .mv-chip[aria-pressed="true"] { background: var(--text); color: var(--panel); border-color: var(--text); font-weight: 650; }
+  .mv-wk { margin: 16px 0 6px; font-size: 0.76rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .mv-item { padding: 10px 0; border-top: 1px solid var(--border); }
+  .mv-item:first-of-type { border-top: 0; }
+  .mv-top { display: flex; justify-content: space-between; gap: 10px; font-weight: 650; }
+  .mv-top a { color: var(--text); text-decoration: none; }
+  .mv-top a:hover { color: var(--link); }
+  .mv-top .d { color: var(--muted); font-weight: 400; font-size: 0.86rem; white-space: nowrap; }
+  .mv-line { font-size: 0.92rem; margin-top: 3px; }
+  .mv-line b { font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; margin-right: 6px; }
+  .mv-add b { color: var(--good); } .mv-drop b { color: var(--bad); } .mv-trade b { color: var(--link); }
+  .mv-line .sub { color: var(--muted); font-size: 0.82rem; }
+  .mv-item.yh-mine { background: color-mix(in srgb, var(--link) 8%, transparent); margin: 0 -10px; padding: 10px; border-radius: 10px; }
+  .mv-count { color: var(--muted); font-size: 0.86rem; margin: 0 0 6px; }
+  /* Player card */
+  .yh-pcard-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 120; display: flex; align-items: flex-end; justify-content: center; }
+  .yh-pcard { background: var(--panel); color: var(--text); width: min(560px, 100%); max-height: 86vh; overflow-y: auto; border-radius: 16px 16px 0 0; padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); box-shadow: 0 -10px 40px rgba(0,0,0,0.35); }
+  @media (min-width: 700px) { .yh-pcard-bg { align-items: center; } .yh-pcard { border-radius: 16px; } }
+  .yh-pcard h3 { margin: 0; font-size: 1.2rem; }
+  .yh-pcard .sub { color: var(--muted); font-size: 0.88rem; margin: 2px 0 12px; }
+  .yh-pcard .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .yh-pcard .fact { background: var(--panel-2); border-radius: 10px; padding: 8px 10px; }
+  .yh-pcard .fact .k { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .yh-pcard .fact .v { font-weight: 700; margin-top: 2px; }
+  .yh-pcard h4 { margin: 14px 0 6px; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .yh-pcard table { width: 100%; font-size: 0.88rem; }
+  .yh-pcard .x { float: right; min-width: 44px; min-height: 44px; border: 0; background: none; color: var(--text); font-size: 1.6rem; cursor: pointer; margin: -10px -10px 0 0; }
+  .yh-pcard ul { margin: 0; padding-left: 18px; font-size: 0.9rem; }
+  /* Keeper Planner tick boxes and theme icon */
+  #kp-table input[type="checkbox"] { width: 24px; height: 24px; }
+  #kp-table tr { cursor: default; }
+  .yh-ticon { width: 14px; height: 14px; vertical-align: -2px; margin-right: 4px; }
+  .yh-team-extra ul { margin: 0; padding-left: 18px; }
+  .yh-team-extra li { margin: 4px 0; font-size: 0.92rem; }
+  .yh-team-extra .yh-note { margin-top: 8px; }
+</style>
+<script>
+// Usability batch (Dec 2026). Everything here runs in the visitor's browser and
+// is saved only on their device (which team is theirs, when they last visited).
+(function () {
+  "use strict";
+  var SITE = String(location.pathname.split("/")[1] || "site");
+  var K_TEAM = "yhMyTeam:" + SITE, K_ASKED = "yhMyTeamAsked:" + SITE, K_LAST = "yhLastVisit:" + SITE, K_LASTWK = "yhLastWeek:" + SITE;
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, String(v)); } catch (e) { return null; } return null; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function $(id) { return document.getElementById(id); }
+  function tidOf(k) { return (/\.t\.(\d+)$/.exec(String(k || "")) || [])[1] || ""; }
+  function f2(n) { return n == null || isNaN(n) ? "–" : Number(n).toFixed(2); }
+  function ord(n) { var s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+  function nrm(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+  function day(ts) { var d = new Date(ts); return isNaN(d) ? "" : d.toLocaleDateString(undefined, { month: "short", day: "numeric", timeZone: "America/New_York" }); }
+
+  var L = null, LU = null, luLoading = null;
+  var MOVES_ID = $("waivers2026") ? "waivers2026" : "waivers";
+  var TRADES_ID = $("trades2026") ? "trades2026" : "trades";
+
+  window.YH_myTeam = function () { return ls(K_TEAM) || null; };
+  function myKey() { var k = ls(K_TEAM); return k && L && L.standings.some(function (t) { return t.team_key === k; }) ? k : (k || null); }
+  function teamOf(k) { return L && L.standings.filter(function (t) { return t.team_key === k; })[0]; }
+  function nameOf(k) { var t = teamOf(k); return t ? t.name : k === "freeagents" ? "Free agents" : k === "waivers" ? "Waivers" : ""; }
+  function phase() {
+    if (!L || !L.league) return "season";
+    var lg = L.league, today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+    if (lg.is_finished === true || lg.is_finished === 1) return "off";
+    if (lg.end_date && today > lg.end_date) return "off";
+    if (lg.start_date && today < lg.start_date) return "off";
+    return "season";
+  }
+
+  // ---- Excel library, loaded only when someone builds an export ----------------------
+  var xl = null;
+  window.YH_loadExcel = function () {
+    if (window.ExcelJS) return Promise.resolve();
+    if (xl) return xl;
+    xl = new Promise(function (res, rej) {
+      var s = document.createElement("script");
+      s.src = "https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js";
+      s.onload = function () { res(); }; s.onerror = function () { xl = null; rej(new Error("Couldn't load the Excel tool. Check your connection and try again.")); };
+      document.head.appendChild(s);
+    });
+    return xl;
+  };
+
+  // ---- your team --------------------------------------------------------------------------
+  function setMine(k) {
+    if (k) ls(K_TEAM, k); else ls(K_TEAM, null);
+    ls(K_ASKED, "1");
+    window.dispatchEvent(new Event("yh-myteam"));
+    var kp = $("kp-team"); if (kp && k && window.SiteTeams) {
+      var sn = window.SiteTeams.match(nameOf(k));
+      for (var i = 0; i < kp.options.length; i++) if (kp.options[i].value === sn) { kp.value = sn; kp.dispatchEvent(new Event("change", { bubbles: true })); break; }
+    }
+    refreshAll();
+  }
+  function pickerHtml(open) {
+    var mine = myKey();
+    var opts = L.standings.slice().sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); }).map(function (t) {
+      return '<option value="' + esc(t.team_key) + '"' + (t.team_key === mine ? " selected" : "") + ">" + esc(t.name) + ((t.managers || []).length ? " (" + esc(t.managers.join(", ")) + ")" : "") + "</option>";
+    }).join("");
+    return '<div class="yh-mycard" id="yh-mycard" role="region" aria-label="Your team"><h3>Which team is yours?</h3><p>Saved on this device only. Your game shows first and your team is highlighted across the site.</p>' +
+      '<div class="row"><select id="yh-my-sel" aria-label="Your team"><option value="">Choose your team</option>' + opts + '</select><button type="button" class="yh-btn primary" id="yh-my-save">Save</button>' +
+      (mine ? '<button type="button" class="yh-btn" id="yh-my-clear">Clear</button>' : "") + '<button type="button" class="yh-btn" id="yh-my-later">' + (open ? "Close" : "Not now") + "</button></div></div>";
+  }
+  var pickerOpen = false;
+  function renderPicker() {
+    var old = $("yh-mycard"); if (old) old.remove();
+    var anchor = $("commish-note"); if (!anchor || !L) return;
+    if (!pickerOpen && (myKey() || ls(K_ASKED))) return;
+    anchor.insertAdjacentHTML("afterend", pickerHtml(pickerOpen));
+  }
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("#yh-my-save")) { var v = $("yh-my-sel").value; if (!v) { $("yh-my-sel").focus(); return; } pickerOpen = false; setMine(v); return; }
+    if (e.target.closest("#yh-my-clear")) { pickerOpen = false; setMine(null); return; }
+    if (e.target.closest("#yh-my-later")) { pickerOpen = false; ls(K_ASKED, "1"); renderPicker(); return; }
+    if (e.target.closest("[data-yh-pick]")) {
+      e.preventDefault(); pickerOpen = true;
+      if (window.YH_activate) { window.YH_activate("home", true); if (window.YH_setHash) window.YH_setHash("home"); }
+      renderPicker(); var c = $("yh-mycard"); if (c && c.scrollIntoView) c.scrollIntoView({ block: "center" });
+    }
+  });
+  function renderFooter() {
+    var foot = document.querySelector("footer"); if (!foot || !L) return;
+    var p = $("yh-myfoot");
+    if (!p) { p = document.createElement("p"); p.id = "yh-myfoot"; p.className = "yh-footnote"; foot.appendChild(p); }
+    var k = myKey(), t = k && teamOf(k);
+    p.innerHTML = t ? 'Your team: <a href="#/team/' + tidOf(k) + '">' + esc(t.name) + '</a> · <a href="#" data-yh-pick="1">Change</a>' : '<a href="#" data-yh-pick="1">Pick your team</a>';
+  }
+  // Highlight your rows anywhere a team link is shown.
+  function markMine() {
+    var k = myKey(), id = tidOf(k);
+    document.querySelectorAll("tr.yh-mine").forEach(function (tr) { tr.classList.remove("yh-mine"); });
+    if (!id) return;
+    document.querySelectorAll('#standings-card a.yh-tlink[href="#/team/' + id + '"], #yh-playoffs a.yh-tlink[href="#/team/' + id + '"], #yh-insights a.yh-tlink[href="#/team/' + id + '"]').forEach(function (a) {
+      var tr = a.closest("tr"); if (tr) tr.classList.add("yh-mine");
+    });
+  }
+
+  // Show Yahoo's current team names on the pages that use the site's own team list.
+  function displayName(siteName) {
+    if (!L) return siteName;
+    var n = nrm(siteName), loose = null; if (!n) return siteName;
+    for (var i = 0; i < L.standings.length; i++) {
+      var y = nrm(L.standings[i].name);
+      if (y === n) return L.standings[i].name;
+      if (!loose && y.length >= 6 && n.length >= 6 && (y.indexOf(n) === 0 || n.indexOf(y) === 0)) loose = L.standings[i].name;
+    }
+    return loose || siteName;
+  }
+  window.YH_displayName = displayName;
+  window.YH_mySiteTeam = function () { var k = myKey(); return k && window.SiteTeams ? window.SiteTeams.match(nameOf(k)) : null; };
+  function displayNames() {
+    if (!L) return;
+    document.querySelectorAll("#teams2026-grid .team-card-name, #keepers-grid .team-card-name").forEach(function (el) {
+      var orig = el.getAttribute("data-site-name") || el.textContent; var d = displayName(orig);
+      if (!el.getAttribute("data-site-name")) el.setAttribute("data-site-name", orig);
+      if (el.textContent !== d) el.textContent = d;
+    });
+    var kp = $("kp-team");
+    if (kp) for (var i = 0; i < kp.options.length; i++) { var o = kp.options[i], d2 = displayName(o.value); if (o.textContent !== d2) o.textContent = d2; }
+  }
+
+  // ---- since your last visit ----------------------------------------------------------------
+  var visitStart = Date.now(), prevVisit = Number(ls(K_LAST) || 0), prevWeek = Number(ls(K_LASTWK) || 0);
+  function saveVisit() { if (Date.now() - visitStart > 15000 || document.visibilityState === "hidden") { ls(K_LAST, Date.now()); if (L && L.league) ls(K_LASTWK, L.league.current_week || 0); } }
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") saveVisit(); });
+  setTimeout(saveVisit, 16000);
+  function txList() { return (L && L.transactions || []).filter(function (t) { return t.status === "successful" && /^(add|drop|add\/drop|trade)$/.test(t.type || ""); }); }
+  function involves(t, k) { return (t.players || []).some(function (p) { return p.to === k || p.from === k; }); }
+  function renderSince() {
+    var old = $("yh-since"); if (old) old.remove();
+    var anchor = $("yh-mycard") || $("commish-note");
+    if (!anchor || !L || !prevVisit || Date.now() - prevVisit < 3 * 3600000) return;
+    var since = txList().filter(function (t) { return (t.timestamp || 0) * 1000 > prevVisit; });
+    var mine = myKey(), mineN = mine ? since.filter(function (t) { return involves(t, mine); }).length : 0;
+    var parts = [];
+    if (since.length) parts.push(since.length + (since.length === 1 ? " move" : " moves") + (mineN ? ", " + mineN + " by your team" : ""));
+    var cw = L.league && Number(L.league.current_week) || 0;
+    if (prevWeek && cw > prevWeek) parts.push("Week " + prevWeek + (cw - prevWeek > 1 ? " to " + (cw - 1) : "") + " results are in");
+    if (!parts.length) return;
+    var h = '<div class="yh-since" id="yh-since">Since your last visit on ' + esc(day(prevVisit)) + ": " + esc(parts.join(" · ")) + "." +
+      (since.length ? ' <a href="#" id="yh-since-go">See the moves</a>' : "") + "</div>";
+    anchor.insertAdjacentHTML("afterend", h);
+  }
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest("#yh-since-go")) return;
+    e.preventDefault(); MV.since = prevVisit; MV.shown = 60; go(MOVES_ID);
+  });
+  function go(id) { if (window.YH_activate && window.YH_activate(id, true)) { if (window.YH_setHash) window.YH_setHash(id); } window.scrollTo(0, 0); }
+
+  // ---- League moves (adds, drops and trades from Yahoo) --------------------------------------
+  var MV = { who: "all", type: "all", pos: "all", q: "", since: 0, shown: 60 };
+  function weekOf(ts) {
+    var lg = L.league || {}; if (!lg.start_date) return null;
+    var p = lg.start_date.split("-"), start = Date.UTC(+p[0], +p[1] - 1, +p[2], 9);
+    var w = Math.floor((ts * 1000 - start) / (7 * 86400000)) + 1;
+    if (w < 1) return 0; return Math.min(w, Number(lg.end_week) || w);
+  }
+  function plink(name) { return '<button type="button" class="yh-plink" data-player="' + esc(name) + '">' + esc(name) + "</button>"; }
+  function pline(cls, label, p, extra) {
+    return '<div class="mv-line ' + cls + '"><b>' + label + "</b>" + plink(p.name) + ' <span class="sub">' + esc(p.pos || "") + (p.team ? " · " + esc(String(p.team).toUpperCase()) : "") + (extra || "") + "</span></div>";
+  }
+  function teamLink(k) { var id = tidOf(k), n = nameOf(k); return id ? '<a href="#/team/' + id + '">' + esc(n) + "</a>" : esc(n); }
+  function renderMoves() {
+    var sec = $(MOVES_ID); if (!sec || !L) return;
+    var box = $("yh-moves");
+    if (!box) {
+      var h2 = sec.querySelector("h2"); if (h2) h2.textContent = "League moves";
+      Array.prototype.forEach.call(sec.querySelectorAll(":scope > .card"), function (c) { c.style.display = "none"; });
+      box = document.createElement("div"); box.id = "yh-moves"; box.className = "card"; sec.appendChild(box);
+      box.addEventListener("click", function (e) {
+        var c = e.target.closest("[data-mv]"); if (c) { var kv = c.getAttribute("data-mv").split("="); MV[kv[0]] = kv[1]; MV.shown = 60; renderMoves(); return; }
+        if (e.target.closest("#mv-more")) { MV.shown += 60; renderMoves(); return; }
+        if (e.target.closest("#mv-clear-since")) { MV.since = 0; renderMoves(); }
+      });
+      box.addEventListener("input", function (e) { if (e.target.id === "mv-q") { MV.q = e.target.value; MV.shown = 60; drawList(); } });
+      box.addEventListener("change", function (e) { if (e.target.id === "mv-team") { MV.who = e.target.value; MV.shown = 60; renderMoves(); } if (e.target.id === "mv-type") { MV.type = e.target.value; MV.shown = 60; renderMoves(); } if (e.target.id === "mv-pos") { MV.pos = e.target.value; MV.shown = 60; renderMoves(); } });
+    }
+    var mine = myKey(), hasTrades = txList().some(function (t) { return t.type === "trade"; });
+    if (MV.who === "mine" && !mine) MV.who = "all";
+    var teams = L.standings.slice().sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
+    var q = box.querySelector("#mv-q"), qv = q ? q.value : MV.q;
+    box.innerHTML = '<div class="mv-chips" role="group" aria-label="Whose moves">' +
+      '<button type="button" class="mv-chip" data-mv="who=all" aria-pressed="' + (MV.who === "all") + '">Everyone</button>' +
+      (mine ? '<button type="button" class="mv-chip" data-mv="who=mine" aria-pressed="' + (MV.who === "mine") + '">Mine</button>' : '<button type="button" class="mv-chip" data-yh-pick="1">Pick your team</button>') +
+      "</div>" +
+      '<div class="mv-ctl"><input type="search" id="mv-q" placeholder="Search a player" aria-label="Search a player" autocomplete="off" value="' + esc(qv) + '">' +
+      '<select id="mv-team" aria-label="Team"><option value="all">All teams</option>' + teams.map(function (t) { return '<option value="' + esc(t.team_key) + '"' + (MV.who === t.team_key ? " selected" : "") + ">" + esc(t.name) + "</option>"; }).join("") + "</select>" +
+      '<select id="mv-type" aria-label="Kind of move"><option value="all">All moves</option><option value="adds"' + (MV.type === "adds" ? " selected" : "") + '>Adds and drops</option>' + (hasTrades ? '<option value="trades"' + (MV.type === "trades" ? " selected" : "") + ">Trades</option>" : "") + "</select>" +
+      '<select id="mv-pos" aria-label="Position"><option value="all">All positions</option>' + ["QB", "RB", "WR", "TE", "K", "DEF"].map(function (p) { return '<option value="' + p + '"' + (MV.pos === p ? " selected" : "") + ">" + p + "</option>"; }).join("") + "</select></div>" +
+      '<div id="mv-list"></div>' +
+      '<p class="yh-note">From Yahoo, newest first.' + (hasTrades ? "" : " No trades this season.") + ' The commissioner\'s trade log is on <a href="#/' + TRADES_ID + '">Trades</a>.' +
+      (L.updated ? " Updated " + esc(new Date(L.updated).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })) + "." : "") + "</p>";
+    drawList();
+  }
+  function drawList() {
+    var el = $("mv-list"); if (!el) return;
+    var mine = myKey(), term = MV.q.trim().toLowerCase();
+    var who = MV.who === "mine" ? mine : MV.who === "all" ? null : MV.who;
+    var list = txList().slice().sort(function (a, b) { return (b.timestamp || 0) - (a.timestamp || 0); }).filter(function (t) {
+      if (MV.since && (t.timestamp || 0) * 1000 <= MV.since) return false;
+      if (who && !involves(t, who)) return false;
+      if (MV.type === "trades" && t.type !== "trade") return false;
+      if (MV.type === "adds" && t.type === "trade") return false;
+      if (MV.pos !== "all" && !(t.players || []).some(function (p) { return String(p.pos || "").split(",").indexOf(MV.pos) >= 0 || p.pos === MV.pos; })) return false;
+      if (term && !(t.players || []).some(function (p) { return String(p.name).toLowerCase().indexOf(term) >= 0; })) return false;
+      return true;
+    });
+    var total = list.length, html = '<p class="mv-count">' + total + (total === 1 ? " move" : " moves") +
+      (MV.since ? " since your last visit on " + esc(day(MV.since)) + ' · <a href="#" id="mv-clear-since" onclick="return false">Show all</a>' : "") + "</p>", lastWk = -1;
+    list.slice(0, MV.shown).forEach(function (t) {
+      var w = weekOf(t.timestamp || 0);
+      if (w !== lastWk) { html += '<div class="mv-wk">' + (w ? "Week " + w : "Before Week 1") + "</div>"; lastWk = w; }
+      var ps = t.players || [], lines = "", teamsIn = [];
+      if (t.type === "trade") {
+        ps.forEach(function (p) { if (teamsIn.indexOf(p.from) < 0) teamsIn.push(p.from); if (teamsIn.indexOf(p.to) < 0) teamsIn.push(p.to); lines += pline("mv-trade", "Traded", p, " · to " + esc(nameOf(p.to))); });
+      } else {
+        ps.forEach(function (p) {
+          var tk = p.action === "add" ? p.to : p.from; if (teamsIn.indexOf(tk) < 0) teamsIn.push(tk);
+          lines += p.action === "add" ? pline("mv-add", "Added", p) : pline("mv-drop", "Dropped", p);
+        });
+      }
+      var isMine = mine && teamsIn.indexOf(mine) >= 0;
+      html += '<div class="mv-item' + (isMine ? " yh-mine" : "") + '"><div class="mv-top"><span>' + teamsIn.filter(function (k) { return tidOf(k); }).map(teamLink).join(" and ") + '</span><span class="d">' + esc(day((t.timestamp || 0) * 1000)) + "</span></div>" + lines + "</div>";
+    });
+    if (!total) html += '<p class="yl-empty">No moves match.</p>';
+    if (total > MV.shown) html += '<button type="button" class="mv-chip" id="mv-more">Show more (' + (total - MV.shown) + ")</button>";
+    el.innerHTML = html;
+  }
+
+  // ---- player cards -----------------------------------------------------------------------
+  function loadLU() {
+    if (LU) return Promise.resolve(LU);
+    if (luLoading) return luLoading;
+    luLoading = fetch("data/yahoo-lineups.json?v=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { LU = (j && j.lineups) || {}; return LU; }).catch(function () { LU = {}; return LU; });
+    return luLoading;
+  }
+  function ownerOf(name) {
+    var n = nrm(name), out = null;
+    Object.keys((L && L.rosters) || {}).some(function (k) { if ((L.rosters[k] || []).some(function (p) { return nrm(p.name) === n; })) { out = k; return true; } return false; });
+    return out;
+  }
+  function closeCard() { var c = $("yh-pcard-bg"); if (c) { c.remove(); if (lastFocus && lastFocus.focus) lastFocus.focus(); } }
+  var lastFocus = null;
+  function openCard(name) {
+    if (!L) return;
+    lastFocus = document.activeElement;
+    closeCard();
+    var n = nrm(name), owner = ownerOf(name), info = null;
+    ((owner && L.rosters[owner]) || []).forEach(function (p) { if (nrm(p.name) === n) info = p; });
+    var moves = txList().filter(function (t) { return (t.players || []).some(function (p) { if (nrm(p.name) === n) { info = info || p; return true; } return false; }); }).sort(function (a, b) { return (b.timestamp || 0) - (a.timestamp || 0); });
+    var bg = document.createElement("div"); bg.className = "yh-pcard-bg"; bg.id = "yh-pcard-bg";
+    bg.innerHTML = '<div class="yh-pcard" role="dialog" aria-modal="true" aria-labelledby="yh-pc-h"><button type="button" class="x" aria-label="Close">&times;</button><h3 id="yh-pc-h">' + esc(name) + '</h3><div class="sub" id="yh-pc-sub">' +
+      esc(info ? (info.pos || "") + (info.team ? " · " + String(info.team).toUpperCase() : "") : "") + '</div><div id="yh-pc-body"><p class="yl-empty">Loading&hellip;</p></div></div>';
+    document.body.appendChild(bg);
+    bg.querySelector(".x").focus();
+    loadLU().then(function (lu) {
+      var weeks = [], posTeam = null;
+      Object.keys(lu || {}).map(Number).sort(function (a, b) { return a - b; }).forEach(function (w) {
+        var wk = lu[String(w)] || {};
+        Object.keys(wk).forEach(function (tk) { (wk[tk] || []).forEach(function (p) { if (nrm(p.name) === n) { weeks.push({ w: w, k: tk, pts: p.points, slot: p.slot }); posTeam = posTeam || p; } }); });
+      });
+      if (!info && posTeam) { info = posTeam; var sub = $("yh-pc-sub"); if (sub) sub.textContent = (posTeam.pos || "") + (posTeam.team ? " · " + String(posTeam.team).toUpperCase() : ""); }
+      var cwk = L.league && Number(L.league.current_week) || 99, tot = 0, cnt = 0;
+      weeks.forEach(function (x) { if (x.pts != null && x.w < cwk) { tot += x.pts; cnt++; } });
+      var cost = null;
+      if (owner && window.SiteTeams && window.SiteTeams.keeperCost) { try { cost = window.SiteTeams.keeperCost(window.SiteTeams.match(nameOf(owner)), name); } catch (e) {} }
+      var facts = '<div class="facts"><div class="fact"><div class="k">On team</div><div class="v">' + (owner ? teamLink(owner) : "Free agent") + "</div></div>" +
+        '<div class="fact"><div class="k">Points before this week</div><div class="v">' + (cnt ? f2(tot) : "–") + "</div></div>" +
+        '<div class="fact"><div class="k">Avg per week</div><div class="v">' + (cnt ? f2(tot / cnt) : "–") + "</div></div>" +
+        '<div class="fact"><div class="k">Keeper cost next year</div><div class="v">' + (cost ? ord(cost) + " round" : owner ? "Not known" : "–") + "</div></div></div>";
+      var wtab = weeks.length ? "<h4>Points by week</h4><table><thead><tr><th>Wk</th><th>Team</th><th>Slot</th><th class=\"n\">Pts</th></tr></thead><tbody>" + weeks.slice().reverse().map(function (x) {
+        return "<tr><td>" + x.w + "</td><td>" + esc(nameOf(x.k)) + "</td><td>" + esc(x.slot || "") + '</td><td class="n">' + f2(x.pts) + "</td></tr>";
+      }).join("") + "</tbody></table>" : '<p class="yh-note">No weekly points on record for this season.</p>';
+      var mv = moves.length ? "<h4>Moves</h4><ul>" + moves.map(function (t) {
+        var p = (t.players || []).filter(function (x) { return nrm(x.name) === n; })[0];
+        var what = t.type === "trade" ? "Traded from " + nameOf(p.from) + " to " + nameOf(p.to) : p.action === "add" ? "Added by " + nameOf(p.to) : "Dropped by " + nameOf(p.from);
+        return "<li>" + esc(day((t.timestamp || 0) * 1000)) + ": " + esc(what) + "</li>";
+      }).join("") + "</ul>" : "";
+      var b = $("yh-pc-body"); if (b) b.innerHTML = facts + mv + wtab + '<p class="yh-note">Keeper cost uses this league\'s rules and this season\'s draft. Fantasy data provided by Yahoo Fantasy.</p>';
+    });
+  }
+  document.addEventListener("click", function (e) {
+    var pl = e.target.closest(".yh-plink[data-player]");
+    if (pl) { e.preventDefault(); e.stopPropagation(); openCard(pl.getAttribute("data-player")); return; }
+    var bg = $("yh-pcard-bg");
+    if (bg && (e.target === bg || e.target.closest(".yh-pcard .x"))) { closeCard(); return; }
+    if (bg && e.target.closest(".yh-pcard a")) closeCard();
+  }, true);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && $("yh-pcard-bg")) closeCard(); });
+
+  // ---- Keeper Planner: tap anywhere on a row to tick it ----------------------------------------
+  document.addEventListener("click", function (e) {
+    var tr = e.target.closest("#kp-table tr"); if (!tr || e.target.closest("input, a, button, select, label")) return;
+    var cb = tr.querySelector('input[type="checkbox"]'); if (cb && !cb.disabled) cb.click();
+  });
+
+  // ---- phone menu: follows the time of year, with your team on top ------------------------------
+  var ICON = {
+    home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
+    scores: '<path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/>',
+    moves: '<path d="M7 7h12l-3-3M17 17H5l3 3"/>',
+    standings: '<path d="M4 6h16M4 12h16M4 18h10"/>',
+    keepers: '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>',
+    planner: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>',
+    draft: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>'
+  };
+  function btn(go, label, icon) { return '<button type="button" data-go="' + go + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[icon] + "</svg>" + label + "</button>"; }
+  var lastPhase = null;
+  function renderBar() {
+    var bar = $("yh-tabbar"); if (!bar) return;
+    var ph = phase(); if (ph === lastPhase) return; lastPhase = ph;
+    var more = bar.querySelector('[data-go="more"]'), moreHtml = more ? more.outerHTML : "";
+    bar.innerHTML = (ph === "off" ?
+      btn("home", "Home", "home") + btn("keepers", "Keepers", "keepers") + btn("keeperplanner", "Planner", "planner") + btn("draft", "Draft", "draft") :
+      btn("home", "Home", "home") + btn("yahoolive", "Scores", "scores") + btn(MOVES_ID, "Moves", "moves") + btn("standings", "Standings", "standings")) + moreHtml;
+  }
+  // "Standings" lives on Home; send the tap there.
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest('#yh-tabbar [data-go="standings"]'); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    if (window.YH_activate) window.YH_activate("home", true);
+    if (window.YH_homeTab) window.YH_homeTab("standings", true);
+    location.hash = "#/home/standings"; window.scrollTo(0, 0);
+  }, true);
+  window.YH_sheetGroups = function () {
+    var G = (window.YH_GROUPS || []).slice(), ph = phase(), order = ph === "off" ? ["keepers", "season", "archive", "more"] : ["season", "archive", "keepers", "more"];
+    G.sort(function (a, b) { return order.indexOf(a.id) - order.indexOf(b.id); });
+    return G;
+  };
+  window.YH_sheetTop = function () {
+    var k = myKey(), t = k && teamOf(k);
+    return t ? '<div class="grp">Your team</div><button type="button" role="menuitem" data-team-go="' + tidOf(k) + '">' + esc(t.name) + "</button>" : '<div class="grp">Your team</div><button type="button" role="menuitem" data-yh-pick="1">Pick your team</button>';
+  };
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-team-go]"); if (!b) return;
+    var s = $("yh-sheet"); if (s) s.classList.remove("open");
+    location.hash = "#/team/" + b.getAttribute("data-team-go");
+  });
+
+  // ---- load ----------------------------------------------------------------------------
+  function refreshAll() {
+    if (!L) return;
+    renderPicker(); renderSince(); renderFooter(); renderMoves(); renderBar(); markMine(); displayNames();
+  }
+  function load() {
+    fetch("data/yahoo-league.json?v=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !j.standings) return;
+      L = j;
+      if (j.league && j.league.id) window.YH_YAHOO_PLAYERS = "https://football.fantasysports.yahoo.com/f1/" + encodeURIComponent(j.league.id) + "/players";
+      var fs = $("fa-sort"); if (fs && j.league && Number(j.league.current_week) >= 12 && !$("fa-body").querySelector("table")) fs.value = "delta";
+      refreshAll();
+    }).catch(function () {});
+  }
+  var mo = null;
+  if (window.MutationObserver) {
+    var q = 0;
+    mo = new MutationObserver(function () { if (q) return; q = requestAnimationFrame(function () { q = 0; markMine(); displayNames(); }); });
+    var main = document.querySelector("main"); if (main) mo.observe(main, { childList: true, subtree: true });
+  }
+  window.addEventListener("yh-model-ready", function () { if (L) markMine(); });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", load); else load();
+  setInterval(function () { if (document.visibilityState === "visible") { var before = L && L.updated; fetch("data/yahoo-league.json?v=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.standings && j.updated !== before) { L = j; renderMoves(); renderFooter(); markMine(); } }).catch(function () {}); } }, 600000);
+})();
+</script>
+
 <script>if ("serviceWorker" in navigator && /^https:/.test(location.protocol)) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }); }</script>
 <style id="polish-2026-12">
   /* Mock Draft "Rosters are set" banner: flat card like the rest of the redesign */
