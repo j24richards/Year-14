@@ -6,8 +6,11 @@
 //
 // It follows Yahoo's "renewed from" link back from this season's league, one
 // season at a time, until Yahoo has no older season. Only seasons Yahoo marks
-// as finished are saved, and the current season is never saved here, so this
-// season's results only appear after the season ends and this runs again.
+// as finished are saved, so this season's results only appear once Yahoo
+// marks the season finished and this runs again. It starts from the league
+// the site's daily update last read (data/yahoo-league.json), so it keeps
+// working after Yahoo opens a new season. When nothing changed it writes
+// nothing.
 //
 // Same Yahoo app and secrets as fetch-yahoo-league.mjs. Plain Node 18+, no
 // dependencies.
@@ -21,7 +24,7 @@
 // Managers are matched across seasons by their Yahoo account, but the file
 // only stores a short one-way code made from it, never the account id itself.
 
-import { writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 import { dirname } from "node:path";
 import { createHash } from "node:crypto";
 
@@ -31,6 +34,7 @@ const REFRESH_TOKEN = process.env.YAHOO_REFRESH_TOKEN;
 const LEAGUE_ID = String(process.env.YAHOO_LEAGUE_ID || "").trim();
 const DRY_RUN = String(process.env.DRY_RUN || "").toLowerCase() === "true";
 const OUT_FILE = process.env.OUT_FILE || "data/yahoo-history.json";
+const LEAGUE_FILE = process.env.LEAGUE_FILE || "data/yahoo-league.json";
 // Overridable only so the script can be tested against a local stand-in.
 const API_BASE = process.env.YAHOO_API_BASE || "https://fantasysports.yahooapis.com/fantasy/v2/";
 const TOKEN_URL = process.env.YAHOO_TOKEN_URL || "https://api.login.yahoo.com/oauth2/get_token";
@@ -191,8 +195,15 @@ async function getDraft(key) {
 
 async function main() {
   TOKEN = await getAccessToken();
-  const current = await getMeta("nfl.l." + LEAGUE_ID);
-  console.log("This season: " + current.season + " " + current.name + " (not saved here).");
+  let startKey = "nfl.l." + LEAGUE_ID;
+  try {
+    if (existsSync(LEAGUE_FILE)) {
+      const k = JSON.parse(readFileSync(LEAGUE_FILE, "utf8")).league.league_key;
+      if (typeof k === "string" && /^\d+\.l\.\d+$/.test(k)) startKey = k;
+    }
+  } catch { /* fall back to the id */ }
+  const current = await getMeta(startKey);
+  console.log("This season: " + current.season + " " + current.name + (current.is_finished ? " (finished, so it is saved too)." : " (not finished, so not saved yet)."));
   const curTeams = readTeams(await yahoo("league/" + current.key + "/teams"));
   const out = {
     attribution: "Fantasy data provided by Yahoo Fantasy",
@@ -202,7 +213,7 @@ async function main() {
     seasons: [],
     missing: []
   };
-  let key = current.renew, guard = 0;
+  let key = current.is_finished ? current.key : current.renew, guard = 0;
   while (key && guard++ < 40) {
     let meta;
     try { meta = await getMeta(key); }
@@ -240,6 +251,12 @@ async function main() {
   console.log("Saved seasons: " + (years.length ? years.join(", ") : "none") + ".");
   if (out.missing.length) console.log("Not saved: " + out.missing.map(m => (m.season || "older") + " (" + m.reason + ")").join("; "));
   if (DRY_RUN) { console.log("Dry run: nothing written."); return; }
+  try {
+    if (existsSync(OUT_FILE)) {
+      const before = JSON.parse(readFileSync(OUT_FILE, "utf8"));
+      if (JSON.stringify({ ...before, updated: null }) === JSON.stringify({ ...out, updated: null })) { console.log("No change since the last run; nothing written."); return; }
+    }
+  } catch { /* write a fresh file */ }
   mkdirSync(dirname(OUT_FILE), { recursive: true });
   writeFileSync(OUT_FILE, JSON.stringify(out) + "\n");
   console.log("Wrote " + OUT_FILE + ".");

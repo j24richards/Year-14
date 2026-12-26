@@ -6,18 +6,33 @@ import fs from "node:fs";
 
 const SCORING = process.env.FFC_SCORING || "half-ppr"; // standard | ppr | half-ppr
 const TEAMS = process.env.FFC_TEAMS || "10";
-const YEAR = process.env.FFC_YEAR || String(new Date().getUTCFullYear());
+// The season year. Left unset, it is this calendar year, or last year's list
+// while this year's has too few drafts yet (January to spring).
+const YEAR_SET = process.env.FFC_YEAR || "";
 const DRY = String(process.env.DRY_RUN || "false") === "true";
 const FILE = "data/mock-rankings.json";
 
-const url = `https://fantasyfootballcalculator.com/api/v1/adp/${SCORING}?teams=${TEAMS}&year=${YEAR}`;
-console.log("GET", url);
-const res = await fetch(url, { headers: { "User-Agent": "league-site-mock-draft (personal, weekly)", Accept: "application/json" } });
-if (!res.ok) { console.error("FFC replied", res.status); process.exit(1); }
-const body = await res.json();
-const list = Array.isArray(body.players) ? body.players : [];
-console.log("status:", body.status, "players:", list.length, "meta:", JSON.stringify(body.meta || {}).slice(0, 300));
-if (list.length < 30) { console.error("Too few players returned; leaving the file alone."); process.exit(1); }
+async function getYear(year) {
+  const url = `https://fantasyfootballcalculator.com/api/v1/adp/${SCORING}?teams=${TEAMS}&year=${year}`;
+  console.log("GET", url);
+  const res = await fetch(url, { headers: { "User-Agent": "league-site-mock-draft (personal, weekly)", Accept: "application/json" } });
+  if (!res.ok) { console.log("FFC replied", res.status); return null; }
+  const body = await res.json();
+  const list = Array.isArray(body.players) ? body.players : [];
+  console.log("status:", body.status, "players:", list.length, "meta:", JSON.stringify(body.meta || {}).slice(0, 300));
+  return list.length >= 30 ? { body, list } : null;
+}
+
+const thisYear = new Date().getUTCFullYear();
+let YEAR = YEAR_SET || String(thisYear);
+let got = await getYear(YEAR);
+if (!got && !YEAR_SET) {
+  YEAR = String(thisYear - 1);
+  console.log("Not enough " + thisYear + " drafts yet; trying " + YEAR + ".");
+  got = await getYear(YEAR);
+}
+if (!got) { console.error("Too few players returned; leaving the file alone."); process.exit(1); }
+const { body, list } = got;
 if (list.length < 150) console.log("Note: FFC only returns players drafted in its recent window, so this is a partial list; everyone else keeps his Yahoo spot on the site.");
 if (list[0]) console.log("sample:", JSON.stringify(list[0]));
 

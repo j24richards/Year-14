@@ -1,7 +1,7 @@
 # Auto-refreshing the ADP pool from Yahoo
 
-The draft grades on this site score every pick against `MOCK_DRAFT_POOL_RAW`
-in `index.html`. A player's position in that list *is* their ADP rank, so if
+The draft grades on this site score every pick against the ADP list in
+`adp-pool.js` (index.html keeps a built-in copy as a fallback). A player's position in that list *is* their ADP rank, so if
 the list goes stale the grades quietly skew. This setup refreshes it from
 Yahoo automatically each preseason.
 
@@ -69,7 +69,7 @@ their own. Let it lapse after draft day — it starts again next June.
 
 The script refuses to write a list that looks wrong. If Yahoo returns too few
 players, is missing a position entirely, or sends duplicates, it fails loudly
-and leaves `index.html` exactly as it was. A bad write here would corrupt
+and leaves `adp-pool.js` exactly as it was. A bad write here would corrupt
 every grade on the site, so failing is the correct outcome.
 
 It also matches the file's existing conventions on purpose: team defenses are

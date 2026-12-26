@@ -13,6 +13,9 @@
 // Optional:
 //   YAHOO_LEAGUE_ID  numeric league id (the number in your Yahoo league URL).
 //                    If unset, the script lists your NFL leagues and stops.
+//                    Each new season the script follows Yahoo's renewed
+//                    league by itself (see resolveLeagueKey), so this only
+//                    needs setting once.
 //   WEEK             weeks to fetch: a number ("5"), a range ("1-6") or a list
 //                    ("2,4,6"). Default: current week and the week before it,
 //                    so finished scores get their final numbers. Weeks already
@@ -210,8 +213,102 @@ async function listLeagues() {
       name: l.name,
       season: l.season,
       num_teams: num(l.num_teams),
-      current_week: num(l.current_week)
+      current_week: num(l.current_week),
+      renew: typeof l.renew === "string" ? l.renew : "",
+      draft_status: l.draft_status || null,
+      start_date: l.start_date || null,
+      is_finished: l.is_finished === 1 || l.is_finished === "1"
     }));
+}
+
+// Which Yahoo league to read. Yahoo gives each season's league a new key, and
+// "nfl.l.<id>" means "league <id> in Yahoo's current NFL season", so once
+// Yahoo opens a new season the old id no longer means this league. So:
+//   1. If your account has a league with YAHOO_LEAGUE_ID in Yahoo's current
+//      season, use it.
+//   2. Otherwise, if a league in your account was renewed from the one this
+//      site last read (Yahoo's "renew" link), follow it once its draft has
+//      happened or its season is under two weeks away. Until then, keep
+//      reading last season's finished league, so nothing on the site changes.
+//   3. Otherwise keep reading the league this site last read, by its full
+//      season key, never a different league.
+// Game-day runs (LIVE) skip the lookup and reuse the saved key.
+async function resolveLeagueKey(prior) {
+  const saved = prior && prior.league && prior.league.league_key;
+  if (LIVE && saved) return { key: saved, note: null };
+  let leagues = [];
+  try { leagues = await listLeagues(); }
+  catch (err) {
+    console.log("WARNING: could not list your Yahoo leagues: " + String(err.message || err).slice(0, 200));
+    return { key: saved || ("nfl.l." + LEAGUE_ID), note: null };
+  }
+  const byId = leagues.find(l => l.league_id === LEAGUE_ID);
+  if (byId) return { key: byId.league_key, note: null };
+  if (saved) {
+    const link = saved.replace(".l.", "_");
+    const next = leagues.find(l => l.renew === link);
+    if (next) {
+      const start = Date.parse((next.start_date || "") + "T00:00:00Z");
+      const soon = !isNaN(start) && start - Date.now() < 14 * 86400000;
+      const drafted = next.draft_status && next.draft_status !== "predraft";
+      if (drafted || soon) {
+        return { key: next.league_key, note: "New season: following Yahoo's renewed league \"" + next.name + "\" (id " + next.league_id + ", season " + next.season + "). You can set the YAHOO_LEAGUE_ID variable to " + next.league_id + " when convenient; it is no longer required." };
+      }
+      console.log("Found next season's league \"" + next.name + "\" (id " + next.league_id + "), not drafted yet; still reading " + saved + ".");
+    }
+    return { key: saved, note: null };
+  }
+  return { key: "nfl.l." + LEAGUE_ID, note: null };
+}
+
+// League settings for the site's Rules page, so they never go stale:
+// roster spots, scoring, waivers, trades, playoffs and the draft.
+function readSettings(league) {
+  const node = league[1] && league[1].settings ? league[1].settings : (league[1] || {});
+  // Only the top-level plain values (draft_type, waiver_time, ...); the lists
+  // below are read on their own.
+  const flat = {};
+  for (const o of (Array.isArray(node) ? node : [node])) {
+    if (!o || typeof o !== "object") continue;
+    for (const [k, v] of Object.entries(o)) if (v === null || typeof v !== "object") flat[k] = v;
+  }
+  const pick = k => (flat[k] === undefined || flat[k] === "" ? null : flat[k]);
+  const roster = findAll(node, "roster_position")
+    .map(r => ({ pos: r.position, count: num(r.count) }))
+    .filter(r => r.pos && r.count);
+  const cats = new Map();
+  for (const st of findAll(findAll(node, "stat_categories"), "stat")) {
+    if (!st || typeof st !== "object" || st.stat_id === undefined) continue;
+    if (st.enabled !== undefined && String(st.enabled) !== "1") continue;
+    if (String(st.is_only_display_stat || "0") === "1") continue;
+    cats.set(String(st.stat_id), { name: st.name || st.display_name || ("Stat " + st.stat_id), group: st.position_type || null });
+  }
+  const scoring = [];
+  for (const st of findAll(findAll(node, "stat_modifiers"), "stat")) {
+    if (!st || typeof st !== "object" || st.stat_id === undefined) continue;
+    const c = cats.get(String(st.stat_id));
+    if (!c) continue;
+    const bonuses = findAll(st, "bonus").map(b => ({ target: num(b.target), points: num(b.points) })).filter(b => b.target != null && b.points != null);
+    scoring.push({ id: num(st.stat_id), name: c.name, group: c.group, value: num(st.value), bonuses });
+  }
+  const time = pick("draft_time");
+  return {
+    draft_type: pick("draft_type"),
+    draft_time: time && /^\d+$/.test(String(time)) ? new Date(Number(time) * 1000).toISOString() : null,
+    max_teams: num(pick("max_teams")),
+    waiver_type: pick("waiver_type"),
+    waiver_rule: pick("waiver_rule"),
+    waiver_time: num(pick("waiver_time")),
+    uses_faab: String(pick("uses_faab") || "") === "1",
+    trade_end_date: pick("trade_end_date"),
+    trade_ratify_type: pick("trade_ratify_type"),
+    trade_reject_time: num(pick("trade_reject_time")),
+    playoff_start_week: num(pick("playoff_start_week")),
+    num_playoff_teams: num(pick("num_playoff_teams")),
+    uses_playoff_reseeding: String(pick("uses_playoff_reseeding") || "") === "1",
+    roster,
+    scoring
+  };
 }
 
 // ---------------------------------------------------------------------------
@@ -223,9 +320,18 @@ async function getLeagueMeta(key) {
   const league = findAll(data, "league").find(Array.isArray) || [];
   const meta = flatten(league[0] || league);
   const settings = flatten(league[1] || {});
+  let settingsOut = null;
+  try { settingsOut = readSettings(league); }
+  catch (err) { console.log("WARNING: could not read league settings: " + String(err.message || err).slice(0, 200)); }
+  if (DEBUG_RAW) console.log("DEBUG settings: " + JSON.stringify(settingsOut).slice(0, 1500));
   return {
     id: String(meta.league_id || LEAGUE_ID),
     key,
+    league_key: meta.league_key || null,
+    renew: meta.renew || null,
+    renewed: meta.renewed || null,
+    draft_status: meta.draft_status || null,
+    url: meta.url || null,
     name: meta.name || null,
     season: meta.season || null,
     num_teams: num(meta.num_teams),
@@ -238,7 +344,8 @@ async function getLeagueMeta(key) {
     trade_end_date: settings.trade_end_date || null,
     start_date: meta.start_date || null,
     end_date: meta.end_date || null,
-    is_finished: meta.is_finished === 1 || meta.is_finished === "1"
+    is_finished: meta.is_finished === 1 || meta.is_finished === "1",
+    settings: settingsOut && (settingsOut.roster.length || settingsOut.scoring.length) ? settingsOut : null
   };
 }
 
@@ -451,9 +558,13 @@ async function main() {
     fail("Set the YAHOO_LEAGUE_ID repository variable (or the league_id input) to one of the ids above.");
   }
 
-  const key = "nfl.l." + LEAGUE_ID;
+  const prior = readExisting();
+  const pick = await resolveLeagueKey(prior);
+  const key = pick.key;
+  if (pick.note) console.log(pick.note);
   const league = await getLeagueMeta(key);
-  console.log("League: " + league.name + " (season " + league.season + ", week " + league.current_week + ").");
+  if (!league.settings && prior && prior.league && prior.league.settings && prior.league.league_key === league.league_key) league.settings = prior.league.settings;
+  console.log("League: " + league.name + " (season " + league.season + ", week " + league.current_week + ", key " + (league.league_key || key) + ").");
 
   const standings = await getStandings(key);
   console.log("Standings: " + standings.length + " teams.");
@@ -461,10 +572,14 @@ async function main() {
 
   const current = league.current_week || 1;
   const weeks = WEEK ? parseWeeks(WEEK) : LIVE ? [current] : (current > 1 ? [current - 1, current] : [current]);
-  const prior = readExisting();
+  // A new season's league starts its files fresh: last season's weeks,
+  // lineups and moves must not mix into it.
+  const sameLeague = prior && prior.league && (!prior.league.league_key || !league.league_key || prior.league.league_key === league.league_key);
+  if (prior && !sameLeague) console.log("Different league from last time (" + prior.league.league_key + " -> " + league.league_key + "); starting its data fresh.");
+  const base = sameLeague ? prior : null;
   // Copy, don't alias: merging new weeks in must not alter `prior`, or the
   // "did anything change?" comparison below would always say no.
-  const scores = prior && prior.scores ? JSON.parse(JSON.stringify(prior.scores)) : {};
+  const scores = sameLeague && prior.scores ? JSON.parse(JSON.stringify(prior.scores)) : {};
   for (const w of weeks) {
     const matchups = await getScoreboard(key, w);
     if (matchups.length) scores[String(w)] = matchups;
@@ -475,10 +590,10 @@ async function main() {
   // Kept apart from `scores` so unplayed weeks never look like results. Weeks
   // already saved are reused; a failure here never blocks the rest.
   const schedule = {};
-  if (LIVE && prior && prior.schedule) Object.assign(schedule, prior.schedule);
+  if (LIVE && base && base.schedule) Object.assign(schedule, base.schedule);
   else try {
     const lastRegular = (league.playoff_start_week || (league.end_week ? league.end_week - 3 : 14)) - 1;
-    const priorSched = prior && prior.schedule ? prior.schedule : {};
+    const priorSched = base && base.schedule ? base.schedule : {};
     for (let w = current + 1; w <= lastRegular; w++) {
       if (priorSched[String(w)]) { schedule[String(w)] = priorSched[String(w)]; continue; }
       const ms = await getScoreboard(key, w);
@@ -488,12 +603,12 @@ async function main() {
     console.log("Schedule: " + Object.keys(schedule).length + " upcoming regular-season weeks.");
   } catch (err) {
     console.log("WARNING: could not read the schedule: " + String(err.message || err).slice(0, 200));
-    if (prior && prior.schedule) Object.assign(schedule, prior.schedule);
+    if (base && base.schedule) Object.assign(schedule, base.schedule);
   }
 
-  const all = LIVE && prior ? [] : await getAllTransactions(key);
-  const trades = LIVE && prior ? (prior.trades || []) : all.filter(t => t.type === "trade");
-  const transactions = LIVE && prior ? (prior.transactions || []) : all.filter(t => t.type !== "commish");
+  const all = LIVE && base ? [] : await getAllTransactions(key);
+  const trades = LIVE && base ? (base.trades || []) : all.filter(t => t.type === "trade");
+  const transactions = LIVE && base ? (base.transactions || []) : all.filter(t => t.type !== "commish");
   console.log("Transactions: " + transactions.length + " this season (commissioner moves left out), " + trades.length + " trades (" +
     trades.reduce((n, t) => n + t.players.length, 0) + " player moves).");
 
@@ -502,7 +617,7 @@ async function main() {
   let priorLineups = null;
   try { if (existsSync(LINEUPS_FILE)) priorLineups = JSON.parse(readFileSync(LINEUPS_FILE, "utf8")).lineups; } catch { priorLineups = null; }
   if (!priorLineups && prior && prior.lineups) priorLineups = prior.lineups; // older combined file
-  const lineups = priorLineups ? JSON.parse(JSON.stringify(priorLineups)) : {};
+  const lineups = priorLineups && sameLeague ? JSON.parse(JSON.stringify(priorLineups)) : {};
   for (const w of weeks) {
     const ms = scores[String(w)] || [];
     const final = ms.length && ms.every(m => m.status === "postevent");
@@ -518,7 +633,7 @@ async function main() {
   }
 
   const rosters = {};
-  if (LIVE && prior && prior.rosters) Object.assign(rosters, prior.rosters);
+  if (LIVE && base && base.rosters) Object.assign(rosters, base.rosters);
   else for (const t of standings) rosters[t.team_key] = await getRoster(t.team_key);
   console.log("Rosters: " + Object.keys(rosters).length + " teams, " +
     Object.values(rosters).reduce((n, r) => n + r.length, 0) + " players.");

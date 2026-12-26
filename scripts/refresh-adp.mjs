@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 //
-// Refreshes MOCK_DRAFT_POOL_RAW inside index.html from Yahoo's current NFL
+// Refreshes the draft-grade ADP list (adp-pool.js, read by index.html) from Yahoo's current NFL
 // average draft position data.
 //
 // The draft grades on this site are scored against that list -- a player's
@@ -14,7 +14,9 @@
 // Optional:
 //   POOL_SIZE   how many players to keep (default 250)
 //   DRY_RUN     "true" to report what would change without writing the file
-//   TARGET_FILE path to index.html (default ./index.html)
+//   TARGET_FILE path to the ADP list (default ./adp-pool.js). The list used to
+//               live inside index.html; it has its own file now so uploading
+//               a new page can never undo a refresh.
 
 import { readFileSync, writeFileSync } from "node:fs";
 
@@ -23,7 +25,7 @@ const CLIENT_SECRET = process.env.YAHOO_CLIENT_SECRET;
 const REFRESH_TOKEN = process.env.YAHOO_REFRESH_TOKEN;
 const POOL_SIZE = Number(process.env.POOL_SIZE || 250);
 const DRY_RUN = String(process.env.DRY_RUN || "").toLowerCase() === "true";
-const TARGET_FILE = process.env.TARGET_FILE || "index.html";
+const TARGET_FILE = process.env.TARGET_FILE || "adp-pool.js";
 
 const KEEP_POSITIONS = new Set(["QB", "RB", "WR", "TE", "K", "DEF"]);
 
@@ -219,7 +221,7 @@ function sanityCheck(rows) {
 }
 
 function formatPool(rows) {
-  return "const MOCK_DRAFT_POOL_RAW = [\n" +
+  return "window.MOCK_DRAFT_POOL_RAW_FILE = [\n" +
     rows.map(r => JSON.stringify(r)).join(",\n") +
     "\n];";
 }
@@ -233,9 +235,9 @@ async function main() {
   sanityCheck(rows);
 
   const src = readFileSync(TARGET_FILE, "utf8");
-  const pattern = /const MOCK_DRAFT_POOL_RAW = \[[\s\S]*?\];/;
+  const pattern = /window\.MOCK_DRAFT_POOL_RAW_FILE = \[[\s\S]*?\];/;
   const existing = src.match(pattern);
-  if (!existing) fail("Could not find MOCK_DRAFT_POOL_RAW in " + TARGET_FILE + ".");
+  if (!existing) fail("Could not find the ADP list in " + TARGET_FILE + ".");
 
   const replacement = formatPool(rows);
   if (existing[0] === replacement) {
