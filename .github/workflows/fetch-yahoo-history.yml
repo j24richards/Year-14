@@ -1,0 +1,57 @@
+name: Fetch past seasons from Yahoo
+
+# Saves this league's past seasons (weekly scores, final standings and draft
+# results) to data/yahoo-history.json for the Rivalries, Record Book and Draft
+# History pages. Only finished seasons are saved, never the current one.
+#
+# Run it by hand from the Actions tab: once now, then again each year after
+# the season ends, to add that season. Same Yahoo secrets and YAHOO_LEAGUE_ID
+# variable as "Fetch league data from Yahoo".
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only list the seasons Yahoo has, without saving"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: yahoo-league-data
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Fetch past seasons from Yahoo
+        env:
+          YAHOO_CLIENT_ID: ${{ secrets.YAHOO_CLIENT_ID }}
+          YAHOO_CLIENT_SECRET: ${{ secrets.YAHOO_CLIENT_SECRET }}
+          YAHOO_REFRESH_TOKEN: ${{ secrets.YAHOO_REFRESH_TOKEN }}
+          YAHOO_LEAGUE_ID: ${{ vars.YAHOO_LEAGUE_ID }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+        run: node scripts/fetch-yahoo-history.mjs
+
+      - name: Commit the history file
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        run: |
+          if [[ -z "$(git status --porcelain data/)" ]]; then
+            echo "No change to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/yahoo-history.json
+          git commit -m "Update past seasons from Yahoo"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push
