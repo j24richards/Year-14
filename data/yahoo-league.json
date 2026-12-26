@@ -1,6 +1,6 @@
 {
   "attribution": "Fantasy data provided by Yahoo Fantasy",
-  "updated": "2026-12-26T22:36:31.197Z",
+  "updated": "2026-12-26T22:45:50.405Z",
   "league": {
     "id": "390478",
     "key": "470.l.390478",
@@ -2919,7 +2919,7 @@
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/9fdf07d09c8037a5a200eefa5fd0f5e0ebad2f66a3f84870a5b842142e619b92.png",
             "points": 62.84,
             "projected": 134.99,
-            "win_probability": 0.75
+            "win_probability": 0.76
           },
           {
             "team_key": "470.l.390478.t.9",
@@ -2931,7 +2931,7 @@
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 76.38,
             "projected": 127.14,
-            "win_probability": 0.25
+            "win_probability": 0.24
           }
         ]
       },
@@ -2987,7 +2987,7 @@
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/25185453132_cda7cf627a.jpg",
             "points": 37.9,
             "projected": 136.19,
-            "win_probability": 0.42000000000000004
+            "win_probability": 0.39
           },
           {
             "team_key": "470.l.390478.t.10",
@@ -2997,9 +2997,9 @@
               "Tom"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_6.png",
-            "points": 5,
+            "points": 10,
             "projected": 145.07,
-            "win_probability": 0.58
+            "win_probability": 0.61
           }
         ]
       },
@@ -3053,9 +3053,9 @@
               "Benjamin"
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/35978639133_e214fc.jpg",
-            "points": 56.76,
+            "points": 62.76,
             "projected": 125.69,
-            "win_probability": 0.59
+            "win_probability": 0.65
           },
           {
             "team_key": "470.l.390478.t.8",
@@ -3067,7 +3067,7 @@
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 21.1,
             "projected": 110.14,
-            "win_probability": 0.41000000000000003
+            "win_probability": 0.35
           }
         ]
       }
