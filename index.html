@@ -2379,7 +2379,7 @@
   <section id="admin">
     <h2>Commissioner Admin</h2>
     <div class="card" id="admin-locked">
-      <p style="color: var(--muted); margin-top: 0;">Enter the commissioner password to edit the note, standings, and keeper picks below. Changes save straight to the live site.</p>
+      <p style="color: var(--muted); margin-top: 0;">Enter the commissioner account's password to edit the note, standings, and keeper picks below. The account email is filled in for you. Changes save straight to the live site.</p>
       <div class="admin-field">
         <label for="admin-password">Password</label>
         <input type="password" id="admin-password" autocomplete="off">
@@ -5396,6 +5396,19 @@ function buildTeamCard(t, includeMatchup) {
   }
   card.innerHTML = html;
   return card;
+}
+
+// The site changes when the commissioner saves AND every day the Yahoo data
+// refreshes, so show whichever is newer (as a date in Eastern time).
+function siteUpdatedDate(data) {
+  let best = (data && data.lastUpdated) || "";
+  try {
+    if (YAHOO_LEAGUE && YAHOO_LEAGUE.updated) {
+      const y = new Date(YAHOO_LEAGUE.updated).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+      if (/^\d{4}-\d{2}-\d{2}$/.test(y) && y > best) best = y;
+    }
+  } catch (e) {}
+  return best;
 }
 
 function formatLastUpdated(dateStr) {
@@ -10284,8 +10297,8 @@ function renderCore(LEAGUE_DATA) {
   document.getElementById("footer-league-name").textContent = leagueName;
   document.getElementById("commish-note").textContent = LEAGUE_DATA.commissionerNote;
   document.getElementById("season-heading").textContent = LEAGUE_DATA.currentSeason.year + " Season Standings";
-  document.getElementById("updated-date").textContent = LEAGUE_DATA.lastUpdated;
-  document.getElementById("header-last-updated").textContent = formatLastUpdated(LEAGUE_DATA.lastUpdated);
+  document.getElementById("updated-date").textContent = formatLastUpdated(siteUpdatedDate(LEAGUE_DATA)).replace(/^Updated /, "") || LEAGUE_DATA.lastUpdated;
+  document.getElementById("header-last-updated").textContent = formatLastUpdated(siteUpdatedDate(LEAGUE_DATA));
 
   renderCountdown();
   setInterval(renderCountdown, 1000);
@@ -10431,7 +10444,12 @@ document.getElementById("admin-unlock-btn").addEventListener("click", async () =
     document.getElementById("admin-panel").style.display = "block";
     document.getElementById("admin-error").style.display = "none";
   } catch (err) {
-    document.getElementById("admin-error").style.display = "block";
+    const errEl = document.getElementById("admin-error");
+    const code = (err && err.code) || "";
+    errEl.textContent = code === "auth/too-many-requests" ? "Too many tries. Wait a few minutes, then try again."
+      : code === "auth/network-request-failed" ? "Couldn't reach the sign-in service. Check your connection and try again."
+      : "Incorrect password.";
+    errEl.style.display = "block";
   }
 });
 
@@ -10627,8 +10645,8 @@ function ensureYear14KeeperRuleRows(data) {
 
 function refreshPublicSectionsCore(data) {
   document.getElementById("commish-note").textContent = data.commissionerNote;
-  document.getElementById("updated-date").textContent = data.lastUpdated;
-  document.getElementById("header-last-updated").textContent = formatLastUpdated(data.lastUpdated);
+  document.getElementById("updated-date").textContent = formatLastUpdated(siteUpdatedDate(data)).replace(/^Updated /, "") || data.lastUpdated;
+  document.getElementById("header-last-updated").textContent = formatLastUpdated(siteUpdatedDate(data));
   renderStandingsBody(data);
   renderPowerRankings(data);
   renderKeepersGrid(data);
@@ -11084,18 +11102,18 @@ document.getElementById("export-download-btn").addEventListener("click", async (
   };
 
   const exportSections = [
-    { id: "export-teams2026", sheet: "2026 Teams", type: "roster", rows: () => flattenRosterForExport(data.teams2026, false),
+    { id: "export-teams2026", sheet: (window.yhSeasonText || String)("2026 Teams"), type: "roster", rows: () => flattenRosterForExport(data.teams2026, false),
       groupBy: r => r.Team, groupLabel: rosterGroupLabel, hideColumns: ["Team", "Manager"] },
-    { id: "export-draftResults", sheet: "2026 Draft", type: "table", rows: () => flattenDraftResultsFlat(data.draftResults),
+    { id: "export-draftResults", sheet: (window.yhSeasonText || String)("2026 Draft"), type: "table", rows: () => flattenDraftResultsFlat(data.draftResults),
       groupBy: r => r.Team, hideColumns: ["Team"] },
     { id: "export-keepers", sheet: "Keepers", type: "table", rows: () => flattenKeepersForExport(data),
       groupBy: r => r.Team, groupLabel: rosterGroupLabel, hideColumns: ["Team", "Manager"] },
     { id: "export-draftOrder2026", sheet: "Draft Order", type: "table", rows: () => flattenDraftOrderMatrix(data.draftOrder2026, data),
       cellStyle: (header, value) => header === "Round" ? null : (value === "—" ? { color: "FF4B5B78" } : { color: "FFB82514", bold: true }) },
     { id: "export-trades", sheet: "Trades", type: "table", rows: () => flattenTradesForExport(data.trades) },
-    { id: "export-teams", sheet: "2025 Teams", type: "roster", rows: () => flattenRosterForExport(data.teams, true),
+    { id: "export-teams", sheet: (window.yhSeasonText || String)("2025 Teams"), type: "roster", rows: () => flattenRosterForExport(data.teams, true),
       groupBy: r => r.Team, groupLabel: rosterGroupLabel, hideColumns: ["Team", "Manager"] },
-    { id: "export-draftResults2025", sheet: "2025 Draft", type: "table", rows: () => flattenDraftRounds(data.draftResults2025),
+    { id: "export-draftResults2025", sheet: (window.yhSeasonText || String)("2025 Draft"), type: "table", rows: () => flattenDraftRounds(data.draftResults2025),
       groupBy: r => r.Team, hideColumns: ["Team"] }
   ];
 
@@ -11198,6 +11216,7 @@ function loadAndRender() {
           // though the live Firestore document predates it. Anything the
           // live document already has still wins.
           const merged = ensureYear14KeeperRuleRows({ ...DEFAULT_LEAGUE_DATA, ...snap.data() });
+          try { if (window.YH_setSeason) window.YH_setSeason(merged.currentSeason && merged.currentSeason.year); } catch (e) {}
           if (!hasLoadedOnce) {
             render(merged);
             hasLoadedOnce = true;
@@ -13369,6 +13388,48 @@ fetchWeeklyMatchups();
 </script>
 <script>window.YH_GROUPS = [{"id": "season", "label": "Season", "tabs": [["yahoolive", "Live Scores"], ["results", "Results"], ["waivers", "Waivers"], ["trades", "Trades"], ["freeagents", "Free Agents"], ["teams2026", "Teams"]]}, {"id": "keepers", "label": "Keepers & Draft", "tabs": [["keepers", "Keepers"], ["keeperplanner", "Keeper Planner"], ["tradeanalyzer", "Trade Analyzer"], ["draft", "2026 Draft"], ["draftorder", "Draft Order"], ["mockdraft", "Mock Draft"]]}, {"id": "archive", "label": "2025 Archive", "tabs": [["teams", "2025 Teams"], ["draft2025", "2025 Draft"], ["trades2025", "2025 Trades"], ["history", "History"]]}, {"id": "more", "label": "Rules & Export", "tabs": [["rules", "Rules"], ["export", "Export"]]}];</script>
 <script>
+/* Season labels ("2026 Draft", "2025 Archive", ...) follow the season saved in the
+   league data (currentSeason.year). The page is written for 2026; when the data
+   says another season, every such label shifts by the same number of years
+   (2026 = this season, 2025 = last season). With 2026 in the data nothing changes. */
+(function () {
+  var BASE = 2026, yr = BASE, seen = new WeakMap(), groupsOrig = null, obs = null;
+  var SEL = "nav button, .mobile-nav-item, .mobile-nav-group-label, .yh-subnav *, [role=menu] *, main section > h2, main section > p, #mockdraft-setup > p, .export-option label, .admin-summary, #admin-generate-teams2026-btn, #admin-panel .admin-body > p, .team-card .stat-line";
+  function map(t) { return t.replace(/\b(2025|2026)\b/g, function (m) { return String(yr + (+m - BASE)); }); }
+  window.yhSeasonText = function (t) { return yr === BASE ? t : map(String(t)); };
+  function fixNode(n) {
+    var p = n.parentElement; if (!p || !p.closest(SEL) || p.closest("table, script, style")) return;
+    var rec = seen.get(n);
+    if (!rec || n.nodeValue !== rec.out) rec = { orig: n.nodeValue };
+    rec.out = map(rec.orig); seen.set(n, rec);
+    if (n.nodeValue !== rec.out) n.nodeValue = rec.out;
+  }
+  function fix(root) {
+    if (root.nodeType === 3) { if (/\b202\d\b/.test(root.nodeValue)) fixNode(root); return; }
+    if (root.nodeType !== 1) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) if (/\b202\d\b/.test(n.nodeValue)) fixNode(n);
+  }
+  function groups() {
+    var G = window.YH_GROUPS; if (!G) return;
+    if (!groupsOrig) groupsOrig = JSON.parse(JSON.stringify(G));
+    G.forEach(function (g, i) { var o = groupsOrig[i]; if (!o) return; g.label = map(o.label);
+      (g.tabs || []).forEach(function (t, j) { if (o.tabs && o.tabs[j]) t[1] = map(o.tabs[j][1]); }); });
+  }
+  window.YH_SEASON = function () { return yr; };
+  window.YH_setSeason = function (y) {
+    y = parseInt(y, 10);
+    if (!(y > 2000 && y < 2100) || y === yr) return;
+    yr = y; groups(); fix(document.body);
+    if (!obs && window.MutationObserver) {
+      obs = new MutationObserver(function (list) { list.forEach(function (m) {
+        if (m.type === "characterData") fix(m.target); else m.addedNodes.forEach(fix); }); });
+      obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+    }
+  };
+})();
+</script>
+<script>
 // Page structure: shareable links (#/results), in-page section tabs, two-column
 // Home, commissioner link in the footer. Works alongside the site's own menu.
 (function () {
@@ -13957,5 +14018,17 @@ fetchWeeklyMatchups();
 })();
 </script>
 <script>if ("serviceWorker" in navigator && /^https:/.test(location.protocol)) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }); }</script>
+<style id="polish-2026-12">
+  /* Mock Draft "Rosters are set" banner: flat card like the rest of the redesign */
+  #mockdraft .mockdraft-begin-bar { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); padding: 12px 16px; gap: 10px 16px; }
+  #mockdraft .mockdraft-begin-text { font-weight: 500; font-size: 0.95rem; line-height: 1.45; color: var(--text); }
+  /* Soft dark: outline buttons (Select All, Pause, Suggest a fair trade...) were dark text on dark */
+  :root[data-theme="softdark"] .admin-btn.admin-btn-secondary { color: var(--text); }
+  /* Soft dark: injury tags on Free Agents were white on light red */
+  :root[data-theme="softdark"] #freeagents .fa-inj { color: #15171c; }
+  /* Paper / Warm: 2nd/3rd-place text in History and kept players in Draft Order were too light */
+  :root[data-theme="paper"] { --silver: #5f6b7d; --bronze: #8a4f2b; --keeper: #15692d; }
+  :root[data-theme="warm"] { --silver: #6b6456; --bronze: #84492a; --keeper: #1f622f; }
+</style>
 </body>
 </html>
