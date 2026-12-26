@@ -1915,6 +1915,71 @@
   :root[data-theme="softdark"] #yh-install .yh-ins-n,
   :root[data-theme="softdark"] #yh-install .yh-ins-btn { color: #15171c; }
 </style>
+<style>
+  /* League history pages + week in review + countdowns (Dec 2026) */
+  .lh-card { padding: 16px; }
+  .lh-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin: 0 0 14px; }
+  .lh-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.78rem; color: var(--muted); font-weight: 600; min-width: 0; flex: 1 1 180px; max-width: 280px; }
+  .lh-field select { min-height: 44px; padding: 0 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); color: var(--text); font: inherit; font-size: 0.95rem; font-weight: 500; width: 100%; }
+  .lh-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 0 0 16px; }
+  .lh-stats > div { border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; background: var(--panel-2); min-width: 0; }
+  .lh-stats span { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); font-weight: 650; }
+  .lh-stats b { display: block; font-size: 1.15rem; margin-top: 2px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .lh-stats small { display: block; color: var(--muted); font-size: 0.8rem; margin-top: 2px; }
+  .lh-h { font-size: 0.95rem; margin: 18px 0 8px; }
+  .lh-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .lh-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  .lh-table th, .lh-table td { padding: 8px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  .lh-table th.n, .lh-table td.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .lh-table tr.lh-po td { background: color-mix(in srgb, var(--gold) 8%, transparent); }
+  .lh-games td.n .lh-sub::before { content: "vs "; }
+  @media (max-width: 560px) { .lh-table .lh-wide { display: none; } .lh-table th, .lh-table td { padding: 8px 6px; } }
+  .lh-sub { display: block; color: var(--muted); font-size: 0.78rem; font-weight: 400; }
+  .lh-picks .lh-sub { display: block; }
+  .lh-link { background: none; border: none; padding: 0; margin: 0; font: inherit; color: var(--link); text-align: left; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; min-height: 32px; }
+  .lh-res { display: inline-block; min-width: 1.6em; text-align: center; border-radius: 6px; font-size: 0.72rem; font-weight: 700; padding: 1px 4px; border: 1px solid var(--border); }
+  .lh-w { color: var(--good); border-color: var(--good); }
+  .lh-l { color: var(--bad); border-color: var(--bad); }
+  .lh-t { color: var(--muted); }
+  .lh-good { color: var(--good); font-weight: 600; }
+  .lh-bad { color: var(--bad); font-weight: 600; }
+  .lh-cover, .lh-note { font-size: 0.8rem; color: var(--muted); margin: 10px 2px 0; }
+  .lh-note a { color: var(--link); }
+  .lh-note.lh-tight { margin-top: -4px; margin-bottom: 8px; }
+  .lh-empty { color: var(--muted); font-size: 0.92rem; margin: 4px 0; }
+  .lh-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+  .lh-tab { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel); color: var(--text); font: inherit; font-size: 0.9rem; cursor: pointer; }
+  .lh-tab[aria-selected="true"] { background: var(--link); border-color: var(--link); color: var(--panel); font-weight: 650; }
+  .lh-recgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 10px; }
+  .lh-rec { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: var(--panel-2); min-width: 0; }
+  .lh-rec .k { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); font-weight: 650; }
+  .lh-rec .v { font-size: 1.05rem; margin-top: 3px; overflow-wrap: anywhere; }
+  .lh-rec .v b { font-variant-numeric: tabular-nums; margin-right: 4px; }
+  .lh-rec .d { font-size: 0.8rem; color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; }
+  .lh-rec ol { margin: 8px 0 0; padding-left: 20px; font-size: 0.84rem; }
+  .lh-rec ol li { margin: 2px 0; }
+  .lh-rec ol span { color: var(--muted); }
+  .lh-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+  .lh-box { border: 1px solid var(--border); border-radius: 12px; padding: 4px 14px 12px; background: var(--panel-2); min-width: 0; }
+  .lh-box .lh-h { margin-top: 10px; }
+  .lh-picks { margin: 0; padding-left: 20px; font-size: 0.88rem; }
+  .lh-picks li { margin: 6px 0; }
+  .lh-det { border: 1px solid var(--border); border-radius: 10px; margin: 8px 0; background: var(--panel); }
+  .lh-det summary { cursor: pointer; padding: 10px 12px; font-weight: 650; min-height: 24px; }
+  .lh-det .lh-scroll { padding: 0 8px 8px; }
+  /* week in review on Home */
+  #home:not([data-htab="matchups"]) #yh-review { display: none !important; }
+  .yh-review h3 { margin: 0 0 10px; font-size: 1rem; }
+  .yh-review .rv { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 10px; }
+  .yh-review .rv > div { border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; background: var(--panel-2); min-width: 0; }
+  .yh-review .rv .k { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); font-weight: 650; }
+  .yh-review .rv .v { font-weight: 700; margin-top: 2px; overflow-wrap: anywhere; }
+  .yh-review .rv .d { font-size: 0.82rem; color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; }
+  .yh-review .more { margin: 10px 0 0; font-size: 0.86rem; }
+  .yh-review .more a { color: var(--link); }
+  /* second countdown line */
+  .countdown-card .countdown-next { margin-top: 8px; font-size: 0.85rem; opacity: 0.9; }
+</style>
 </head>
 <body>
 
@@ -2000,7 +2065,7 @@
   <button data-tab="home" class="active">Home</button>
   <button data-tab="yahoolive" data-grp="season">Season</button>
   <button data-tab="keepers" data-grp="keepers">Keepers &amp; Draft</button>
-  <button data-tab="teams" data-grp="archive">2025 Archive</button>
+  <button data-tab="history" data-grp="archive">History</button>
   <button data-tab="rules" data-grp="more">Rules &amp; Export</button>
   <div class="yh-hidden-tabs" aria-hidden="true">
     <button data-tab="results" data-grp="season" tabindex="-1">Results</button>
@@ -2015,7 +2080,10 @@
     <button data-tab="mockdraft" data-grp="keepers" tabindex="-1">Mock Draft</button>
     <button data-tab="draft2025" data-grp="archive" tabindex="-1">2025 Draft</button>
     <button data-tab="trades2025" data-grp="archive" tabindex="-1">2025 Trades</button>
-    <button data-tab="history" data-grp="archive" tabindex="-1">History</button>
+    <button data-tab="teams" data-grp="archive" tabindex="-1">2025 Teams</button>
+    <button data-tab="rivalries" data-grp="archive" tabindex="-1">Rivalries</button>
+    <button data-tab="records" data-grp="archive" tabindex="-1">Record Book</button>
+    <button data-tab="drafthist" data-grp="archive" tabindex="-1">Draft History</button>
     <button data-tab="export" data-grp="more" tabindex="-1">Export</button>
     <button data-tab="admin" tabindex="-1">Admin</button>
   </div>
@@ -2040,11 +2108,14 @@
     <button type="button" class="mobile-nav-item" data-tab="draft" data-g="keepers" hidden>2026 Draft</button>
     <button type="button" class="mobile-nav-item" data-tab="draftorder" data-g="keepers" hidden>Draft Order</button>
     <button type="button" class="mobile-nav-item" data-tab="mockdraft" data-g="keepers" hidden>Mock Draft</button>
-    <button type="button" class="mobile-nav-group-label" data-grp="archive" aria-expanded="false">2025 Archive</button>
+    <button type="button" class="mobile-nav-group-label" data-grp="archive" aria-expanded="false">History</button>
+    <button type="button" class="mobile-nav-item" data-tab="history" data-g="archive" hidden>History</button>
+    <button type="button" class="mobile-nav-item" data-tab="rivalries" data-g="archive" hidden>Rivalries</button>
+    <button type="button" class="mobile-nav-item" data-tab="records" data-g="archive" hidden>Record Book</button>
+    <button type="button" class="mobile-nav-item" data-tab="drafthist" data-g="archive" hidden>Draft History</button>
     <button type="button" class="mobile-nav-item" data-tab="teams" data-g="archive" hidden>2025 Teams</button>
     <button type="button" class="mobile-nav-item" data-tab="draft2025" data-g="archive" hidden>2025 Draft</button>
     <button type="button" class="mobile-nav-item" data-tab="trades2025" data-g="archive" hidden>2025 Trades</button>
-    <button type="button" class="mobile-nav-item" data-tab="history" data-g="archive" hidden>History</button>
     <button type="button" class="mobile-nav-group-label" data-grp="more" aria-expanded="false">Rules &amp; Export</button>
     <button type="button" class="mobile-nav-item" data-tab="rules" data-g="more" hidden>Rules</button>
     <button type="button" class="mobile-nav-item" data-tab="export" data-g="more" hidden>Export</button>
@@ -2064,7 +2135,7 @@
       <div id="player-search-results"></div>
     </div>
     <div class="countdown-card" id="countdown-card" style="display:none;">
-      <div class="countdown-eyebrow">Draft Countdown</div>
+      <div class="countdown-eyebrow" id="countdown-eyebrow">Draft Countdown</div>
       <div class="countdown-stats" id="countdown-stats">
         <span class="countdown-unit"><span class="countdown-num" id="countdown-days"></span><span class="countdown-suffix">d</span></span>
         <span class="countdown-sep">:</span>
@@ -2075,6 +2146,7 @@
         <span class="countdown-unit"><span class="countdown-num" id="countdown-seconds"></span><span class="countdown-suffix">s</span></span>
       </div>
       <div class="countdown-label" id="countdown-label"></div>
+      <div class="countdown-next" id="countdown-next" style="display:none;"></div>
       <a class="countdown-yahoo-link" href="https://football.fantasysports.yahoo.com/" target="_blank" rel="noopener noreferrer">Open Yahoo Fantasy Football &rarr;</a>
     </div>
     <div id="yh-phase" style="display:none;"></div>
@@ -2349,6 +2421,21 @@
     </div>
   </section>
 
+  <section id="rivalries">
+    <h2>Rivalries</h2>
+    <div class="card lh-card" id="lh-riv"></div>
+  </section>
+
+  <section id="records">
+    <h2>Record Book</h2>
+    <div class="card lh-card" id="lh-rec"></div>
+  </section>
+
+  <section id="drafthist">
+    <h2>Draft History</h2>
+    <div class="card lh-card" id="lh-dh"></div>
+  </section>
+
   <section id="export">
     <h2>Export to Excel</h2>
     <div class="card">
@@ -2399,6 +2486,11 @@
           <div class="admin-field">
             <label for="admin-draftdate">Draft Date &amp; Time</label>
             <input type="datetime-local" id="admin-draftdate">
+          </div>
+          <div class="admin-field">
+            <label for="admin-keeperdeadline">Keeper Deadline (Eastern time)</label>
+            <input type="datetime-local" id="admin-keeperdeadline">
+            <p style="color: var(--muted); margin: 4px 0 0; font-size: 0.8rem;">Home counts down to this and to the draft while they're still ahead. Leave it blank to hide it.</p>
           </div>
         </div>
       </details>
@@ -5148,24 +5240,37 @@ function formatCountdown(draftDateStr) {
 }
 
 function renderCountdown() {
-  const countdown = formatCountdown(CURRENT_DATA ? CURRENT_DATA.draftDate : null);
-  if (!countdown) return;
-  if (countdown.drafted) {
-    document.getElementById("countdown-card").style.display = "none";
-    return;
+  // Off-season countdowns: keeper deadline and draft day, whichever comes
+  // next, with the other one underneath. Both dates are set in Admin.
+  const card = document.getElementById("countdown-card");
+  const d = CURRENT_DATA;
+  if (!card || !d) return;
+  const now = Date.now(), evs = [];
+  [["keeperDeadline", "Keeper Deadline", "until keepers are due", "Keeper deadline"], ["draftDate", "Draft Countdown", "until the draft", "Draft day"]].forEach(([key, eyebrow, until, short]) => {
+    if (!d[key]) return;
+    const t = parseAsEastern(d[key]);
+    if (isNaN(t.getTime()) || t.getTime() <= now) return;
+    evs.push({ t, eyebrow, until, short });
+  });
+  if (!evs.length) { card.style.display = "none"; return; }
+  evs.sort((a, b) => a.t - b.t);
+  const lab = t => t.toLocaleString("en-US", { month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true, timeZone: "America/New_York" }) + " ET";
+  const e = evs[0], total = Math.floor((e.t.getTime() - now) / 1000);
+  card.style.display = "block";
+  const eb = document.getElementById("countdown-eyebrow"); if (eb) eb.textContent = e.eyebrow;
+  document.getElementById("countdown-stats").style.display = "flex";
+  document.getElementById("countdown-days").textContent = Math.floor(total / 86400);
+  document.getElementById("countdown-hours").textContent = String(Math.floor((total % 86400) / 3600)).padStart(2, "0");
+  document.getElementById("countdown-minutes").textContent = String(Math.floor((total % 3600) / 60)).padStart(2, "0");
+  document.getElementById("countdown-seconds").textContent = String(total % 60).padStart(2, "0");
+  document.getElementById("countdown-label").textContent = e.until + " — " + lab(e.t);
+  const nx = document.getElementById("countdown-next");
+  if (nx) {
+    const o = evs[1];
+    const days = o ? Math.ceil((o.t.getTime() - now) / 86400000) : 0;
+    nx.textContent = o ? o.short + ": " + lab(o.t) + " (" + days + (days === 1 ? " day" : " days") + ")" : "";
+    nx.style.display = o ? "" : "none";
   }
-  document.getElementById("countdown-card").style.display = "block";
-  const statsEl = document.getElementById("countdown-stats");
-  if (countdown.drafted) {
-    statsEl.style.display = "none";
-  } else {
-    statsEl.style.display = "flex";
-    document.getElementById("countdown-days").textContent = countdown.days;
-    document.getElementById("countdown-hours").textContent = String(countdown.hours).padStart(2, "0");
-    document.getElementById("countdown-minutes").textContent = String(countdown.minutes).padStart(2, "0");
-    document.getElementById("countdown-seconds").textContent = String(countdown.seconds).padStart(2, "0");
-  }
-  document.getElementById("countdown-label").textContent = countdown.label;
 }
 
 // Live "this week's NFL matchup + weather" for each 2026 roster, from
@@ -7552,8 +7657,7 @@ function srApplyInSeasonHome(data) {
   if (!home) return;
   home.classList.toggle("in-season", drafted);
   if (drafted) {
-    const card = document.getElementById("countdown-card");
-    if (card) card.style.display = "none";
+    renderCountdown();
     const search = home.querySelector(".player-search-card");
     if (search && home.lastElementChild !== search) home.appendChild(search);
   }
@@ -7761,6 +7865,7 @@ function buildAdminForm(data) {
   const ppgEl = document.getElementById("admin-ppg");
   if (ppgEl) ppgEl.value = Object.keys(data.playerPpg || {}).map(n => n + ", " + data.playerPpg[n]).join("\n");
   document.getElementById("admin-draftdate").value = data.draftDate || "";
+  const kdEl = document.getElementById("admin-keeperdeadline"); if (kdEl) kdEl.value = data.keeperDeadline || "";
   document.getElementById("admin-keepers-visible").checked = !!data.keepersVisible;
 
   const standingsEl = document.getElementById("admin-standings");
@@ -10275,6 +10380,7 @@ function refreshPublicSections(data) {
 // Lets the page's plain scripts (the home cards) use the site's team list
 // and badges.
 window.SiteTeams = {
+  data: () => CURRENT_DATA,
   match: name => yahooMatchName(CURRENT_DATA, name),
   keeperCost: (teamName, playerName) => {
     try {
@@ -10721,6 +10827,7 @@ document.getElementById("admin-save-btn").addEventListener("click", async () => 
     if (ppgStatus) ppgStatus.textContent = Object.keys(parsedPpg).length + " players saved" + (skippedPpg ? "; " + skippedPpg + " line(s) skipped (use Name, number)." : ".");
   }
   CURRENT_DATA.draftDate = document.getElementById("admin-draftdate").value;
+  const kdIn = document.getElementById("admin-keeperdeadline"); if (kdIn) CURRENT_DATA.keeperDeadline = kdIn.value || "";
   CURRENT_DATA.lastUpdated = new Date().toISOString().slice(0, 10);
 
   document.querySelectorAll(".admin-record-input").forEach(input => {
@@ -12553,6 +12660,31 @@ fetchWeeklyMatchups();
     var rows = src[String(w)] && src[String(w)][k];
     return rows && rows.length ? lineupEff(rows) : null;
   }
+  // Weeks where every game is final, playoff weeks included.
+  function awardWeeks() {
+    var by = {};
+    M.games.forEach(function (g) { (by[g.w] = by[g.w] || []).push(g); });
+    return Object.keys(by).map(Number).filter(function (w) { return by[w].length && by[w].every(function (g) { return g.final; }); }).sort(function (a, b) { return a - b; });
+  }
+  // The single biggest "should have started him" of the week: a bench player
+  // who outscored a starter in a slot he could have filled.
+  function benchCall(w) {
+    var src = LINEUPS || DATA.lineups; if (!src || !src[String(w)]) return null;
+    var best = null;
+    Object.keys(src[String(w)]).forEach(function (k) {
+      var rows = src[String(w)][k] || [], starters = rows.filter(function (p) { return eligible(p.slot); });
+      rows.forEach(function (b) {
+        if (String(b.slot).toUpperCase() !== "BN" || b.points == null) return;
+        var bp = normPos(b.pos);
+        starters.forEach(function (st) {
+          if (eligible(st.slot).indexOf(bp) < 0) return;
+          var gap = b.points - (st.points || 0);
+          if (gap > 0 && (!best || gap > best.gap)) best = { k: k, bench: b, start: st, gap: gap };
+        });
+      });
+    });
+    return best;
+  }
   function weekAwards(w) {
     var gs = M.games.filter(function (g) { return g.w === w && g.final; });
     if (!gs.length) return null;
@@ -12581,7 +12713,7 @@ fetchWeeklyMatchups();
         });
       });
     }
-    A.top = top; A.bench = bench;
+    A.top = top; A.bench = bench; A.call = benchCall(w);
     return A;
   }
   function nm(k) { var t = M.byKey[k]; return t ? t.name : "?"; }
@@ -12603,6 +12735,7 @@ fetchWeeklyMatchups();
     var cw = A.close.a.points > A.close.b.points ? A.close.a : A.close.b, cl = cw === A.close.a ? A.close.b : A.close.a;
     L.push("Closest game: " + cw.name + " over " + cl.name + " by " + fmt(A.margin(A.close)));
     if (A.bestMgr) L.push("Best manager: " + nm(A.bestMgr.k) + " (" + Math.round(A.bestMgr.pct * 100) + "% of max lineup)");
+    if (A.call && A.call.gap >= 1) L.push("Worst bench call: " + nm(A.call.k) + " started " + A.call.start.name + " (" + fmt(A.call.start.points || 0) + ") over " + A.call.bench.name + " (" + fmt(A.call.bench.points) + ")");
     if (A.blunder && A.blunder.left > 0.5) L.push("Bench blunder: " + nm(A.blunder.k) + " left " + f1(A.blunder.left) + " points on the bench");
     if (A.top) L.push("Top player: " + A.top.p.name + " (" + fmt(A.top.pts) + ") for " + nm(A.top.k));
     var mv = movementText(w); if (mv) L.push("", mv + ".");
@@ -12627,10 +12760,11 @@ fetchWeeklyMatchups();
     return '<div class="yh-award"><div class="k">' + k + '</div><div class="v">' + (key ? avatar(M.byKey[key] ? M.byKey[key].name : "", key) : "") + "<span>" + esc(v) + '</span></div><div class="d">' + d + "</div></div>";
   }
   function renderAwards() {
-    if (!M.fw.length) return '<p class="yh-empty">Awards appear once a week is complete.</p>';
-    if (awWeek == null || M.fw.indexOf(awWeek) < 0) awWeek = M.fw[M.fw.length - 1];
-    var A = weekAwards(awWeek), sel = '<select id="yh-aw-week" aria-label="Choose a week">' + M.fw.slice().reverse().map(function (w) {
-      return '<option value="' + w + '"' + (w === awWeek ? " selected" : "") + ">Week " + w + "</option>";
+    var AW = awardWeeks(), PSW = DATA.league && DATA.league.playoff_start_week;
+    if (!AW.length) return '<p class="yh-empty">Awards appear once a week is complete.</p>';
+    if (awWeek == null || AW.indexOf(awWeek) < 0) awWeek = AW[AW.length - 1];
+    var A = weekAwards(awWeek), sel = '<select id="yh-aw-week" aria-label="Choose a week">' + AW.slice().reverse().map(function (w) {
+      return '<option value="' + w + '"' + (w === awWeek ? " selected" : "") + ">Week " + w + (PSW && w >= PSW ? " (playoffs)" : "") + "</option>";
     }).join("") + "</select>";
     var c = [];
     c.push(awardCard("Highest score", A.hi.t.name, fmt(A.hi.t.points) + " vs " + esc(A.hi.opp.name), A.hi.t.team_key));
@@ -12640,6 +12774,7 @@ fetchWeeklyMatchups();
     var cw = A.close.a.points > A.close.b.points ? A.close.a : A.close.b, cl = cw === A.close.a ? A.close.b : A.close.a;
     c.push(awardCard("Closest game", cw.name, "by " + fmt(A.margin(A.close)) + " over " + esc(cl.name), cw.team_key));
     if (A.bestMgr) c.push(awardCard("Best manager", nm(A.bestMgr.k), Math.round(A.bestMgr.pct * 100) + "% of the best possible lineup", A.bestMgr.k));
+    if (A.call && A.call.gap >= 1) c.push(awardCard("Worst bench call", nm(A.call.k), "Started " + esc(A.call.start.name) + " (" + fmt(A.call.start.points || 0) + ") over " + esc(A.call.bench.name) + " (" + fmt(A.call.bench.points) + ")", A.call.k));
     if (A.blunder && A.blunder.left > 0.5) c.push(awardCard("Bench blunder", nm(A.blunder.k), f1(A.blunder.left) + " points left on the bench", A.blunder.k));
     if (A.top) c.push(awardCard("Top player", A.top.p.name, fmt(A.top.pts) + " · " + esc(nm(A.top.k)), null));
     if (A.bench && A.bench.pts > 0) c.push(awardCard("Best bench player", A.bench.p.name, fmt(A.bench.pts) + " on " + esc(nm(A.bench.k)) + "'s bench", null));
@@ -13104,7 +13239,32 @@ fetchWeeklyMatchups();
     mxEl.innerHTML = h;
     var lv = document.getElementById("yl-mx");
     if (lv) lv.innerHTML = h.replace('id="yh-week"', 'id="yh-week-live"').replace('id="yh-all"', 'id="yh-all-live"');
+    try { renderReview(); } catch (e) {}
   }
+  // Week in review on Home: the latest finished week's top score, worst
+  // bench call and closest game, worked out from the Yahoo data.
+  function renderReview() {
+    var old = document.getElementById("yh-review");
+    var AW = M ? awardWeeks() : [], w = AW[AW.length - 1], A = w ? weekAwards(w) : null;
+    if (!A) { if (old) old.remove(); return; }
+    var hasLu = !!(LINEUPS || DATA.lineups);
+    if (!hasLu) loadLineups(false);
+    var cw = A.close.a.points > A.close.b.points ? A.close.a : A.close.b, cl = cw === A.close.a ? A.close.b : A.close.a;
+    var items = [["Top score", A.hi.t.name, fmt(A.hi.t.points) + " vs " + esc(A.hi.opp.name)]];
+    if (A.call && A.call.gap >= 1) items.push(["Worst bench call", nm(A.call.k), "Started " + esc(A.call.start.name) + " (" + fmt(A.call.start.points || 0) + ") over " + esc(A.call.bench.name) + " (" + fmt(A.call.bench.points) + ")"]);
+    else if (!hasLu) items.push(["Worst bench call", "Loading\u2026", ""]);
+    items.push(["Closest game", cw.name, "by " + fmt(A.margin(A.close)) + " over " + esc(cl.name)]);
+    var ps = DATA.league && DATA.league.playoff_start_week;
+    var html = "<h3>Week " + w + (ps && w >= ps ? " (playoffs)" : "") + " in review</h3><div class=\"rv\">" + items.map(function (x) {
+      return '<div><div class="k">' + x[0] + '</div><div class="v">' + esc(x[1]) + '</div><div class="d">' + x[2] + "</div></div>";
+    }).join("") + '</div><p class="more"><a href="#/home/insights" data-yh-review="' + w + '">All of Week ' + w + "'s awards</a></p>";
+    if (!old) { old = document.createElement("div"); old.id = "yh-review"; old.className = "card yh-review"; old.setAttribute("aria-label", "Week in review"); mxEl.parentNode.insertBefore(old, mxEl.nextSibling); }
+    if (old.innerHTML !== html) old.innerHTML = html;
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-yh-review]"); if (!a) return;
+    awWeek = Number(a.getAttribute("data-yh-review")); tab = "awards"; if (M) renderInsights();
+  });
   window.YH_mxHtml = function () { var h = matchupsHtml(); return h.replace('id="yh-week"', 'id="yh-week-live"').replace('id="yh-all"', 'id="yh-all-live"'); };
 
   // ---- playoff picture / bracket ------------------------------------------------
@@ -13571,7 +13731,7 @@ fetchWeeklyMatchups();
   apply(pref());
 })();
 </script>
-<script>window.YH_GROUPS = [{"id": "season", "label": "Season", "tabs": [["yahoolive", "Live Scores"], ["results", "Results"], ["waivers", "Moves"], ["trades", "Trades"], ["freeagents", "Free Agents"], ["teams2026", "Teams"]]}, {"id": "keepers", "label": "Keepers & Draft", "tabs": [["keepers", "Keepers"], ["keeperplanner", "Keeper Planner"], ["tradeanalyzer", "Trade Analyzer"], ["draft", "2026 Draft"], ["draftorder", "Draft Order"], ["mockdraft", "Mock Draft"]]}, {"id": "archive", "label": "2025 Archive", "tabs": [["teams", "2025 Teams"], ["draft2025", "2025 Draft"], ["trades2025", "2025 Trades"], ["history", "History"]]}, {"id": "more", "label": "Rules & Export", "tabs": [["rules", "Rules"], ["export", "Export"]]}];</script>
+<script>window.YH_GROUPS = [{"id": "season", "label": "Season", "tabs": [["yahoolive", "Live Scores"], ["results", "Results"], ["waivers", "Moves"], ["trades", "Trades"], ["freeagents", "Free Agents"], ["teams2026", "Teams"]]}, {"id": "keepers", "label": "Keepers & Draft", "tabs": [["keepers", "Keepers"], ["keeperplanner", "Keeper Planner"], ["tradeanalyzer", "Trade Analyzer"], ["draft", "2026 Draft"], ["draftorder", "Draft Order"], ["mockdraft", "Mock Draft"]]}, {"id": "archive", "label": "History", "tabs": [["history", "History"], ["rivalries", "Rivalries"], ["records", "Record Book"], ["drafthist", "Draft History"], ["teams", "2025 Teams"], ["draft2025", "2025 Draft"], ["trades2025", "2025 Trades"]]}, {"id": "more", "label": "Rules & Export", "tabs": [["rules", "Rules"], ["export", "Export"]]}];</script>
 <script>
 /* Season labels ("2026 Draft", "2025 Archive", ...) follow the season saved in the
    league data (currentSeason.year). The page is written for 2026; when the data
@@ -14650,6 +14810,430 @@ fetchWeeklyMatchups();
 })();
 </script>
 
+<script>
+// League history pages: Rivalries, Record Book and Draft History.
+// Past seasons come from data/yahoo-history.json, which the "Fetch past seasons
+// from Yahoo" GitHub run saves. That file never holds the current season, so
+// this season's games and draft are only added after the season ends and the
+// run is started again. Managers are matched across seasons by Yahoo account and
+// named the way the site's History page names them.
+(function () {
+  "use strict";
+  var SEC = { rivalries: "lh-riv", records: "lh-rec", drafthist: "lh-dh" };
+  if (!document.getElementById("rivalries")) return;
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function nrm(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+  function f2(n) { return n == null || isNaN(n) ? "–" : Number(n).toFixed(2); }
+  function f1(n) { return n == null || isNaN(n) ? "–" : Number(n).toFixed(1); }
+  function pct(w, l, t) { var g = w + l + t; return g ? ((w + t / 2) / g) : 0; }
+  function pctTxt(p) { return (p >= 1 ? "1.000" : p.toFixed(3).replace(/^0/, "")); }
+  function rec(w, l, t) { return w + "-" + l + (t ? "-" + t : ""); }
+
+  var H = null, CUR = null, loading = null, loaded = false, P = null, failed = false;
+  var sel = { riv: null, vs: "", dh: null };
+
+  function load() {
+    if (loading) return loading;
+    function get(u) { return fetch(u + "?v=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { failed = true; return null; }); }
+    loading = Promise.all([get("data/yahoo-history.json"), get("data/yahoo-league.json")]).then(function (a) {
+      H = a[0] && Array.isArray(a[0].seasons) ? a[0] : null; CUR = a[1]; P = null; loaded = true;
+    });
+    return loading;
+  }
+  function siteData() { try { return window.SiteTeams && window.SiteTeams.data ? window.SiteTeams.data() : null; } catch (e) { return null; } }
+  function matchName(list, name) {
+    var n = nrm(name), loose = null; if (!n || !list) return null;
+    for (var i = 0; i < list.length; i++) {
+      var y = nrm(list[i].team); if (!y) continue;
+      if (y === n) return list[i];
+      if (!loose && y.length >= 6 && n.length >= 6 && (y.indexOf(n) === 0 || n.indexOf(y) === 0)) loose = list[i];
+    }
+    return loose;
+  }
+
+  // ---- who is who, and every game -----------------------------------------------------
+  function build() {
+    if (P || !H) return P;
+    var D = siteData() || {}, hist = {}, names = {}, nick = {}, all = {};
+    (D.history || []).forEach(function (h) { hist[h.year] = h.standings || []; });
+    function vote(mid, name, yr) {
+      if (!name) return; name = String(name).trim(); if (!name) return;
+      var o = names[mid] = names[mid] || {}, v = o[name] = o[name] || [0, 0]; v[0]++; if (yr > v[1]) v[1] = yr;
+    }
+    H.seasons.forEach(function (s) {
+      (s.teams || []).forEach(function (t) {
+        all[t.mid] = 1;
+        var hit = matchName(hist[s.season], t.name); if (hit) vote(t.mid, hit.manager, s.season);
+        if (t.nick && (!nick[t.mid] || nick[t.mid][0] < s.season)) nick[t.mid] = [s.season, t.nick];
+      });
+    });
+    // Who owns each team this season (names only; no results from this season).
+    if (H.current && CUR && CUR.standings) {
+      (H.current.teams || []).forEach(function (ct) {
+        var yt = CUR.standings.filter(function (x) { return x.team_id === ct.id; })[0]; if (!yt) return;
+        all[ct.mid] = 1;
+        var hit = matchName(D.teams2026, yt.name) || (window.SiteTeams ? matchName(D.teams2026, window.SiteTeams.match(yt.name)) : null);
+        if (hit) vote(ct.mid, hit.manager, H.current.season);
+        if (!nick[ct.mid] && yt.managers && yt.managers[0]) nick[ct.mid] = [H.current.season, yt.managers[0]];
+      });
+    }
+    var byMid = {}, people = {};
+    Object.keys(all).forEach(function (mid) {
+      var o = names[mid], best = null;
+      if (o) Object.keys(o).forEach(function (n) { var v = o[n]; if (!best || v[0] > best[1][0] || (v[0] === best[1][0] && v[1] > best[1][1])) best = [n, v]; });
+      var name = best ? best[0] : (nick[mid] ? nick[mid][1] : "Unknown manager");
+      var pid = best ? "n:" + nrm(name) : "m:" + mid;
+      byMid[mid] = pid;
+      if (!people[pid]) people[pid] = { id: pid, name: name, seasons: [] };
+    });
+    // A name that is one half of a shared name ("Cory" and "Cory/Kevin") is the same manager.
+    Object.keys(people).forEach(function (pid) {
+      var nm = people[pid].name; if (nm.indexOf("/") < 0) return;
+      nm.split("/").map(nrm).forEach(function (part) {
+        var other = "n:" + part; if (!part || !people[other] || other === pid) return;
+        Object.keys(byMid).forEach(function (m) { if (byMid[m] === other) byMid[m] = pid; });
+        delete people[other];
+      });
+    });
+    var seasons = H.seasons.slice().sort(function (a, b) { return a.season - b.season; });
+    var games = [], teamIn = {}, picks = [];
+    seasons.forEach(function (s) {
+      var tm = {}, ranks = {};
+      (s.teams || []).forEach(function (t) { tm[t.id] = { pid: byMid[t.mid], name: t.name, rank: t.rank }; ranks[t.id] = t.rank; if (people[byMid[t.mid]].seasons.indexOf(s.season) < 0) people[byMid[t.mid]].seasons.push(s.season); });
+      teamIn[s.season] = tm;
+      (s.games || []).forEach(function (g) {
+        var A = tm[g[2]], B = tm[g[4]];
+        if (!A || !B || g[3] == null || g[5] == null || (g[3] === 0 && g[5] === 0) || A.pid === B.pid) return;
+        var o = { y: s.season, w: g[0], flag: g[1], a: A.pid, b: B.pid, as: g[3], bs: g[5], an: A.name, bn: B.name, ar: A.rank, br: B.rank };
+        o.label = g[1] === 1 ? roundLabel(s, o) : g[1] === 2 ? "Consolation" : "Week " + g[0];
+        games.push(o);
+      });
+      // Draft: rank each pick within its position by draft order and by season points.
+      var ds = (s.draft || []).map(function (d) { var T = tm[d[2]]; return { y: s.season, pick: d[0], round: d[1], pid: T ? T.pid : null, team: T ? T.name : "", name: d[3], pos: d[4] || "?", nfl: d[5], pts: d[6] }; }).filter(function (d) { return d.name; });
+      var byPos = {};
+      ds.forEach(function (d) { (byPos[d.pos] = byPos[d.pos] || []).push(d); });
+      Object.keys(byPos).forEach(function (pos) {
+        var L = byPos[pos].slice().sort(function (a, b) { return a.pick - b.pick; });
+        L.forEach(function (d, i) { d.dr = i + 1; });
+        var S = L.filter(function (d) { return d.pts != null; }).sort(function (a, b) { return b.pts - a.pts || a.pick - b.pick; });
+        S.forEach(function (d, i) { d.fr = i + 1; d.val = d.dr - d.fr; });
+      });
+      picks = picks.concat(ds);
+    });
+    var D2 = siteData() || {}, histYears = (D2.history || []).map(function (h) { return h.year; });
+    var have = seasons.map(function (s) { return s.season; });
+    var cur = H.current && H.current.season;
+    var missing = histYears.filter(function (y) { return have.indexOf(y) < 0 && y !== cur; }).sort(function (a, b) { return a - b; });
+    var gaps = [];
+    seasons.forEach(function (s) { (s.gaps || []).forEach(function (g) { gaps.push(s.season + ": " + g); }); });
+    P = { byMid: byMid, people: people, games: games, picks: picks, seasons: seasons, have: have, missing: missing, gaps: gaps, teamIn: teamIn };
+    return P;
+  }
+  function roundLabel(s, g) {
+    var ew = s.end_week, ps = s.playoff_start_week, lo = Math.min(g.ar || 99, g.br || 99), hi = Math.max(g.ar || 99, g.br || 99);
+    if (g.w === ew) { if (lo === 1 && hi === 2) return "Championship"; if (lo === 3 && hi === 4) return "3rd place game"; if (lo === 5 && hi === 6) return "5th place game"; return "Playoffs, final week"; }
+    if (g.w === ew - 1 && hi <= 4) return "Semifinal";
+    return "Playoffs round " + (ps ? g.w - ps + 1 : "");
+  }
+  function pname(pid) { return P && P.people[pid] ? P.people[pid].name : "?"; }
+  function peopleSorted() { return Object.keys(P.people).map(function (k) { return P.people[k]; }).filter(function (p) { return p.seasons.length; }).sort(function (a, b) { return a.name.localeCompare(b.name); }); }
+  function myPid() {
+    try {
+      var k = window.YH_myTeam && window.YH_myTeam(), id = Number((/\.t\.(\d+)$/.exec(String(k || "")) || [])[1]);
+      if (!id || !H.current) return null;
+      var c = H.current.teams.filter(function (t) { return t.id === id; })[0];
+      if (!c) return null;
+      var mid = c.mid, pid = null;
+      // the same name lookup build() used
+      var D = siteData() || {}, yt = CUR && CUR.standings ? CUR.standings.filter(function (x) { return x.team_id === id; })[0] : null;
+      var hit = yt ? (matchName(D.teams2026, yt.name) || (window.SiteTeams ? matchName(D.teams2026, window.SiteTeams.match(yt.name)) : null)) : null;
+      if (P.byMid[mid] && P.people[P.byMid[mid]] && P.people[P.byMid[mid]].seasons.length) return P.byMid[mid];
+      if (hit && P.people["n:" + nrm(hit.manager)] && P.people["n:" + nrm(hit.manager)].seasons.length) return "n:" + nrm(hit.manager);
+      for (var s = P.seasons.length - 1; s >= 0; s--) {
+        var t = (P.seasons[s].teams || []).filter(function (x) { return x.mid === mid; })[0];
+        if (t) { var T = P.teamIn[P.seasons[s].season][t.id]; if (T) pid = T.pid; break; }
+      }
+      return pid;
+    } catch (e) { return null; }
+  }
+  function personSelect(id, cur, label, extra) {
+    return '<label class="lh-field"><span>' + label + '</span><select id="' + id + '">' + (extra || "") + peopleSorted().map(function (p) {
+      return '<option value="' + esc(p.id) + '"' + (p.id === cur ? " selected" : "") + ">" + esc(p.name) + "</option>";
+    }).join("") + "</select></label>";
+  }
+  function coverage(what) {
+    var y = P.have, txt = y.length ? "Covers " + (y.length > 1 ? y[0] + "–" + y[y.length - 1] : y[0]) + " (" + y.length + (y.length === 1 ? " season" : " seasons") + ")" : "No seasons saved yet";
+    var miss = P.missing.length ? ". Yahoo had no " + what + " for " + yearsText(P.missing) : "";
+    var cur = H.current && H.current.season ? ". " + H.current.season + " is added after the season ends" : "";
+    var gap = P.gaps.length ? ". Missing from Yahoo: " + P.gaps.join("; ") : "";
+    return '<p class="lh-cover">' + esc(txt + miss + cur + gap) + ".</p>";
+  }
+  function yearsText(ys) {
+    var out = [], i = 0;
+    while (i < ys.length) { var j = i; while (j + 1 < ys.length && ys[j + 1] === ys[j] + 1) j++; out.push(j > i ? ys[i] + "–" + ys[j] : String(ys[i])); i = j + 1; }
+    return out.join(", ");
+  }
+  function emptyState() {
+    if (failed && !H) return '<p class="lh-empty">Couldn\'t load the league history. Check your connection and try again.</p>';
+    return '<p class="lh-empty">Past seasons haven\'t been loaded from Yahoo yet.</p><p class="lh-note">Commissioner: on GitHub, open this site\'s Actions tab and run <b>Fetch past seasons from Yahoo</b> once. It saves every finished season Yahoo still has.</p>';
+  }
+  function credit() { return '<p class="lh-note">Fantasy data provided by <a href="https://sports.yahoo.com/developer/" target="_blank" rel="noopener noreferrer">Yahoo Fantasy</a>.</p>'; }
+  function scoreLine(g, pov) {
+    var me = pov === g.b ? "b" : "a", ms = g[me + "s"], os = me === "a" ? g.bs : g.as, res = ms > os ? "W" : ms < os ? "L" : "T";
+    return { res: res, ms: ms, os: os, opp: me === "a" ? g.b : g.a, myTeam: me === "a" ? g.an : g.bn, oppTeam: me === "a" ? g.bn : g.an };
+  }
+  function resTag(r) { return '<span class="lh-res lh-' + r.toLowerCase() + '">' + r + "</span>"; }
+
+  // ---- Rivalries ---------------------------------------------------------------------------
+  function rivalries() {
+    var el = $(SEC.rivalries); if (!el) return;
+    if (!H) { el.innerHTML = emptyState(); return; }
+    build();
+    if (!P.games.length) { el.innerHTML = '<p class="lh-empty">No past games were saved from Yahoo.</p>' + coverage("games"); return; }
+    if (!sel.riv || !P.people[sel.riv]) sel.riv = myPid() || peopleSorted()[0].id;
+    if (sel.vs && (!P.people[sel.vs] || sel.vs === sel.riv)) sel.vs = "";
+    var me = sel.riv, gs = P.games.filter(function (g) { return g.flag !== 2 && (g.a === me || g.b === me); });
+    var html = '<div class="lh-controls">' + personSelect("lh-riv-me", me, "Manager") + personSelect("lh-riv-vs", sel.vs, "Against", '<option value="">Everyone</option>') + "</div>";
+    if (sel.vs) html += seriesHtml(me, sel.vs, gs); else html += opponentsHtml(me, gs);
+    html += topPairsHtml();
+    html += coverage("games") + '<p class="lh-note">Regular season and playoffs. Consolation games aren\'t counted.</p>' + credit();
+    el.innerHTML = html;
+  }
+  function opponentsHtml(me, gs) {
+    var by = {}, tot = { w: 0, l: 0, t: 0 }, po = { w: 0, l: 0, t: 0 };
+    gs.forEach(function (g) {
+      var s = scoreLine(g, me), o = by[s.opp] = by[s.opp] || { w: 0, l: 0, t: 0, pw: 0, pl: 0, pf: 0, pa: 0, n: 0, last: null };
+      var k = s.res === "W" ? "w" : s.res === "L" ? "l" : "t";
+      o[k]++; o.n++; o.pf += s.ms; o.pa += s.os;
+      if (g.flag === 1) { if (k === "w") o.pw++; else if (k === "l") o.pl++; po[k]++; }
+      tot[k]++;
+      if (!o.last || g.y > o.last.y || (g.y === o.last.y && g.w > o.last.w)) o.last = g;
+    });
+    var rows = Object.keys(by).map(function (k) { var o = by[k]; o.k = k; o.p = pct(o.w, o.l, o.t); return o; })
+      .sort(function (a, b) { return b.n - a.n || b.p - a.p || pname(a.k).localeCompare(pname(b.k)); });
+    var poGames = gs.filter(function (g) { return g.flag === 1; }).sort(function (a, b) { return b.y - a.y || b.w - a.w; });
+    var html = '<div class="lh-stats"><div><span>All-time</span><b>' + rec(tot.w, tot.l, tot.t) + "</b><small>" + pctTxt(pct(tot.w, tot.l, tot.t)) + "</small></div>" +
+      "<div><span>Playoffs</span><b>" + rec(po.w, po.l, po.t) + "</b><small>" + poGames.length + (poGames.length === 1 ? " game" : " games") + "</small></div>" +
+      "<div><span>Seasons</span><b>" + P.people[me].seasons.length + "</b><small>with game data</small></div></div>";
+    html += '<h3 class="lh-h">Against each manager</h3><div class="lh-scroll"><table class="lh-table"><thead><tr><th>Opponent</th><th class="n">Record</th><th class="n">Win %</th><th class="n lh-wide">Avg score</th><th class="n">Playoffs</th><th class="lh-wide">Last game</th></tr></thead><tbody>' +
+      rows.map(function (o) {
+        var s = scoreLine(o.last, me);
+        return '<tr><td><button type="button" class="lh-link" data-lh-vs="' + esc(o.k) + '">' + esc(pname(o.k)) + '</button></td><td class="n">' + rec(o.w, o.l, o.t) + '</td><td class="n">' + pctTxt(o.p) + '</td><td class="n lh-wide">' + f1(o.pf / o.n) + "–" + f1(o.pa / o.n) + '</td><td class="n">' + (o.pw + o.pl ? o.pw + "-" + o.pl : "–") + '</td><td class="lh-wide">' + resTag(s.res) + " " + o.last.y + " " + esc(o.last.flag === 1 ? o.last.label : "wk " + o.last.w) + "</td></tr>";
+      }).join("") + "</tbody></table></div>";
+    html += '<h3 class="lh-h">Playoff games</h3>' + (poGames.length ? gamesList(poGames, me) : '<p class="lh-empty">No playoff games in the saved seasons.</p>');
+    return html;
+  }
+  function seriesHtml(me, vs, gs) {
+    var list = gs.filter(function (g) { return g.a === vs || g.b === vs; }).sort(function (a, b) { return b.y - a.y || b.w - a.w; });
+    if (!list.length) return '<p class="lh-empty">' + esc(pname(me)) + " and " + esc(pname(vs)) + " haven't played each other in the saved seasons.</p>";
+    var c = { w: 0, l: 0, t: 0 }, pc = { w: 0, l: 0, t: 0 }, pf = 0, pa = 0, big = null, streak = null;
+    list.slice().reverse().forEach(function (g) {
+      var s = scoreLine(g, me), k = s.res === "W" ? "w" : s.res === "L" ? "l" : "t"; c[k]++; pf += s.ms; pa += s.os; if (g.flag === 1) pc[k]++;
+      if (!big || Math.abs(s.ms - s.os) > big.m) big = { m: Math.abs(s.ms - s.os), g: g, s: s };
+      if (streak && streak.r === s.res) streak.n++; else streak = { r: s.res, n: 1 };
+    });
+    var lead = c.w > c.l ? esc(pname(me)) + " leads " + c.w + "-" + c.l : c.l > c.w ? esc(pname(vs)) + " leads " + c.l + "-" + c.w : "Series tied " + c.w + "-" + c.l;
+    var html = '<div class="lh-stats"><div><span>Series</span><b>' + rec(c.w, c.l, c.t) + "</b><small>" + lead + (c.t ? ", " + c.t + (c.t === 1 ? " tie" : " ties") : "") + "</small></div>" +
+      "<div><span>Playoffs</span><b>" + rec(pc.w, pc.l, pc.t) + "</b><small>" + (pc.w + pc.l + pc.t) + " meetings</small></div>" +
+      "<div><span>Avg score</span><b>" + f1(pf / list.length) + "–" + f1(pa / list.length) + "</b><small>" + list.length + " games</small></div>" +
+      "<div><span>Streak</span><b>" + (streak.r === "T" ? "Tied" : (streak.r === "W" ? esc(pname(me)) : esc(pname(vs)))) + "</b><small>" + (streak.r === "T" ? "the last game" : "won the last " + (streak.n === 1 ? "game" : streak.n + " games")) + "</small></div></div>";
+    html += '<p class="lh-note">Biggest win in the series: ' + esc(big.s.res === "W" ? pname(me) : pname(vs)) + " by " + f2(big.m) + " (" + big.g.y + ", " + esc(big.g.label) + ").</p>";
+    html += '<h3 class="lh-h">Every game</h3>' + gamesList(list, me);
+    return html;
+  }
+  function gamesList(list, me) {
+    return '<div class="lh-scroll"><table class="lh-table lh-games"><thead><tr><th>Game</th><th>Opponent</th><th class="n">Score</th></tr></thead><tbody>' +
+      list.map(function (g) {
+        var s = scoreLine(g, me);
+        return "<tr" + (g.flag === 1 ? ' class="lh-po"' : "") + "><td>" + g.y + '<small class="lh-sub">' + esc(g.label) + "</small></td><td>" + esc(pname(s.opp)) + '<small class="lh-sub">' + esc(s.oppTeam) + '</small></td><td class="n">' + resTag(s.res) + " " + f2(s.ms) + '<small class="lh-sub">' + f2(s.os) + "</small></td></tr>";
+      }).join("") + "</tbody></table></div>";
+  }
+  function topPairsHtml() {
+    var pairs = {};
+    P.games.forEach(function (g) {
+      if (g.flag === 2) return;
+      var a = g.a < g.b ? g.a : g.b, b = a === g.a ? g.b : g.a, k = a + "|" + b, o = pairs[k] = pairs[k] || { a: a, b: b, aw: 0, bw: 0, t: 0, po: 0 };
+      var aS = a === g.a ? g.as : g.bs, bS = a === g.a ? g.bs : g.as;
+      if (aS > bS) o.aw++; else if (bS > aS) o.bw++; else o.t++;
+      if (g.flag === 1) o.po++;
+    });
+    var list = Object.keys(pairs).map(function (k) { var o = pairs[k]; o.n = o.aw + o.bw + o.t; return o; });
+    var most = list.slice().sort(function (x, y) { return y.po - x.po || y.n - x.n || Math.abs(x.aw - x.bw) - Math.abs(y.aw - y.bw); }).slice(0, 5);
+    if (!most.length) return "";
+    return '<h3 class="lh-h">League\'s biggest rivalries</h3><p class="lh-note lh-tight">Most playoff meetings, then most games.</p><div class="lh-scroll"><table class="lh-table"><thead><tr><th>Matchup</th><th class="n">Series</th><th class="n">Playoff games</th></tr></thead><tbody>' +
+      most.map(function (o) {
+        var lead = o.aw >= o.bw ? [o.a, o.aw, o.bw] : [o.b, o.bw, o.aw], other = lead[0] === o.a ? o.b : o.a;
+        return '<tr><td><button type="button" class="lh-link" data-lh-pair="' + esc(lead[0]) + "|" + esc(other) + '">' + esc(pname(lead[0])) + " vs " + esc(pname(other)) + '</button></td><td class="n">' + lead[1] + "-" + lead[2] + (o.t ? "-" + o.t : "") + '</td><td class="n">' + o.po + "</td></tr>";
+      }).join("") + "</tbody></table></div>";
+  }
+
+  // ---- Record Book --------------------------------------------------------------------------
+  function records() {
+    var el = $(SEC.records); if (!el) return;
+    if (!H) { el.innerHTML = emptyState(); return; }
+    build();
+    if (!P.games.length) { el.innerHTML = '<p class="lh-empty">No past games were saved from Yahoo.</p>' + coverage("games"); return; }
+    var G = P.games.filter(function (g) { return g.flag !== 2; }), sides = [];
+    G.forEach(function (g) {
+      sides.push({ g: g, pid: g.a, team: g.an, pts: g.as, opp: g.b, oppTeam: g.bn, ops: g.bs });
+      sides.push({ g: g, pid: g.b, team: g.bn, pts: g.bs, opp: g.a, oppTeam: g.an, ops: g.as });
+    });
+    function where(g) { return g.y + " · " + g.label; }
+    function sideRow(x, v) { return { who: pname(x.pid), team: x.team, val: v, when: where(x.g), extra: "vs " + pname(x.opp) + " (" + f2(x.pts) + "–" + f2(x.ops) + ")" }; }
+    var top = function (arr, fn, n) { return arr.slice().sort(fn).slice(0, n || 5); };
+    var single = [];
+    single.push({ t: "Highest score", rows: top(sides, function (a, b) { return b.pts - a.pts; }).map(function (x) { return sideRow(x, f2(x.pts)); }) });
+    single.push({ t: "Lowest score", rows: top(sides, function (a, b) { return a.pts - b.pts; }).map(function (x) { return sideRow(x, f2(x.pts)); }) });
+    var wins = sides.filter(function (x) { return x.pts > x.ops; });
+    single.push({ t: "Biggest blowout", rows: top(wins, function (a, b) { return (b.pts - b.ops) - (a.pts - a.ops); }).map(function (x) { return sideRow(x, "+" + f2(x.pts - x.ops)); }) });
+    single.push({ t: "Closest game", rows: top(wins, function (a, b) { return (a.pts - a.ops) - (b.pts - b.ops); }).map(function (x) { return sideRow(x, "+" + f2(x.pts - x.ops)); }) });
+    var losses = sides.filter(function (x) { return x.pts < x.ops; });
+    single.push({ t: "Most points in a loss", rows: top(losses, function (a, b) { return b.pts - a.pts; }).map(function (x) { return sideRow(x, f2(x.pts)); }) });
+    single.push({ t: "Fewest points in a win", rows: top(wins, function (a, b) { return a.pts - b.pts; }).map(function (x) { return sideRow(x, f2(x.pts)); }) });
+
+    // Seasons: regular season record and points, worked out from the saved games.
+    var seas = [];
+    P.seasons.forEach(function (s) {
+      var by = {};
+      P.games.filter(function (g) { return g.y === s.season && g.flag === 0; }).forEach(function (g) {
+        [["a", "b"], ["b", "a"]].forEach(function (p) {
+          var pid = g[p[0]], o = by[pid] = by[pid] || { pid: pid, team: g[p[0] + "n"], w: 0, l: 0, t: 0, pf: 0, pa: 0, n: 0, y: s.season };
+          var ms = g[p[0] + "s"], os = g[p[1] + "s"]; o.n++; o.pf += ms; o.pa += os; if (ms > os) o.w++; else if (ms < os) o.l++; else o.t++;
+        });
+      });
+      Object.keys(by).forEach(function (k) { seas.push(by[k]); });
+      // streaks inside the season (regular season and playoffs)
+    });
+    function seasRow(o, v, extra) { return { who: pname(o.pid), team: o.team, val: v, when: String(o.y), extra: extra }; }
+    var season = [];
+    season.push({ t: "Best regular season", rows: top(seas, function (a, b) { return pct(b.w, b.l, b.t) - pct(a.w, a.l, a.t) || b.pf - a.pf; }).map(function (o) { return seasRow(o, rec(o.w, o.l, o.t), f2(o.pf) + " points"); }) });
+    season.push({ t: "Worst regular season", rows: top(seas, function (a, b) { return pct(a.w, a.l, a.t) - pct(b.w, b.l, b.t) || a.pf - b.pf; }).map(function (o) { return seasRow(o, rec(o.w, o.l, o.t), f2(o.pf) + " points"); }) });
+    season.push({ t: "Most points in a season", rows: top(seas, function (a, b) { return b.pf - a.pf; }).map(function (o) { return seasRow(o, f2(o.pf), rec(o.w, o.l, o.t) + ", " + f1(o.pf / o.n) + " a game"); }) });
+    season.push({ t: "Most points against", rows: top(seas, function (a, b) { return b.pa - a.pa; }).map(function (o) { return seasRow(o, f2(o.pa), rec(o.w, o.l, o.t) + " record"); }) });
+
+    var streaks = { W: [], L: [] };
+    P.seasons.forEach(function (s) {
+      var by = {};
+      G.filter(function (g) { return g.y === s.season; }).sort(function (a, b) { return a.w - b.w; }).forEach(function (g) {
+        [["a", "b"], ["b", "a"]].forEach(function (p) {
+          var pid = g[p[0]], ms = g[p[0] + "s"], os = g[p[1] + "s"], r = ms > os ? "W" : ms < os ? "L" : "T";
+          var o = by[pid] = by[pid] || { cur: null, n: 0, from: 0, team: g[p[0] + "n"] };
+          if (o.cur === r) o.n++; else { if (o.cur && o.cur !== "T") streaks[o.cur].push({ pid: pid, n: o.n, y: s.season, from: o.from, to: o.to, team: o.team }); o.cur = r; o.n = 1; o.from = g.w; }
+          o.to = g.w;
+        });
+      });
+      Object.keys(by).forEach(function (pid) { var o = by[pid]; if (o.cur && o.cur !== "T") streaks[o.cur].push({ pid: pid, n: o.n, y: s.season, from: o.from, to: o.to, team: o.team }); });
+    });
+    function stRow(o) { return { who: pname(o.pid), team: o.team, val: o.n + " games", when: String(o.y), extra: "weeks " + o.from + "–" + o.to }; }
+    season.push({ t: "Longest winning streak", rows: top(streaks.W, function (a, b) { return b.n - a.n || b.y - a.y; }).map(stRow) });
+    season.push({ t: "Longest losing streak", rows: top(streaks.L, function (a, b) { return b.n - a.n || b.y - a.y; }).map(stRow) });
+
+    // All-time table
+    var at = {};
+    G.forEach(function (g) {
+      [["a", "b"], ["b", "a"]].forEach(function (p) {
+        var pid = g[p[0]], o = at[pid] = at[pid] || { pid: pid, w: 0, l: 0, t: 0, pf: 0, n: 0, pw: 0, pl: 0, seasons: {} };
+        var ms = g[p[0] + "s"], os = g[p[1] + "s"];
+        if (g.flag === 0) { o.n++; o.pf += ms; if (ms > os) o.w++; else if (ms < os) o.l++; else o.t++; o.seasons[g.y] = 1; }
+        else { if (ms > os) o.pw++; else if (ms < os) o.pl++; }
+      });
+    });
+    var atRows = Object.keys(at).map(function (k) { var o = at[k]; o.p = pct(o.w, o.l, o.t); return o; }).sort(function (a, b) { return b.p - a.p || b.w - a.w; });
+
+    var tab = sel.rec || "single";
+    var html = '<div class="lh-tabs" role="tablist">' + [["single", "Single game"], ["season", "Seasons & streaks"], ["alltime", "All-time table"]].map(function (t) {
+      return '<button type="button" class="lh-tab" role="tab" data-lh-rec="' + t[0] + '" aria-selected="' + (t[0] === tab) + '">' + t[1] + "</button>";
+    }).join("") + "</div>";
+    if (tab === "alltime") {
+      html += '<div class="lh-scroll"><table class="lh-table"><thead><tr><th>#</th><th>Manager</th><th class="n">Seasons</th><th class="n">Record</th><th class="n">Win %</th><th class="n">Pts / game</th><th class="n">Playoffs</th></tr></thead><tbody>' +
+        atRows.map(function (o, i) {
+          return "<tr><td>" + (i + 1) + "</td><td>" + esc(pname(o.pid)) + '</td><td class="n">' + Object.keys(o.seasons).length + '</td><td class="n">' + rec(o.w, o.l, o.t) + '</td><td class="n">' + pctTxt(o.p) + '</td><td class="n">' + f1(o.n ? o.pf / o.n : 0) + '</td><td class="n">' + (o.pw + o.pl ? o.pw + "-" + o.pl : "–") + "</td></tr>";
+        }).join("") + '</tbody></table></div><p class="lh-note">Record, win % and points per game are regular season. Titles are on the History page.</p>';
+    } else {
+      var groups = tab === "season" ? season : single;
+      html += '<div class="lh-recgrid">' + groups.map(function (gp) {
+        if (!gp.rows.length) return "";
+        var r0 = gp.rows[0];
+        return '<div class="lh-rec"><div class="k">' + esc(gp.t) + '</div><div class="v"><b>' + esc(r0.val) + "</b> " + esc(r0.who) + '</div><div class="d">' + esc(r0.team) + " · " + esc(r0.when) + (r0.extra ? " · " + esc(r0.extra) : "") + "</div>" +
+          (gp.rows.length > 1 ? '<ol start="2">' + gp.rows.slice(1).map(function (r) { return "<li><b>" + esc(r.val) + "</b> " + esc(r.who) + ' <span>' + esc(r.when) + "</span></li>"; }).join("") + "</ol>" : "") + "</div>";
+      }).join("") + "</div>";
+      html += '<p class="lh-note">' + (tab === "season" ? "Season records are regular season. Streaks count regular season and playoff games within one season." : "Regular season and playoffs. Consolation games aren't counted.") + "</p>";
+    }
+    el.innerHTML = html + coverage("games") + credit();
+  }
+
+  // ---- Draft History --------------------------------------------------------------------------
+  function drafts() {
+    var el = $(SEC.drafthist); if (!el) return;
+    if (!H) { el.innerHTML = emptyState(); return; }
+    build();
+    var withPicks = P.seasons.filter(function (s) { return (s.draft || []).length; }).map(function (s) { return s.season; });
+    if (!P.picks.length) { el.innerHTML = '<p class="lh-empty">No past drafts were saved from Yahoo.</p>' + coverage("drafts"); return; }
+    if (!sel.dh || !P.people[sel.dh]) sel.dh = sel.riv && P.people[sel.riv] ? sel.riv : myPid() || peopleSorted()[0].id;
+    var me = sel.dh, mine = P.picks.filter(function (d) { return d.pid === me; }), graded = mine.filter(function (d) { return d.val != null; });
+    function line(d) { return "Drafted " + d.pos + d.dr + ", finished " + d.pos + d.fr; }
+    function pickRow(d) { return "<li><b>" + esc(d.name) + "</b> " + esc(d.pos) + ' <span class="lh-sub">' + d.y + ", round " + d.round + " (pick " + d.pick + ") · " + esc(line(d)) + " · " + f1(d.pts) + " pts</span></li>"; }
+    var best = graded.slice().sort(function (a, b) { return b.val - a.val || a.pick - b.pick; }).slice(0, 5);
+    var worst = graded.slice().sort(function (a, b) { return a.val - b.val || a.pick - b.pick; }).slice(0, 5);
+    var html = '<div class="lh-controls">' + personSelect("lh-dh-me", me, "Manager") + "</div>";
+    html += '<div class="lh-two"><div class="lh-box"><h3 class="lh-h">Best picks</h3>' + (best.length ? '<ol class="lh-picks">' + best.map(pickRow).join("") + "</ol>" : '<p class="lh-empty">None yet.</p>') + "</div>" +
+      '<div class="lh-box"><h3 class="lh-h">Worst picks</h3>' + (worst.length ? '<ol class="lh-picks">' + worst.map(pickRow).join("") + "</ol>" : '<p class="lh-empty">None yet.</p>') + "</div></div>";
+    var yrs = {}; mine.forEach(function (d) { (yrs[d.y] = yrs[d.y] || []).push(d); });
+    var ys = Object.keys(yrs).map(Number).sort(function (a, b) { return b - a; });
+    html += '<h3 class="lh-h">Every draft</h3>' + ys.map(function (y, i) {
+      var L = yrs[y].slice().sort(function (a, b) { return a.pick - b.pick; }), team = L[0] && L[0].team;
+      return "<details class=\"lh-det\"" + (i === 0 ? " open" : "") + "><summary>" + y + (team ? " · " + esc(team) : "") + "</summary><div class=\"lh-scroll\"><table class=\"lh-table\"><thead><tr><th class=\"n\">Rd</th><th>Player</th><th class=\"n\">Pts</th><th>Result</th></tr></thead><tbody>" +
+        L.map(function (d) {
+          var cls = d.val == null ? "" : d.val >= 5 ? " lh-good" : d.val <= -5 ? " lh-bad" : "";
+          return '<tr><td class="n">' + d.round + "</td><td>" + esc(d.name) + ' <small class="lh-sub">' + esc(d.pos) + (d.nfl ? " · " + esc(d.nfl) : "") + '</small></td><td class="n">' + f1(d.pts) + '</td><td class="' + cls.trim() + '">' + (d.val == null ? "–" : esc(line(d))) + "</td></tr>";
+        }).join("") + "</tbody></table></div></details>";
+    }).join("");
+    // League: best and worst pick of each draft.
+    var byY = {}; P.picks.forEach(function (d) { if (d.val != null && d.pid) (byY[d.y] = byY[d.y] || []).push(d); });
+    var yl = Object.keys(byY).map(Number).sort(function (a, b) { return b - a; });
+    if (yl.length) html += '<h3 class="lh-h">Steal and bust of each draft</h3><div class="lh-scroll"><table class="lh-table"><thead><tr><th>Season</th><th>Best pick</th><th>Worst pick</th></tr></thead><tbody>' + yl.map(function (y) {
+      var L = byY[y], b = L.slice().sort(function (a, c) { return c.val - a.val || a.pick - c.pick; })[0], w = L.slice().sort(function (a, c) { return a.val - c.val || a.pick - c.pick; })[0];
+      function cell(d) { return esc(d.name) + ' <small class="lh-sub">' + esc(pname(d.pid)) + ", round " + d.round + " · " + esc(line(d)) + "</small>"; }
+      return "<tr><td>" + y + "</td><td>" + cell(b) + "</td><td>" + cell(w) + "</td></tr>";
+    }).join("") + "</tbody></table></div>";
+    var noDraft = P.have.filter(function (y) { return withPicks.indexOf(y) < 0; });
+    html += '<p class="lh-note">A pick is graded against the other players taken at the same position that year: where it went among them in the draft, and where it finished by that season\'s points in this league\'s scoring.' + (noDraft.length ? " Yahoo had no draft saved for " + esc(yearsText(noDraft)) + "." : "") + "</p>";
+    el.innerHTML = html + coverage("drafts") + credit();
+  }
+
+  // ---- wiring ---------------------------------------------------------------------------------
+  var RENDER = { rivalries: rivalries, records: records, drafthist: drafts };
+  function renderActive() {
+    Object.keys(RENDER).forEach(function (id) {
+      var s = $(id); if (!s || !s.classList.contains("active")) return;
+      if (!loaded) { var el0 = $(SEC[id]); if (el0 && !el0.innerHTML.trim()) el0.innerHTML = '<p class="lh-empty">Loading&hellip;</p>'; load().then(renderActive); return; }
+      try { RENDER[id](); } catch (e) { var el = $(SEC[id]); if (el) el.innerHTML = '<p class="lh-empty">Something went wrong showing this page.</p>'; if (window.console) console.error(e); }
+    });
+  }
+  if (window.MutationObserver) {
+    var mo = new MutationObserver(renderActive);
+    Object.keys(SEC).forEach(function (id) { mo.observe($(id), { attributes: true, attributeFilter: ["class"] }); });
+  }
+  window.addEventListener("site-data-ready", function () { P = null; renderActive(); });
+  window.addEventListener("yh-myteam", function () { sel.riv = null; sel.dh = null; renderActive(); });
+  document.addEventListener("change", function (e) {
+    var t = e.target; if (!t || !t.id) return;
+    if (t.id === "lh-riv-me") { sel.riv = t.value; rivalries(); }
+    else if (t.id === "lh-riv-vs") { sel.vs = t.value; rivalries(); }
+    else if (t.id === "lh-dh-me") { sel.dh = t.value; drafts(); }
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-lh-vs]");
+    if (b) { sel.vs = b.getAttribute("data-lh-vs"); rivalries(); var c = $("lh-riv-vs"); if (c && c.scrollIntoView) c.scrollIntoView({ block: "nearest" }); return; }
+    b = e.target.closest("[data-lh-pair]");
+    if (b) { var p = b.getAttribute("data-lh-pair").split("|"); sel.riv = p[0]; sel.vs = p[1]; rivalries(); var top = $("lh-riv-me"); if (top && top.scrollIntoView) top.scrollIntoView({ block: "center" }); return; }
+    b = e.target.closest("[data-lh-rec]");
+    if (b) { sel.rec = b.getAttribute("data-lh-rec"); records(); }
+  });
+  renderActive();
+})();
+</script>
 <script>if ("serviceWorker" in navigator && /^https:/.test(location.protocol)) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }); }</script>
 <style id="polish-2026-12">
   /* Mock Draft "Rosters are set" banner: flat card like the rest of the redesign */
