@@ -1,6 +1,6 @@
 {
   "attribution": "Fantasy data provided by Yahoo Fantasy",
-  "updated": "2026-12-26T20:30:42.030Z",
+  "updated": "2026-12-26T21:41:51.188Z",
   "league": {
     "id": "390478",
     "key": "470.l.390478",
@@ -2918,8 +2918,8 @@
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/9fdf07d09c8037a5a200eefa5fd0f5e0ebad2f66a3f84870a5b842142e619b92.png",
             "points": 62.84,
-            "projected": 135,
-            "win_probability": 0.71
+            "projected": 135.01,
+            "win_probability": 0.67
           },
           {
             "team_key": "470.l.390478.t.9",
@@ -2929,9 +2929,9 @@
               "Rick"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
-            "points": 69.26,
-            "projected": 127.06,
-            "win_probability": 0.29000000000000004
+            "points": 73.82,
+            "projected": 127.63,
+            "win_probability": 0.32999999999999996
           }
         ]
       },
@@ -2952,8 +2952,8 @@
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/d11af83255247059bad7fc43a0fa798193928d1e4a62dd8abe5d37b164780f7f.jpg",
             "points": 33.44,
-            "projected": 86.45,
-            "win_probability": 0.22999999999999998
+            "projected": 86.46,
+            "win_probability": 0.21999999999999997
           },
           {
             "team_key": "470.l.390478.t.5",
@@ -2965,7 +2965,7 @@
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 22.6,
             "projected": 104.46,
-            "win_probability": 0.77
+            "win_probability": 0.78
           }
         ]
       },
@@ -2986,8 +2986,8 @@
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/25185453132_cda7cf627a.jpg",
             "points": 37.9,
-            "projected": 136.23,
-            "win_probability": 0.37
+            "projected": 136.18,
+            "win_probability": 0.38
           },
           {
             "team_key": "470.l.390478.t.10",
@@ -2997,9 +2997,9 @@
               "Tom"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_6.png",
-            "points": 0,
-            "projected": 145.52,
-            "win_probability": 0.63
+            "points": 1,
+            "projected": 145.31,
+            "win_probability": 0.62
           }
         ]
       },
@@ -3020,8 +3020,8 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 39.8,
-            "projected": 121.37,
-            "win_probability": 0.94
+            "projected": 121.45,
+            "win_probability": 0.95
           },
           {
             "team_key": "470.l.390478.t.6",
@@ -3032,8 +3032,8 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_8_e.png",
             "points": 15,
-            "projected": 97.36,
-            "win_probability": 0.06000000000000005
+            "projected": 97.27,
+            "win_probability": 0.050000000000000044
           }
         ]
       },
@@ -3054,8 +3054,8 @@
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/35978639133_e214fc.jpg",
             "points": 43.56,
-            "projected": 125.5,
-            "win_probability": 0.62
+            "projected": 126.02,
+            "win_probability": 0.54
           },
           {
             "team_key": "470.l.390478.t.8",
@@ -3065,9 +3065,9 @@
               "MIke"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
-            "points": 12.5,
-            "projected": 110.17,
-            "win_probability": 0.38
+            "points": 20.1,
+            "projected": 110.24,
+            "win_probability": 0.45999999999999996
           }
         ]
       }
