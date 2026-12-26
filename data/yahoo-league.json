@@ -1,9 +1,14 @@
 {
   "attribution": "Fantasy data provided by Yahoo Fantasy",
-  "updated": "2026-12-26T05:01:08.395Z",
+  "updated": "2026-12-26T05:02:30.374Z",
   "league": {
     "id": "390478",
-    "key": "nfl.l.390478",
+    "key": "470.l.390478",
+    "league_key": "470.l.390478",
+    "renew": "461_31965",
+    "renewed": null,
+    "draft_status": "postdraft",
+    "url": "https://football.fantasysports.yahoo.com/f1/390478",
     "name": "Year 14",
     "season": "2026",
     "num_teams": 10,
@@ -16,7 +21,293 @@
     "trade_end_date": "2026-12-05",
     "start_date": "2026-09-09",
     "end_date": "2027-01-04",
-    "is_finished": false
+    "is_finished": false,
+    "settings": {
+      "draft_type": "live",
+      "draft_time": "2026-09-08T00:00:00.000Z",
+      "max_teams": 10,
+      "waiver_type": "R",
+      "waiver_rule": "gametime",
+      "waiver_time": 2,
+      "uses_faab": false,
+      "trade_end_date": "2026-12-05",
+      "trade_ratify_type": "vote",
+      "trade_reject_time": 1,
+      "playoff_start_week": 15,
+      "num_playoff_teams": 6,
+      "uses_playoff_reseeding": true,
+      "roster": [
+        {
+          "pos": "QB",
+          "count": 1
+        },
+        {
+          "pos": "RB",
+          "count": 2
+        },
+        {
+          "pos": "WR",
+          "count": 3
+        },
+        {
+          "pos": "TE",
+          "count": 1
+        },
+        {
+          "pos": "W/R/T",
+          "count": 1
+        },
+        {
+          "pos": "K",
+          "count": 1
+        },
+        {
+          "pos": "DEF",
+          "count": 1
+        },
+        {
+          "pos": "BN",
+          "count": 5
+        },
+        {
+          "pos": "IR",
+          "count": 2
+        }
+      ],
+      "scoring": [
+        {
+          "id": 4,
+          "name": "Passing Yards",
+          "group": "O",
+          "value": 0.04,
+          "bonuses": []
+        },
+        {
+          "id": 5,
+          "name": "Passing Touchdowns",
+          "group": "O",
+          "value": 4,
+          "bonuses": []
+        },
+        {
+          "id": 6,
+          "name": "Interceptions",
+          "group": "O",
+          "value": -1,
+          "bonuses": []
+        },
+        {
+          "id": 9,
+          "name": "Rushing Yards",
+          "group": "O",
+          "value": 0.1,
+          "bonuses": []
+        },
+        {
+          "id": 10,
+          "name": "Rushing Touchdowns",
+          "group": "O",
+          "value": 6,
+          "bonuses": []
+        },
+        {
+          "id": 11,
+          "name": "Receptions",
+          "group": "O",
+          "value": 0.5,
+          "bonuses": []
+        },
+        {
+          "id": 12,
+          "name": "Receiving Yards",
+          "group": "O",
+          "value": 0.1,
+          "bonuses": []
+        },
+        {
+          "id": 13,
+          "name": "Receiving Touchdowns",
+          "group": "O",
+          "value": 6,
+          "bonuses": []
+        },
+        {
+          "id": 15,
+          "name": "Return Touchdowns",
+          "group": "O",
+          "value": 6,
+          "bonuses": []
+        },
+        {
+          "id": 16,
+          "name": "2-Point Conversions",
+          "group": "O",
+          "value": 2,
+          "bonuses": []
+        },
+        {
+          "id": 18,
+          "name": "Fumbles Lost",
+          "group": "O",
+          "value": -2,
+          "bonuses": []
+        },
+        {
+          "id": 57,
+          "name": "Offensive Fumble Return TD",
+          "group": "O",
+          "value": 6,
+          "bonuses": []
+        },
+        {
+          "id": 19,
+          "name": "Field Goals 0-19 Yards",
+          "group": "K",
+          "value": 3,
+          "bonuses": []
+        },
+        {
+          "id": 20,
+          "name": "Field Goals 20-29 Yards",
+          "group": "K",
+          "value": 3,
+          "bonuses": []
+        },
+        {
+          "id": 21,
+          "name": "Field Goals 30-39 Yards",
+          "group": "K",
+          "value": 3,
+          "bonuses": []
+        },
+        {
+          "id": 22,
+          "name": "Field Goals 40-49 Yards",
+          "group": "K",
+          "value": 4,
+          "bonuses": []
+        },
+        {
+          "id": 23,
+          "name": "Field Goals 50+ Yards",
+          "group": "K",
+          "value": 5,
+          "bonuses": []
+        },
+        {
+          "id": 29,
+          "name": "Point After Attempt Made",
+          "group": "K",
+          "value": 1,
+          "bonuses": []
+        },
+        {
+          "id": 32,
+          "name": "Sack",
+          "group": "DT",
+          "value": 1,
+          "bonuses": []
+        },
+        {
+          "id": 33,
+          "name": "Interception",
+          "group": "DT",
+          "value": 2,
+          "bonuses": []
+        },
+        {
+          "id": 34,
+          "name": "Fumble Recovery",
+          "group": "DT",
+          "value": 2,
+          "bonuses": []
+        },
+        {
+          "id": 35,
+          "name": "Touchdown",
+          "group": "DT",
+          "value": 6,
+          "bonuses": []
+        },
+        {
+          "id": 36,
+          "name": "Safety",
+          "group": "DT",
+          "value": 2,
+          "bonuses": []
+        },
+        {
+          "id": 37,
+          "name": "Block Kick",
+          "group": "DT",
+          "value": 2,
+          "bonuses": []
+        },
+        {
+          "id": 49,
+          "name": "Kickoff and Punt Return Touchdowns",
+          "group": "DT",
+          "value": 6,
+          "bonuses": []
+        },
+        {
+          "id": 50,
+          "name": "Points Allowed 0 points",
+          "group": "DT",
+          "value": 10,
+          "bonuses": []
+        },
+        {
+          "id": 51,
+          "name": "Points Allowed 1-6 points",
+          "group": "DT",
+          "value": 7,
+          "bonuses": []
+        },
+        {
+          "id": 52,
+          "name": "Points Allowed 7-13 points",
+          "group": "DT",
+          "value": 4,
+          "bonuses": []
+        },
+        {
+          "id": 53,
+          "name": "Points Allowed 14-20 points",
+          "group": "DT",
+          "value": 1,
+          "bonuses": []
+        },
+        {
+          "id": 54,
+          "name": "Points Allowed 21-27 points",
+          "group": "DT",
+          "value": 0,
+          "bonuses": []
+        },
+        {
+          "id": 55,
+          "name": "Points Allowed 28-34 points",
+          "group": "DT",
+          "value": -1,
+          "bonuses": []
+        },
+        {
+          "id": 56,
+          "name": "Points Allowed 35+ points",
+          "group": "DT",
+          "value": -4,
+          "bonuses": []
+        },
+        {
+          "id": 82,
+          "name": "Extra Point Returned",
+          "group": "DT",
+          "value": 2,
+          "bonuses": []
+        }
+      ]
+    }
   },
   "standings": [
     {
