@@ -2,26 +2,32 @@ name: Live scores (game days)
 
 # Keeps scores close to live while NFL games are on.
 #
-# One run stays open for about five hours and checks Yahoo every ~75 seconds.
+# Starts are scheduled every hour from 13:00 to 04:00 UTC on every day of the
+# season. Each start first asks ESPN's public NFL scoreboard whether a game is
+# on or kicks off within 75 minutes (scripts/nfl-game-window.mjs). If not, it
+# stops at once without calling Yahoo. If so, one run stays open for up to
+# about five hours and checks Yahoo every ~75 seconds, so Thanksgiving,
+# Christmas and Saturday games are covered as well as Sundays, Monday nights
+# and Thursday nights.
+#
 # Each time something changed it writes the new scores to a small Firebase
 # document (live/scores), and the site updates by itself within seconds. It
 # also saves data/yahoo-league.json now and then (at most every 8 minutes, so
 # GitHub Pages is not asked to rebuild too often); that file is the fallback
 # if Firebase is ever unavailable.
 #
-# Windows (UTC): Sunday from 13:00 until Monday 05:00, Monday night
-# (Tuesday 00:00-05:00) and Thursday night (Friday 00:00-05:00).
-# A run started outside those windows checks once and stops. Hourly start
-# times overlap on purpose: GitHub often skips scheduled starts, and the
-# concurrency rule below lets one run wait in line while another is going.
+# If ESPN can't be reached, the script falls back to fixed game-day hours
+# that cover every usual NFL slot (see the script for the hours).
+# Hourly starts overlap on purpose: GitHub often starts scheduled runs late,
+# and the concurrency rule below lets one run wait in line while another goes.
 #
 # Needs the repository secret FIREBASE_SERVICE_ACCOUNT (Firebase key file)
 # plus the Yahoo secrets and the YAHOO_LEAGUE_ID variable already in use.
 
 on:
   schedule:
-    - cron: "5 13-23 * 9-12,1 0"
-    - cron: "5 0-4 * 9-12,1 1,2,5"
+    - cron: "5 13-23 * 9-12,1 *"
+    - cron: "5 0-4 * 9-12,1 *"
   workflow_dispatch:
     inputs:
       minutes:
@@ -46,16 +52,30 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 345
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: "20"
+          node-version: "22"
+
+      - name: Are NFL games on now or soon?
+        id: games
+        env:
+          FORCE: ${{ github.event.inputs.force || 'false' }}
+        run: |
+          if [ "$FORCE" = "true" ] || node scripts/nfl-game-window.mjs; then
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Nothing to do on this start."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Install the Firebase library
+        if: steps.games.outputs.go == 'true'
         run: npm install --no-save --no-audit --no-fund firebase-admin@12
 
       - name: Check Yahoo every ~75 seconds
+        if: steps.games.outputs.go == 'true'
         env:
           YAHOO_CLIENT_ID: ${{ secrets.YAHOO_CLIENT_ID }}
           YAHOO_CLIENT_SECRET: ${{ secrets.YAHOO_CLIENT_SECRET }}
@@ -70,15 +90,18 @@ jobs:
           END=$(( $(date +%s) + MINUTES * 60 ))
           LAST=0
 
+          # Asks the NFL schedule at most every 10 minutes.
+          CHECKED=0
+          WIN=1
           in_window() {
-            local d h
-            d=$(date -u +%u); h=$(date -u +%-H)
-            case "$d" in
-              7) [ "$h" -ge 13 ] ;;
-              1|2|5) [ "$h" -lt 5 ] ;;
-              *) return 1 ;;
-            esac
+            local now
+            now=$(date +%s)
+            if [ $(( now - CHECKED )) -lt 600 ]; then return $WIN; fi
+            CHECKED=$now
+            if node scripts/nfl-game-window.mjs; then WIN=0; else WIN=1; fi
+            return $WIN
           }
+
 
           save() {
             if [[ -z "$(git status --porcelain data/)" ]]; then return 0; fi
