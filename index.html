@@ -1851,14 +1851,14 @@
   #home .yl-tabs, #home .yl-weeks { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
   #home .yl-btn { background: var(--panel); border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: 6px 12px; cursor: pointer; font: inherit; font-size: 0.88rem; }
   #home .yl-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-  #home .yl-games { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
-  #home .yl-game { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--panel); }
-  #home .yl-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 9px 12px; }
-  #home .yl-row + .yl-row { border-top: 1px solid var(--border); }
-  #home .yl-row.win { background: var(--gold-wash); font-weight: 600; }
-  #home .yl-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-  #home .yl-pts { font-variant-numeric: tabular-nums; }
-  #home .yl-status { font-size: 0.72rem; color: var(--muted); padding: 5px 12px; background: var(--panel-2); text-transform: uppercase; letter-spacing: 0.04em; }
+  #home .yl-games, #yl-mx .yl-games { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+  #home .yl-game, #yl-mx .yl-game { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--panel); }
+  #home .yl-row, #yl-mx .yl-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 9px 12px; }
+  #home .yl-row + .yl-row, #yl-mx .yl-row + .yl-row { border-top: 1px solid var(--border); }
+  #home .yl-row.win, #yl-mx .yl-row.win { background: var(--gold-wash); font-weight: 600; }
+  #home .yl-name, #yl-mx .yl-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  #home .yl-pts, #yl-mx .yl-pts { font-variant-numeric: tabular-nums; }
+  #home .yl-status, #yl-mx .yl-status { font-size: 0.72rem; color: var(--muted); padding: 5px 12px; background: var(--panel-2); text-transform: uppercase; letter-spacing: 0.04em; }
   #home .yl-mgr { color: var(--muted); font-size: 0.78rem; }
   #home .yl-num { text-align: right; font-variant-numeric: tabular-nums; }
   #home .yl-tx { padding: 10px 0; border-bottom: 1px solid var(--border); }
@@ -11507,20 +11507,20 @@ fetchWeeklyMatchups();
   #home #standings-card tr.yh-in td:first-child { box-shadow: inset 3px 0 0 var(--good); }
   #home #standings-card tr.yh-cut td { border-bottom: 2px dashed var(--good); }
   #home .yh-note { font-size: 0.78rem; color: var(--muted); margin: 8px 4px 0; }
-  #home .yh-game { cursor: pointer; }
-  #home .yh-game:hover, #home .yh-game.open { border-color: var(--rookie-tag); }
-  #home .yh-sub { display: block; font-size: 0.74rem; color: var(--muted); font-weight: 400; }
-  #home .yh-prob { display: flex; height: 5px; background: var(--panel-2); }
+  #home .yh-game, #yl-mx .yh-game { cursor: pointer; }
+  #home .yh-game:hover, #home .yh-game.open, #yl-mx .yh-game:hover, #yl-mx .yh-game.open { border-color: var(--rookie-tag); }
+  #home .yh-sub, #yl-mx .yh-sub { display: block; font-size: 0.74rem; color: var(--muted); font-weight: 400; }
+  #home .yh-prob, #yl-mx .yh-prob { display: flex; height: 5px; background: var(--panel-2); }
   #home .yh-prob > span { background: var(--rookie-tag); }
-  #home .yh-lineup { grid-column: 1 / -1; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); padding: 10px 12px; }
-  #home .yh-lineup-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-  #home .yh-lineup h4 { margin: 0 0 6px; font-size: 0.95rem; }
-  #home .yh-lineup table { width: 100%; font-size: 0.86rem; }
-  #home .yh-lineup th, #home .yh-lineup td { padding: 4px 6px; }
-  #home .yh-lineup td.n, #home .yh-lineup th.n { text-align: right; font-variant-numeric: tabular-nums; }
-  #home .yh-lineup tr.bn td { color: var(--muted); }
-  #home .yh-lineup tr.tot td { font-weight: 600; border-top: 1px solid var(--border); }
-  #home .yh-close { float: right; background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 1.1rem; line-height: 1; }
+  #home .yh-lineup, #yl-mx .yh-lineup { grid-column: 1 / -1; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); padding: 10px 12px; }
+  #home .yh-lineup-cols, #yl-mx .yh-lineup-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  #home .yh-lineup h4, #yl-mx .yh-lineup h4 { margin: 0 0 6px; font-size: 0.95rem; }
+  #home .yh-lineup table, #yl-mx .yh-lineup table { width: 100%; font-size: 0.86rem; }
+  #home .yh-lineup th, #home .yh-lineup td, #yl-mx .yh-lineup th, #yl-mx .yh-lineup td { padding: 4px 6px; }
+  #home .yh-lineup td.n, #home .yh-lineup th.n, #yl-mx .yh-lineup td.n, #yl-mx .yh-lineup th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  #home .yh-lineup tr.bn td, #yl-mx .yh-lineup tr.bn td { color: var(--muted); }
+  #home .yh-lineup tr.tot td, #yl-mx .yh-lineup tr.tot td { font-weight: 600; border-top: 1px solid var(--border); }
+  #home .yh-close, #yl-mx .yh-close { float: right; background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 1.1rem; line-height: 1; }
   #home #yh-playoffs h3 { margin: 0 0 8px; }
   #home #yh-playoffs .yh-round { margin-top: 14px; }
   #home #yh-playoffs .yh-round h4 { margin: 0 0 6px; font-size: 0.9rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
@@ -11706,7 +11706,7 @@ fetchWeeklyMatchups();
     #home #yh-playoffs th { font-size: 0.66rem; letter-spacing: 0; }
     #home #yh-playoffs .yh-odds { white-space: nowrap; }
     #home #yh-playoffs .yh-tlink > span { overflow-wrap: anywhere; }
-    #home #yh-playoffs .yh-av, #home #yh-playoffs .team-badge { display: none; }
+    #home #yh-playoffs .yh-av, #home #yh-playoffs .team-badge, #yl-mx #yh-playoffs .yh-av { display: none; }
     #home #yh-playoffs .yh-pill { white-space: nowrap; font-size: 0.68rem; padding: 1px 6px; }
     #home #yh-insights th, #home #yh-insights td { padding: 7px 5px; font-size: 0.82rem; }
     #waivers, #waivers2026 { overflow-x: auto; }
@@ -11805,24 +11805,24 @@ fetchWeeklyMatchups();
   @media (max-width: 640px) { #home #yh-playoffs td, #home #yh-playoffs .yh-tlink { white-space: normal; } #home #yh-playoffs td:first-child, #home #yh-playoffs td.yh-odds { white-space: nowrap; } }
 
   /* ---- matchups: make each game read as its own card ---- */
-  #home .yl-games { gap: 16px; }
-  #home .yl-game { position: relative; background: var(--panel-2); border: 1px solid var(--border); border-left: 5px solid var(--border); border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.18); }
-  #home .yl-game.live { border-left-color: var(--red); }
-  #home .yl-game.fin { border-left-color: var(--rookie-tag); }
-  #home .yl-game.up { border-left-style: dashed; }
-  #home .yl-game:hover, #home .yl-game.open { box-shadow: 0 4px 12px rgba(0,0,0,0.28); }
-  #home .yl-game .yl-row { padding: 11px 14px; background: var(--panel); }
-  #home .yl-game .yl-row + .yl-row { border-top: 2px solid var(--panel-2); position: relative; }
-  #home .yl-game .yl-row + .yl-row::before { content: "VS"; position: absolute; left: 14px; top: -9px; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.08em; line-height: 1; color: var(--muted); background: var(--panel-2); border: 1px solid var(--border); border-radius: 999px; padding: 2px 7px; z-index: 1; }
-  #home .yl-game .yl-pts { font-size: 1.2rem; font-weight: 700; }
-  #home .yl-game .yl-row.lead { box-shadow: inset 3px 0 0 var(--red); font-weight: 700; }
-  #home .yl-game .yl-row.lead .yl-pts { color: var(--red); }
-  #home .yl-game.fin .yl-row.win { box-shadow: inset 3px 0 0 var(--rookie-tag); background: var(--gold-wash); }
+  #home .yl-games, #yl-mx .yl-games { gap: 16px; }
+  #home .yl-game, #yl-mx .yl-game { position: relative; background: var(--panel-2); border: 1px solid var(--border); border-left: 5px solid var(--border); border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.18); }
+  #home .yl-game.live, #yl-mx .yl-game.live { border-left-color: var(--red); }
+  #home .yl-game.fin, #yl-mx .yl-game.fin { border-left-color: var(--rookie-tag); }
+  #home .yl-game.up, #yl-mx .yl-game.up { border-left-style: dashed; }
+  #home .yl-game:hover, #home .yl-game.open, #yl-mx .yl-game:hover, #yl-mx .yl-game.open { box-shadow: 0 4px 12px rgba(0,0,0,0.28); }
+  #home .yl-game .yl-row, #yl-mx .yl-game .yl-row { padding: 11px 14px; background: var(--panel); }
+  #home .yl-game .yl-row + .yl-row, #yl-mx .yl-game .yl-row + .yl-row { border-top: 2px solid var(--panel-2); position: relative; }
+  #home .yl-game .yl-row + .yl-row::before, #yl-mx .yl-game .yl-row + .yl-row::before { content: "VS"; position: absolute; left: 14px; top: -9px; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.08em; line-height: 1; color: var(--muted); background: var(--panel-2); border: 1px solid var(--border); border-radius: 999px; padding: 2px 7px; z-index: 1; }
+  #home .yl-game .yl-pts, #yl-mx .yl-game .yl-pts { font-size: 1.2rem; font-weight: 700; }
+  #home .yl-game .yl-row.lead, #yl-mx .yl-game .yl-row.lead { box-shadow: inset 3px 0 0 var(--red); font-weight: 700; }
+  #home .yl-game .yl-row.lead .yl-pts, #yl-mx .yl-game .yl-row.lead .yl-pts { color: var(--red); }
+  #home .yl-game.fin .yl-row.win, #yl-mx .yl-game.fin .yl-row.win { box-shadow: inset 3px 0 0 var(--rookie-tag); background: var(--gold-wash); }
   #home .yl-game.fin .yl-row:not(.win) { opacity: 0.72; }
-  #home .yl-game .yh-prob { height: 5px; background: var(--border); }
+  #home .yl-game .yh-prob, #yl-mx .yl-game .yh-prob { height: 5px; background: var(--border); }
   #home .yl-game .yh-prob > span { background: var(--rookie-tag); }
-  #home .yl-game .yl-status { padding: 7px 14px; font-weight: 650; border-top: 1px solid var(--border); }
-  #home .yl-game.live .yl-status { color: var(--red); }
+  #home .yl-game .yl-status, #yl-mx .yl-game .yl-status { padding: 7px 14px; font-weight: 650; border-top: 1px solid var(--border); }
+  #home .yl-game.live .yl-status, #yl-mx .yl-game.live .yl-status { color: var(--red); }
   @media (max-width: 640px) { #home .yl-games { grid-template-columns: 1fr; gap: 14px; } }
 
   header { background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.045) 0 2px, transparent 2px 56px), linear-gradient(180deg, rgba(255,255,255,0.05), transparent 55%); }
@@ -11903,31 +11903,31 @@ fetchWeeklyMatchups();
   #home .wr-all-link { font-weight: 650; }
 
   /* Week picker: arrows either side of the week */
-  #yh-matchups .yh-weeknav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 0 14px; }
-  #yh-matchups .yh-wk { flex: none; width: 48px; height: 48px; border: 1px solid var(--border); background: var(--panel); color: var(--text); border-radius: 12px; font-size: 1.4rem; cursor: pointer; }
-  #yh-matchups .yh-wk:disabled { opacity: 0.35; cursor: default; }
-  #yh-matchups .yh-weeknav select { flex: 1; min-width: 0; height: 48px; text-align: center; text-align-last: center; font-weight: 700; font-size: 1.05rem; background: transparent; border: 0; color: var(--text); appearance: none; -webkit-appearance: none; }
+  #yh-matchups .yh-weeknav, #yl-mx .yh-weeknav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 0 14px; }
+  #yh-matchups .yh-wk, #yl-mx .yh-wk { flex: none; width: 48px; height: 48px; border: 1px solid var(--border); background: var(--panel); color: var(--text); border-radius: 12px; font-size: 1.4rem; cursor: pointer; }
+  #yh-matchups .yh-wk:disabled, #yl-mx .yh-wk:disabled { opacity: 0.35; cursor: default; }
+  #yh-matchups .yh-weeknav select, #yl-mx .yh-weeknav select { flex: 1; min-width: 0; height: 48px; text-align: center; text-align-last: center; font-weight: 700; font-size: 1.05rem; background: transparent; border: 0; color: var(--text); appearance: none; -webkit-appearance: none; }
 
   /* Matchup cards */
-  #home .yl-games { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 14px; }
-  #home .yl-game, #home .yl-game.live, #home .yl-game.fin, #home .yl-game.up { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); padding: 12px 16px 6px; }
-  #home .yl-game:hover, #home .yl-game.open { border-color: var(--red); box-shadow: var(--shadow); }
-  #home .yl-game .yh-gh { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; }
-  #home .yl-game .yh-chip2 { display: inline-flex; align-items: center; gap: 7px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-  #home .yl-game .yh-chip2.live { color: var(--good); }
-  #home .yl-game .yh-chip2 i { width: 8px; height: 8px; border-radius: 50%; background: var(--good); display: inline-block; }
-  #home .yl-game .yh-chev { color: var(--muted); font-size: 1.4rem; line-height: 1; }
-  #home .yl-game .yl-row { background: transparent; box-shadow: none; padding: 10px 0; align-items: center; gap: 12px; }
-  #home .yl-game .yl-row + .yl-row { border-top: 1px solid var(--border); }
-  #home .yl-game .yl-row + .yl-row::before { display: none; }
-  #home .yl-game .yh-nm { font-size: 1.05rem; font-weight: 600; line-height: 1.25; color: var(--muted); }
-  #home .yl-game .yh-sub { font-size: 0.84rem; font-weight: 400; color: var(--muted); }
-  #home .yl-game .yl-pts { font-size: 1.5rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
-  #home .yl-game .yl-row.lead, #home .yl-game.fin .yl-row.win { box-shadow: none; background: transparent; font-weight: 700; opacity: 1; }
-  #home .yl-game .yl-row.lead .yh-nm, #home .yl-game .yl-row.lead .yl-pts, #home .yl-game.fin .yl-row.win .yh-nm, #home .yl-game.fin .yl-row.win .yl-pts { color: var(--text); }
-  #home .yl-game .yl-row.lead .yl-pts { color: var(--text); }
+  #home .yl-games, #yl-mx .yl-games { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 14px; }
+  #home .yl-game, #home .yl-game.live, #home .yl-game.fin, #home .yl-game.up, #yl-mx .yl-game, #yl-mx .yl-game.live, #yl-mx .yl-game.fin, #yl-mx .yl-game.up { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); padding: 12px 16px 6px; }
+  #home .yl-game:hover, #home .yl-game.open, #yl-mx .yl-game:hover, #yl-mx .yl-game.open { border-color: var(--red); box-shadow: var(--shadow); }
+  #home .yl-game .yh-gh, #yl-mx .yl-game .yh-gh { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; }
+  #home .yl-game .yh-chip2, #yl-mx .yl-game .yh-chip2 { display: inline-flex; align-items: center; gap: 7px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  #home .yl-game .yh-chip2.live, #yl-mx .yl-game .yh-chip2.live { color: var(--good); }
+  #home .yl-game .yh-chip2 i, #yl-mx .yl-game .yh-chip2 i { width: 8px; height: 8px; border-radius: 50%; background: var(--good); display: inline-block; }
+  #home .yl-game .yh-chev, #yl-mx .yl-game .yh-chev { color: var(--muted); font-size: 1.4rem; line-height: 1; }
+  #home .yl-game .yl-row, #yl-mx .yl-game .yl-row { background: transparent; box-shadow: none; padding: 10px 0; align-items: center; gap: 12px; }
+  #home .yl-game .yl-row + .yl-row, #yl-mx .yl-game .yl-row + .yl-row { border-top: 1px solid var(--border); }
+  #home .yl-game .yl-row + .yl-row::before, #yl-mx .yl-game .yl-row + .yl-row::before { display: none; }
+  #home .yl-game .yh-nm, #yl-mx .yl-game .yh-nm { font-size: 1.05rem; font-weight: 600; line-height: 1.25; color: var(--muted); }
+  #home .yl-game .yh-sub, #yl-mx .yl-game .yh-sub { font-size: 0.84rem; font-weight: 400; color: var(--muted); }
+  #home .yl-game .yl-pts, #yl-mx .yl-game .yl-pts { font-size: 1.5rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+  #home .yl-game .yl-row.lead, #home .yl-game.fin .yl-row.win, #yl-mx .yl-game .yl-row.lead, #yl-mx .yl-game.fin .yl-row.win { box-shadow: none; background: transparent; font-weight: 700; opacity: 1; }
+  #home .yl-game .yl-row.lead .yh-nm, #home .yl-game .yl-row.lead .yl-pts, #home .yl-game.fin .yl-row.win .yh-nm, #home .yl-game.fin .yl-row.win .yl-pts, #yl-mx .yl-game .yl-row.lead .yh-nm, #yl-mx .yl-game .yl-row.lead .yl-pts, #yl-mx .yl-game.fin .yl-row.win .yh-nm, #yl-mx .yl-game.fin .yl-row.win .yl-pts { color: var(--text); }
+  #home .yl-game .yl-row.lead .yl-pts, #yl-mx .yl-game .yl-row.lead .yl-pts { color: var(--text); }
   #home .yl-game.fin .yl-row:not(.win) { opacity: 1; }
-  #home .yl-game .yh-prob { height: 4px; border-radius: 2px; margin: 4px 0 8px; background: var(--panel-2); }
+  #home .yl-game .yh-prob, #yl-mx .yl-game .yh-prob { height: 4px; border-radius: 2px; margin: 4px 0 8px; background: var(--panel-2); }
   #home .yl-game .yh-prob > span { background: var(--red); border-radius: 2px; }
   #home .yl-game .yl-av, #home .yl-game .yh-av, #home .yl-game .yl-name > span:first-child { flex: none; }
 
@@ -11944,7 +11944,7 @@ fetchWeeklyMatchups();
   /* fixes after first look */
   #yh-hometabs .yh-subtab { flex: 1 1 auto; padding: 10px 6px; font-size: 0.84rem; min-width: 0; }
   .yh-subnav .yh-subtab[aria-selected="true"] { background: var(--text); color: var(--bg); font-weight: 650; }
-  #home .yl-game .yl-name { gap: 12px; }
+  #home .yl-game .yl-name, #yl-mx .yl-game .yl-name { gap: 12px; }
   #home .yl-game .yl-name > :first-child { flex: none; }
   #home #standings-card table { table-layout: auto; width: 100%; }
   #home #standings-card table th { font-size: 0.66rem; letter-spacing: 0.03em; white-space: nowrap; padding-left: 6px; padding-right: 6px; }
@@ -11952,7 +11952,7 @@ fetchWeeklyMatchups();
   #home #standings-card table td:nth-child(4), #home #standings-card table td:nth-child(6) { white-space: nowrap; }
   #home #standings-card table td:nth-child(6) { color: var(--muted); font-size: 0.95rem; }
   #home #standings-card .standings-team-cell { min-width: 0; }
-  #yh-matchups .yh-weeknav { max-width: 460px; margin-left: auto; margin-right: auto; }
+  #yh-matchups .yh-weeknav, #yl-mx .yh-weeknav { max-width: 460px; margin-left: auto; margin-right: auto; }
   @media (max-width: 640px) {
     #home #standings-card table { table-layout: fixed; }
     #home #standings-card table th:nth-child(1), #home #standings-card table td:nth-child(1) { width: 52px; }
@@ -12018,7 +12018,7 @@ fetchWeeklyMatchups();
   #yahoolive .yl-game .yh-prob > span { background: var(--red); border-radius: 2px; }
 
   /* Results */
-  #home .yl-games, .wr-games { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+  #home .yl-games, .wr-games, #yl-mx .yl-games { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; }
   .wr-game { border-radius: 14px; background: var(--panel); }
   .wr-side { padding: 13px 16px; gap: 12px; font-size: 1.02rem; background: transparent; }
   .wr-side.wr-win { background: transparent; }
@@ -12198,9 +12198,9 @@ fetchWeeklyMatchups();
     h3 { letter-spacing: -0.005em; }
 
     /* cards: crisp edge + soft lift */
-    .card, .team-card, .wr-game, #yahoolive .yl-game, #home .yl-game { border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(16,24,40,.06), 0 8px 24px -12px rgba(16,24,40,.18); }
-    #home .yl-game, #yahoolive .yl-game { transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
-    #home .yl-game:hover, #yahoolive .yl-game:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(16,24,40,.08), 0 14px 30px -12px rgba(16,24,40,.28); }
+    .card, .team-card, .wr-game, #yahoolive .yl-game, #home .yl-game, #yl-mx .yl-game { border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(16,24,40,.06), 0 8px 24px -12px rgba(16,24,40,.18); }
+    #home .yl-game, #yahoolive .yl-game, #yl-mx .yl-game { transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+    #home .yl-game:hover, #yahoolive .yl-game:hover, #yl-mx .yl-game:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(16,24,40,.08), 0 14px 30px -12px rgba(16,24,40,.28); }
     .card { padding: 22px 24px; }
 
     /* tables: header band, row hover, tabular numbers */
@@ -12253,16 +12253,16 @@ fetchWeeklyMatchups();
   @media (min-width: 1500px) {
     :root { --wrap: 1380px; }
     html { font-size: 17.5px; }
-    #home .yl-games, .wr-games { grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 16px; }
+    #home .yl-games, .wr-games, #yl-mx .yl-games { grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 16px; }
     #yahoolive .yl-games { grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 16px; }
     #yh-insights .yh-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
     .champ-board { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
-    #yh-matchups .yh-weeknav { max-width: 520px; }
+    #yh-matchups .yh-weeknav, #yl-mx .yh-weeknav { max-width: 520px; }
   }
   @media (min-width: 1800px) {
     :root { --wrap: 1620px; }
     html { font-size: 19px; }
-    #home .yl-games, .wr-games { grid-template-columns: repeat(auto-fill, minmax(min(100%, 430px), 1fr)); gap: 18px; }
+    #home .yl-games, .wr-games, #yl-mx .yl-games { grid-template-columns: repeat(auto-fill, minmax(min(100%, 430px), 1fr)); gap: 18px; }
     #yahoolive .yl-games { grid-template-columns: repeat(auto-fill, minmax(min(100%, 430px), 1fr)); gap: 18px; }
     section > h2 + p, section > h2 + p + p { max-width: 900px; }
   }
@@ -13057,9 +13057,9 @@ fetchWeeklyMatchups();
     }
     var isMine = mine && (m.teams || []).some(function (t) { return t.team_key === mine; });
     var gh = '<div class="yh-gh"><span class="yh-chip2' + (m.status === "midevent" ? " live" : "") + '">' + (m.status === "midevent" ? "<i></i>" : "") + label + (m.is_playoffs ? (m.is_consolation ? " · Consolation" : " · Playoffs") : "") +
-      (open ? '<span class="yh-open" title="A starting spot had no player in Yahoo\'s last update">' + open + (open === 1 ? " open slot" : " open slots") + esc(asOfText()) + "</span>" : "") + '</span><span class="yh-chev" aria-hidden="true">' + (openKey === key ? "\u2303" : "\u203A") + "</span></div>";
+ '</span><span class="yh-chev" aria-hidden="true">' + (openKey === key ? "\u2303" : "\u203A") + "</span></div>";
     var html = '<div class="yl-game yh-game' + (final ? " fin" : m.status === "midevent" ? " live" : " up") + (openKey === key ? " open" : "") + (isMine ? " yh-mine" : "") + '" data-key="' + key + '" role="button" tabindex="0" aria-expanded="' + (openKey === key) + '" title="Show lineups">' +
-      gh + rows + bar + "</div>";
+      gh + rows + bar + (open ? '<div class="yh-openline">' + open + (open === 1 ? " starting slot is empty" : " starting slots are empty") + esc(asOfText() ? " (Yahoo update" + asOfText().replace(/^ as of/, "") + ")" : "") + "</div>" : "") + "</div>";
     if (openKey === key) {
       html += '<div class="yh-lineup"><button type="button" class="yh-close" data-close="1" aria-label="Close lineups">&times;</button><div class="yh-lineup-cols">' +
         m.teams.map(function (t) { return "<div>" + lineupTable(t, week) + "</div>"; }).join("") + "</div>" +
@@ -14221,6 +14221,7 @@ fetchWeeklyMatchups();
   .yh-grp:first-child { margin-top: 4px; }
   .yh-open { margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, var(--bad) 16%, transparent); color: var(--bad); font-size: 0.72rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
   tr.yh-empty-slot td { color: var(--bad); font-weight: 650; }
+  .yh-openline { margin-top: 8px; font-size: 0.8rem; font-weight: 650; color: var(--bad); }
   .yh-probwrap { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
   .yh-probwrap .yh-prob { flex: 1; margin: 0 !important; }
   .yh-h2h { display: none; }
