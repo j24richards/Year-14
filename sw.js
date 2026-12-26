@@ -1,6 +1,6 @@
 // Offline support. Pages and data are always fetched from the network first so
 // scores are never stale; the saved copy is only used when there is no signal.
-var VERSION = "v1";
+var VERSION = "v2";
 var CACHE = "league-" + VERSION;
 self.addEventListener("install", function (e) {
   self.skipWaiting();
@@ -17,7 +17,7 @@ self.addEventListener("fetch", function (e) {
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;           // fonts, Firebase, CDNs: leave alone
   var key = url.origin + url.pathname;                  // ignore ?v=... cache-busters
-  var fresh = req.mode === "navigate" || /\.(json|html)$/.test(url.pathname) || url.pathname.slice(-1) === "/";
+  var fresh = req.mode === "navigate" || /\.(json|html)$/.test(url.pathname) || /adp-pool\.js$/.test(url.pathname) || url.pathname.slice(-1) === "/";
   if (fresh) {
     e.respondWith(fetch(req).then(function (res) {
       if (res && res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(key, copy); }); }

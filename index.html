@@ -1980,6 +1980,32 @@
   /* second countdown line */
   .countdown-card .countdown-next { margin-top: 8px; font-size: 0.85rem; opacity: 0.9; }
 </style>
+<script src="adp-pool.js"></script>
+<style>
+  /* League Guide, settings from Yahoo, out-of-date notice (Dec 2026) */
+  #sr-guide { display: grid; gap: 14px; }
+  #sr-guide .card { padding: 16px; min-width: 0; }
+  #sr-guide h3 { margin-top: 0; }
+  #sr-guide table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  #sr-guide td, #sr-guide th, .sr-glance td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  #sr-guide tr.sr-past td { color: var(--muted); }
+  .sr-note { color: var(--muted); font-size: 0.85rem; margin: 8px 0 0; }
+  .sr-tag { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); font-size: 0.7rem; font-weight: 650; vertical-align: middle; white-space: nowrap; }
+  .sr-links { margin: 10px 0 0; }
+  .sr-links a, .sr-faq a, #sr-hits a { color: var(--link); }
+  #sr-q { width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); color: var(--text); font: inherit; box-sizing: border-box; }
+  .sr-hit-list { list-style: none; padding: 0; margin: 12px 0 0; }
+  .sr-hit-list li { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+  .sr-grp { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 650; margin-bottom: 2px; }
+  .sr-hit-list mark { background: var(--gold-wash, rgba(212,175,55,0.25)); color: inherit; padding: 0 1px; border-radius: 3px; }
+  .sr-faq { border-bottom: 1px solid var(--border); padding: 10px 0; }
+  .sr-faq summary { cursor: pointer; font-weight: 600; min-height: 28px; }
+  .sr-faq p { margin: 8px 0 0; color: var(--text); font-size: 0.92rem; }
+  .sr-stale { border: 1px solid var(--border); border-left: 4px solid var(--bad, #b33); background: var(--panel-2); border-radius: 10px; padding: 10px 12px; margin: 0 0 14px; font-size: 0.9rem; }
+  .sr-stale a { color: var(--link); }
+  .sr-glance { margin: 0 0 16px; }
+  .sr-glance table { width: 100%; border-collapse: collapse; }
+</style>
 </head>
 <body>
 
@@ -2066,7 +2092,7 @@
   <button data-tab="yahoolive" data-grp="season">Season</button>
   <button data-tab="keepers" data-grp="keepers">Keepers &amp; Draft</button>
   <button data-tab="history" data-grp="archive">History</button>
-  <button data-tab="rules" data-grp="more">Rules &amp; Export</button>
+  <button data-tab="guide" data-grp="more">Guide &amp; Rules</button>
   <div class="yh-hidden-tabs" aria-hidden="true">
     <button data-tab="results" data-grp="season" tabindex="-1">Results</button>
     <button data-tab="waivers" data-grp="season" tabindex="-1">Moves</button>
@@ -2084,6 +2110,7 @@
     <button data-tab="rivalries" data-grp="archive" tabindex="-1">Rivalries</button>
     <button data-tab="records" data-grp="archive" tabindex="-1">Record Book</button>
     <button data-tab="drafthist" data-grp="archive" tabindex="-1">Draft History</button>
+    <button data-tab="rules" data-grp="more" tabindex="-1">Rules</button>
     <button data-tab="export" data-grp="more" tabindex="-1">Export</button>
     <button data-tab="admin" tabindex="-1">Admin</button>
   </div>
@@ -2116,7 +2143,8 @@
     <button type="button" class="mobile-nav-item" data-tab="teams" data-g="archive" hidden>2025 Teams</button>
     <button type="button" class="mobile-nav-item" data-tab="draft2025" data-g="archive" hidden>2025 Draft</button>
     <button type="button" class="mobile-nav-item" data-tab="trades2025" data-g="archive" hidden>2025 Trades</button>
-    <button type="button" class="mobile-nav-group-label" data-grp="more" aria-expanded="false">Rules &amp; Export</button>
+    <button type="button" class="mobile-nav-group-label" data-grp="more" aria-expanded="false">Guide &amp; Rules</button>
+    <button type="button" class="mobile-nav-item" data-tab="guide" data-g="more" hidden>League Guide</button>
     <button type="button" class="mobile-nav-item" data-tab="rules" data-g="more" hidden>Rules</button>
     <button type="button" class="mobile-nav-item" data-tab="export" data-g="more" hidden>Export</button>
   </div>
@@ -2456,6 +2484,12 @@
       <button type="button" class="admin-btn" id="export-download-btn">Download Excel (.xlsx)</button>
       <div id="export-status"></div>
     </div>
+  </section>
+
+  <section id="guide">
+    <h2>League Guide</h2>
+    <p style="color: var(--muted); margin-top: -6px;">Dates, keeper costs, next year's draft order and quick answers, kept up to date from Yahoo and the commissioner's settings.</p>
+    <div id="sr-guide"><p style="color: var(--muted);">Loading&hellip;</p></div>
   </section>
 
   <section id="rules">
@@ -5399,7 +5433,7 @@ function searchPlayers(query) {
       }
     });
   });
-  (CURRENT_DATA.teams2026 || []).forEach(t => {
+  liveTeams2026(CURRENT_DATA).forEach(t => {
     (t.roster || []).forEach(p => {
       if (p.player && p.player.toLowerCase().includes(q)) {
         addMatch(p.player, t.team, "2026");
@@ -5421,7 +5455,7 @@ function searchPlayers(query) {
       if (best <= threshold) scored.push({ player: p.player, team, label, dist: best });
     };
     (CURRENT_DATA.teams || []).forEach(t => (t.roster || []).forEach(p => consider(p, t.team, "2025")));
-    (CURRENT_DATA.teams2026 || []).forEach(t => (t.roster || []).forEach(p => consider(p, t.team, "2026")));
+    liveTeams2026(CURRENT_DATA).forEach(t => (t.roster || []).forEach(p => consider(p, t.team, "2026")));
     scored.sort((a, b) => a.dist - b.dist);
     scored.forEach(m => addMatch(m.player, m.team, m.label));
   }
@@ -5559,7 +5593,7 @@ function renderTeamsGrid(data) {
 }
 
 function renderTeams2026(data) {
-  const teams2026 = data.teams2026 || [];
+  const teams2026 = liveTeams2026(data);
   const teams2026Grid = document.getElementById("teams2026-grid");
   teams2026Grid.innerHTML = "";
   const teams2026EmptyNote = document.getElementById("teams2026-empty-note");
@@ -6143,7 +6177,7 @@ function renderKeeperPlanner(data) {
   const summary = document.getElementById("kp-summary");
   const empty = document.getElementById("kp-empty-note");
   if (!sel || !table || !summary) return;
-  const teams = data.teams2026 || [];
+  const teams = liveTeams2026(data);
   const prevTeam = sel.value;
   sel.innerHTML = "";
   teams.forEach(t => {
@@ -7572,7 +7606,8 @@ function srRenderGrades(data) {
   const order = names.slice().sort((a, b) => ((grades[b].overall ? grades[b].overall.pct : -1) - (grades[a].overall ? grades[a].overall.pct : -1)));
   let html = "<p style=\"color: var(--muted); margin-top: 0; font-size: 0.88rem;\">" +
     (locked ? "<strong>Final.</strong> Locked in" + (locked.lockedAt ? " on " + srEsc(String(locked.lockedAt).slice(0, 10)) : "") + (locked.weeksRecorded ? " after " + locked.weeksRecorded + " weeks" : "") + "."
-            : "<strong>Live.</strong> Updates as results come in" + (weeks ? " (through Week " + weeks + ")" : "") + "; becomes final when the commissioner locks it after Week " + SEASON_CFG.regSeasonWeeks + ".") +
+            : weeks >= SEASON_CFG.regSeasonWeeks ? "<strong>Final.</strong> The regular season is over, so these won't change (playoff games don't count)."
+            : "<strong>Live.</strong> Updates as results come in" + (weeks ? " (through Week " + weeks + ")" : "") + "; final once Week " + SEASON_CFG.regSeasonWeeks + " is done.") +
     " Everything is graded on a curve against the rest of the league.</p>" +
     "<table><thead><tr><th>Team</th><th>Roster</th><th>Season</th><th>Overall</th></tr></thead><tbody>";
   order.forEach(n => {
@@ -8424,7 +8459,7 @@ function addWaiverRow(rowsWrap, date, team, added, dropped) {
 
 const POS_ORDER = ["QB", "RB", "WR", "TE", "K", "DEF"];
 
-const MOCK_DRAFT_POOL_RAW = [
+const MOCK_DRAFT_POOL_RAW_BUILTIN = [
 ["Jahmyr Gibbs","DET","RB"],
 ["Bijan Robinson","ATL","RB"],
 ["Ja'Marr Chase","CIN","WR"],
@@ -8655,6 +8690,9 @@ const MOCK_DRAFT_POOL_RAW = [
 ["Eddy Pineiro","SF","K"],
 ["Cairo Santos","CHI","K"]
 ];
+// The refreshed list lives in adp-pool.js, so uploading a new page can never
+// undo a refresh. The built-in copy above is only a fallback.
+const MOCK_DRAFT_POOL_RAW = (Array.isArray(window.MOCK_DRAFT_POOL_RAW_FILE) && window.MOCK_DRAFT_POOL_RAW_FILE.length >= 100) ? window.MOCK_DRAFT_POOL_RAW_FILE : MOCK_DRAFT_POOL_RAW_BUILTIN;
 
 const MOCK_DRAFT_POOL = MOCK_DRAFT_POOL_RAW.map(r => ({ player: r[0], nfl: r[1], pos: r[2] }));
 
@@ -10258,6 +10296,42 @@ function yahooDateLabel(iso) {
 function yahooEsc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 function yahooPlayerLabel(p) { return yahooEsc(p.name) + (p.pos ? " (" + yahooEsc(p.pos) + ")" : ""); }
 
+// Current rosters from Yahoo for the Teams page, the Keeper Planner and Find a
+// Player. The saved rosters (Admin) stay as they are and are never changed:
+// each Yahoo player keeps the saved details (keeper flags) when the names
+// match, and new pickups are added. Teams Yahoo doesn't list keep their saved
+// roster.
+const LIVE_TEAMS_CACHE = new WeakMap();
+function liveNameKey(s) { return yNorm(String(s == null ? "" : s).replace(/\b(jr|sr|ii|iii|iv|v)\.?$/i, "")); }
+function liveTeams2026(data) {
+  const base = (data && data.teams2026) || [];
+  if (!YAHOO_LEAGUE || !YAHOO_LEAGUE.rosters || !base.length) return base;
+  const stamp = YAHOO_LEAGUE.updated + "|" + JSON.stringify(base.map(t => [t.team, (t.roster || []).length]));
+  const hit = LIVE_TEAMS_CACHE.get(data);
+  if (hit && hit.stamp === stamp) return hit.teams;
+  const map = yahooTeamMap(data);
+  const byName = {};
+  Object.keys(YAHOO_LEAGUE.rosters).forEach(k => { byName[map[k] || k] = YAHOO_LEAGUE.rosters[k]; });
+  const teams = base.map(t => {
+    const yr = byName[t.team];
+    if (!Array.isArray(yr) || !yr.length) return t;
+    const old = {};
+    (t.roster || []).forEach(p => { old[liveNameKey(p.player)] = p; });
+    const roster = yr.map(p => {
+      const o = old[liveNameKey(p.name)];
+      return Object.assign({ keeperCost: null, kept: false }, o || {}, {
+        player: o ? o.player : p.name,
+        pos: p.pos || (o && o.pos) || "",
+        nfl: String(p.team || (o && o.nfl) || "").toUpperCase(),
+        slot: p.slot || null
+      });
+    });
+    return Object.assign({}, t, { roster: roster, fromYahoo: true });
+  });
+  LIVE_TEAMS_CACHE.set(data, { stamp: stamp, teams: teams });
+  return teams;
+}
+
 function applyYahoo(data) {
   if (!YAHOO_LEAGUE || !data || !data.currentSeason) return data;
   if (!YAHOO_DATA_ORIG.has(data)) {
@@ -10381,6 +10455,7 @@ function refreshPublicSections(data) {
 // and badges.
 window.SiteTeams = {
   data: () => CURRENT_DATA,
+  live: () => (CURRENT_DATA ? liveTeams2026(CURRENT_DATA) : []),
   match: name => yahooMatchName(CURRENT_DATA, name),
   keeperCost: (teamName, playerName) => {
     try {
@@ -10411,6 +10486,7 @@ fetch("data/yahoo-league.json?v=" + Date.now(), { cache: "no-store" })
     YAHOO_LEAGUE = j;
     if (CURRENT_DATA) {
       try { refreshPublicSections(CURRENT_DATA); } catch (err) { console.error("Yahoo overlay refresh failed:", err); }
+      try { renderTeams2026(CURRENT_DATA); renderKeeperPlanner(CURRENT_DATA); } catch (err) { console.error("Yahoo rosters refresh failed:", err); }
     }
   })
   .catch(() => {});
@@ -11336,7 +11412,7 @@ function subscribeLive() {
 // public-facing sections via refreshPublicSections() -- never the admin
 // form itself, so nobody mid-edit there loses unsaved typing when someone
 // else's save comes in.
-function loadAndRender() {
+async function loadAndRender() {
   const syncNote = document.getElementById("sync-note");
   try {
     if (!FIRESTORE_APP) {
@@ -11377,13 +11453,18 @@ function loadAndRender() {
       } catch (err) {
         console.error("Live data render failed:", err);
       }
-    }, (err) => {
-      console.error("Firebase load failed, using built-in defaults:", err);
+    }, async (err) => {
+      console.error("Firebase load failed, using the backup copy or built-in defaults:", err);
+      let fbNote = "Showing built-in defaults (couldn't reach the live data).";
       if (!hasLoadedOnce) {
-        render(DEFAULT_LEAGUE_DATA);
         hasLoadedOnce = true;
+        const bk = await backupLeagueData();
+        render(bk ? bk.data : DEFAULT_LEAGUE_DATA);
+        if (bk) fbNote = "Showing the weekly backup copy" + (bk.saved ? " (commissioner data saved " + bk.saved + ")" : "") + " because the live data couldn't be reached.";
+      } else {
+        fbNote = "Lost the connection to the live data; showing what was already loaded.";
       }
-      syncNote.innerHTML = "Showing built-in defaults (couldn't reach the live data). <a href=\"#\" id=\"sync-retry-link\" style=\"color: var(--red); text-decoration: underline;\">Retry</a>";
+      syncNote.innerHTML = fbNote + " <a href=\"#\" id=\"sync-retry-link\" style=\"color: var(--red); text-decoration: underline;\">Retry</a>";
       const retryLink = document.getElementById("sync-retry-link");
       if (retryLink) {
         retryLink.addEventListener("click", (e) => {
@@ -11394,10 +11475,26 @@ function loadAndRender() {
       }
     });
   } catch (err) {
-    console.error("Firebase setup failed, using built-in defaults:", err);
-    render(DEFAULT_LEAGUE_DATA);
-    syncNote.textContent = "Showing built-in defaults (couldn't reach the live data).";
+    console.error("Firebase setup failed, using the backup copy or built-in defaults:", err);
+    const bk = await backupLeagueData();
+    render(bk ? bk.data : DEFAULT_LEAGUE_DATA);
+    syncNote.textContent = bk ? "Showing the weekly backup copy" + (bk.saved ? " (commissioner data saved " + bk.saved + ")" : "") + " because the live data couldn't be reached." : "Showing built-in defaults (couldn't reach the live data).";
   }
+}
+
+// The weekly backup (backups/latest.json, saved by the "Weekly Firestore
+// backup" job) is newer than the built-in defaults, so it's the fallback
+// when Firebase can't be reached. Read-only; nothing is written back.
+async function backupLeagueData() {
+  try {
+    const r = await fetch("backups/latest.json?v=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) return null;
+    const j = await r.json();
+    if (!j || typeof j !== "object" || !j.leagueName) return null;
+    const sd = j.lastUpdated ? new Date(String(j.lastUpdated).slice(0, 10) + "T12:00:00Z") : null;
+    const saved = sd && !isNaN(sd) ? sd.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) : null;
+    return { data: ensureYear14KeeperRuleRows({ ...DEFAULT_LEAGUE_DATA, ...j }), saved: saved };
+  } catch (e) { return null; }
 }
 
 loadAndRender();
@@ -13731,7 +13828,7 @@ fetchWeeklyMatchups();
   apply(pref());
 })();
 </script>
-<script>window.YH_GROUPS = [{"id": "season", "label": "Season", "tabs": [["yahoolive", "Live Scores"], ["results", "Results"], ["waivers", "Moves"], ["trades", "Trades"], ["freeagents", "Free Agents"], ["teams2026", "Teams"]]}, {"id": "keepers", "label": "Keepers & Draft", "tabs": [["keepers", "Keepers"], ["keeperplanner", "Keeper Planner"], ["tradeanalyzer", "Trade Analyzer"], ["draft", "2026 Draft"], ["draftorder", "Draft Order"], ["mockdraft", "Mock Draft"]]}, {"id": "archive", "label": "History", "tabs": [["history", "History"], ["rivalries", "Rivalries"], ["records", "Record Book"], ["drafthist", "Draft History"], ["teams", "2025 Teams"], ["draft2025", "2025 Draft"], ["trades2025", "2025 Trades"]]}, {"id": "more", "label": "Rules & Export", "tabs": [["rules", "Rules"], ["export", "Export"]]}];</script>
+<script>window.YH_GROUPS = [{"id": "season", "label": "Season", "tabs": [["yahoolive", "Live Scores"], ["results", "Results"], ["waivers", "Moves"], ["trades", "Trades"], ["freeagents", "Free Agents"], ["teams2026", "Teams"]]}, {"id": "keepers", "label": "Keepers & Draft", "tabs": [["keepers", "Keepers"], ["keeperplanner", "Keeper Planner"], ["tradeanalyzer", "Trade Analyzer"], ["draft", "2026 Draft"], ["draftorder", "Draft Order"], ["mockdraft", "Mock Draft"]]}, {"id": "archive", "label": "History", "tabs": [["history", "History"], ["rivalries", "Rivalries"], ["records", "Record Book"], ["drafthist", "Draft History"], ["teams", "2025 Teams"], ["draft2025", "2025 Draft"], ["trades2025", "2025 Trades"]]}, {"id": "more", "label": "Guide & Rules", "tabs": [["guide", "League Guide"], ["rules", "Rules"], ["export", "Export"]]}];</script>
 <script>
 /* Season labels ("2026 Draft", "2025 Archive", ...) follow the season saved in the
    league data (currentSeason.year). The page is written for 2026; when the data
@@ -15225,6 +15322,264 @@ fetchWeeklyMatchups();
     if (b) { sel.rec = b.getAttribute("data-lh-rec"); records(); }
   });
   renderActive();
+})();
+</script>
+<script>
+// League Guide, settings from Yahoo, next year's draft order and the
+// out-of-date notice. Reads the commissioner data through window.SiteTeams
+// and the Yahoo file the daily job saves. Writes nothing anywhere.
+(function () {
+  var Y = null, ready = false;
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function nrm(s) { return String(s == null ? "" : s).toLowerCase().replace(/[^a-z0-9]/g, ""); }
+  function D() { try { return window.SiteTeams && window.SiteTeams.data && window.SiteTeams.data(); } catch (e) { return null; } }
+  function site(name) { try { return window.SiteTeams && window.SiteTeams.match ? window.SiteTeams.match(name) : name; } catch (e) { return name; } }
+  function badge(name) { try { return window.SiteTeams && window.SiteTeams.badge ? window.SiteTeams.badge(name) : ""; } catch (e) { return ""; } }
+  function myTeam() { try { return window.YH_mySiteTeam ? window.YH_mySiteTeam() : null; } catch (e) { return null; } }
+  function day(iso, withYear) {
+    if (!iso) return "";
+    var d = new Date(/T/.test(iso) ? iso : iso + "T12:00:00Z");
+    if (isNaN(d)) return "";
+    return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: withYear ? "numeric" : undefined, timeZone: "America/New_York" });
+  }
+  function when(iso) {
+    var d = new Date(iso); if (isNaN(d)) return "";
+    return d.toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) + " ET";
+  }
+  // Commissioner dates are typed as Eastern time with no zone.
+  function eastern(s) {
+    if (!s) return null;
+    var guess = new Date(s + (s.length <= 16 ? ":00" : "") + "Z");
+    if (isNaN(guess)) return null;
+    var et = new Date(guess.toLocaleString("en-US", { timeZone: "America/New_York" }));
+    var utc = new Date(guess.toLocaleString("en-US", { timeZone: "UTC" }));
+    return new Date(guess.getTime() + (utc - et));
+  }
+  function L() { return (Y && Y.league) || {}; }
+  function inSeason() {
+    var l = L(); if (!l.start_date || !l.end_date || l.is_finished) return false;
+    var now = Date.now();
+    return now >= Date.parse(l.start_date + "T00:00:00Z") && now <= Date.parse(l.end_date + "T12:00:00Z") + 36 * 3600000;
+  }
+  function yahooUrl() {
+    var l = L();
+    if (l.url && /^https:\/\/football\.fantasysports\.yahoo\.com\//.test(l.url)) return l.url;
+    return l.id && /^\d+$/.test(String(l.id)) ? "https://football.fantasysports.yahoo.com/f1/" + l.id : null;
+  }
+  function rulesRows() {
+    var d = D() || {}, out = [];
+    (d.rulesGroups || []).forEach(function (g) { (g.rows || []).forEach(function (r) { out.push({ group: g.title, text: (r.label ? r.label + ": " : "") + (r.value != null ? r.value : r.rule || "") }); }); });
+    (d.ruleGroups || []).forEach(function (g) { (g.rows || []).forEach(function (r) { out.push({ group: g.title, num: r.num, text: r.rule + (r.example ? " " + r.example : "") }); }); });
+    (d.settingsGroups || []).forEach(function (g) { (g.rows || []).forEach(function (r) { out.push({ group: g.title, text: r.label + ": " + r.value }); }); });
+    return out;
+  }
+  function typedSetting(re) {
+    var hit = rulesRows().filter(function (r) { return re.test(r.text); })[0];
+    return hit ? hit.text.replace(/^[^:]+:\s*/, "") : null;
+  }
+
+  // ---------- facts from Yahoo ----------
+  function playoffText() {
+    var l = L(), s = l.settings || {};
+    var ps = s.playoff_start_week || l.playoff_start_week, n = s.num_playoff_teams || l.num_playoff_teams, ew = l.end_week;
+    if (!ps || !ew) return null;
+    return (n ? n + " teams, " : "") + "Weeks " + ps + (ew > ps ? "\u2013" + ew : "") + (l.end_date ? " (ends " + day(l.end_date) + ")" : "");
+  }
+  function tradeText() { var l = L(), t = (l.settings && l.settings.trade_end_date) || l.trade_end_date; return t ? day(t, true) : null; }
+  function waiverText() {
+    var s = L().settings; if (!s || s.waiver_time == null) return null;
+    var how = s.uses_faab ? "Free-agent budget (FAB) bids" : null;
+    return (how ? how + "; " : "") + "players stay on waivers " + s.waiver_time + (s.waiver_time === 1 ? " day" : " days") + " after a drop";
+  }
+  function rosterText() {
+    var s = L().settings; if (!s || !s.roster || !s.roster.length) return null;
+    return s.roster.map(function (r) { return r.count > 1 ? r.pos + " \u00d7" + r.count : r.pos; }).join(", ");
+  }
+
+  // ---------- 1. out-of-date notice on Home ----------
+  function renderStale() {
+    var home = document.getElementById("home"); if (!home || !Y) return;
+    var old = document.getElementById("sr-stale");
+    var age = (Date.now() - Date.parse(Y.updated || "")) / 3600000;
+    if (!inSeason() || !(age > 30)) { if (old) old.remove(); return; }
+    var html = "Scores and moves were last updated " + esc(when(Y.updated)) + ". The automatic update may be stuck, and the commissioner gets an alert when that happens. " +
+      (yahooUrl() ? '<a href="' + esc(yahooUrl()) + '" target="_blank" rel="noopener">See it live on Yahoo</a>.' : "");
+    if (!old) { old = document.createElement("div"); old.id = "sr-stale"; old.className = "sr-stale"; old.setAttribute("role", "status"); var h = home.querySelector("h2"); home.insertBefore(old, h ? h.nextSibling : home.firstChild); }
+    if (old.innerHTML !== html) old.innerHTML = html;
+  }
+
+  // ---------- 2. Rules: settings that follow Yahoo ----------
+  function fixRules() {
+    var sec = document.getElementById("rules"); if (!sec || !Y) return;
+    var facts = [["Playoffs", playoffText()], ["Trade deadline", tradeText()], ["Waivers", waiverText()], ["Roster spots", rosterText()]].filter(function (f) { return f[1]; });
+    var swap = { "playoffs": playoffText(), "trade end date": tradeText(), "roster positions": rosterText() };
+    sec.querySelectorAll("tr").forEach(function (tr) {
+      var td = tr.querySelectorAll("td"); if (td.length !== 2) return;
+      var v = swap[td[0].textContent.trim().toLowerCase()];
+      if (!v || td[1].getAttribute("data-sr") === v) return;
+      td[1].textContent = v; td[1].setAttribute("data-sr", v);
+      var tag = document.createElement("span"); tag.className = "sr-tag"; tag.textContent = "from Yahoo"; td[1].appendChild(tag);
+    });
+    var card = document.getElementById("sr-glance");
+    if (!facts.length) { if (card) card.remove(); return; }
+    var html = "<h3>Season at a glance</h3><table>" + facts.map(function (f) { return "<tr><td>" + f[0] + "</td><td>" + esc(f[1]) + "</td></tr>"; }).join("") +
+      "</table><p class=\"sr-note\">These come from the league's Yahoo settings and update by themselves. Updated " + esc(when(Y.updated)) + ".</p>";
+    if (!card) { card = document.createElement("div"); card.id = "sr-glance"; card.className = "card sr-glance"; var h2 = sec.querySelector("h2"); sec.insertBefore(card, h2 ? h2.nextSibling : sec.firstChild); }
+    if (card.innerHTML !== html) card.innerHTML = html;
+  }
+
+  // ---------- 3. next season's draft order ----------
+  // Rule used by both leagues (written as rules 4-6 in Hold My Rings, and it
+  // reproduces Year 14's 2026 order from its 2025 results): teams that miss
+  // the playoffs pick first, worst record first; then playoff teams in the
+  // order they're knocked out; teams knocked out in the same round go by
+  // record, better record picks later; tied records go by points, more
+  // points picks later. The champion picks last.
+  function projectOrder() {
+    if (!Y || !Y.standings || !Y.standings.length) return null;
+    var l = L(), s = l.settings || {}, ps = s.playoff_start_week || l.playoff_start_week, P = s.num_playoff_teams || l.num_playoff_teams, ew = l.end_week || 17;
+    if (!ps || !P) return null;
+    var T = {}; Y.standings.forEach(function (t) { T[t.team_key] = t; });
+    function pct(t) { var g = (t.wins || 0) + (t.losses || 0) + (t.ties || 0); return g ? ((t.wins || 0) + (t.ties || 0) / 2) / g : 0; }
+    function cmp(a, b) { return pct(a) - pct(b) || (a.points_for || 0) - (b.points_for || 0); }
+    var games = [];
+    Object.keys(Y.scores || {}).forEach(function (w) { (Y.scores[w] || []).forEach(function (m) { if (m.is_playoffs && !m.is_consolation && m.teams && m.teams.length === 2) games.push({ w: Number(w), m: m }); }); });
+    var inPo = {};
+    games.forEach(function (g) { inPo[g.m.teams[0].team_key] = 1; inPo[g.m.teams[1].team_key] = 1; });
+    var started = Object.keys(inPo).length > 0;
+    if (!started) Y.standings.slice().sort(function (a, b) { return (a.rank || 99) - (b.rank || 99); }).slice(0, P).forEach(function (t) { inPo[t.team_key] = 1; });
+    var order = [];
+    Y.standings.filter(function (t) { return !inPo[t.team_key]; }).sort(cmp).forEach(function (t) { order.push({ t: t, why: "Missed the playoffs (" + t.wins + "-" + t.losses + (t.ties ? "-" + t.ties : "") + ")" }); });
+    var alive = Object.assign({}, inPo), names = ["", "", ""];
+    var rounds = ew - ps + 1;
+    for (var w = ps; w <= ew; w++) {
+      var out = [];
+      games.filter(function (g) { return g.w === w; }).forEach(function (g) {
+        var a = g.m.teams[0], b = g.m.teams[1];
+        if (!alive[a.team_key] || !alive[b.team_key] || g.m.status !== "postevent") return;
+        var loser = g.m.winner_team_key ? (g.m.winner_team_key === a.team_key ? b : a) : (Number(a.points) > Number(b.points) ? b : a);
+        out.push(T[loser.team_key] || loser);
+      });
+      var left = rounds - (w - ps), label = left === 1 ? "Lost in the final" : left === 2 ? "Lost in the semifinal" : "Lost in the first round";
+      out.sort(cmp).forEach(function (t) { delete alive[t.team_key]; order.push({ t: t, why: label + " (" + t.wins + "-" + t.losses + ")" }); });
+    }
+    var rest = Object.keys(alive).map(function (k) { return T[k]; }).filter(Boolean);
+    var done = rest.length === 1 && order.length === Y.standings.length - 1;
+    if (done) order.push({ t: rest[0], why: "Champion" });
+    return { order: order, open: done ? [] : rest.sort(cmp), started: started, season: Number(l.season) || null };
+  }
+  function orderHtml() {
+    var p = projectOrder(); if (!p) return "";
+    var next = p.season ? p.season + 1 : "Next";
+    var rows = p.order.map(function (o, i) { var n = site(o.t.name); return "<tr><td>" + (i + 1) + "</td><td class=\"standings-team-cell\">" + badge(n) + "<span>" + esc(n) + "</span></td><td>" + esc(o.why) + "</td></tr>"; });
+    if (p.open.length) {
+      var first = p.order.length + 1, last = first + p.open.length - 1;
+      rows.push("<tr><td>" + first + "\u2013" + last + "</td><td colspan=\"2\">Still playing: " + p.open.map(function (t) { return esc(site(t.name)); }).join(", ") + ". The champion picks last.</td></tr>");
+    }
+    return "<h3>" + next + " draft order" + (p.open.length ? " so far" : "") + "</h3>" +
+      "<p class=\"sr-note\">Worked out from Yahoo's standings and playoff results: teams that missed the playoffs pick first, worst record first, then playoff teams in the order they were knocked out. Same-round exits and ties go by record, then points; more points picks later. Kept players and traded picks can change who uses each pick.</p>" +
+      "<table><thead><tr><th>Pick</th><th>Team</th><th>Why</th></tr></thead><tbody>" + rows.join("") + "</tbody></table>";
+  }
+
+  // ---------- 4. League Guide ----------
+  function keyDates() {
+    var d = D() || {}, rows = [], now = Date.now();
+    var kd = eastern(d.keeperDeadline), dd = eastern(d.draftDate);
+    if (kd) rows.push(["Keeper deadline", when(kd.toISOString()), kd.getTime()]);
+    if (dd) rows.push(["Draft", when(dd.toISOString()), dd.getTime()]);
+    var t = (L().settings && L().settings.trade_end_date) || L().trade_end_date;
+    if (t) rows.push(["Trade deadline", day(t, true), Date.parse(t + "T23:59:00Z")]);
+    var po = playoffText(); if (po) rows.push(["Playoffs", po, Date.parse((L().end_date || "1970-01-01") + "T23:59:00Z")]);
+    var wv = typedSetting(/^Weekly Waivers/i); if (wv) rows.push(["Weekly waivers", "Run " + wv.replace(/^Game time\s*-\s*/i, "").replace(/^Tuesday$/i, "Tuesdays"), null]);
+    return rows.map(function (r) { var past = r[2] != null && r[2] < now; return "<tr" + (past ? " class=\"sr-past\"" : "") + "><td>" + r[0] + "</td><td>" + esc(r[1]) + (past ? " <span class=\"sr-tag\">passed</span>" : "") + "</td></tr>"; }).join("");
+  }
+  function myKeepersHtml() {
+    var mine = myTeam();
+    if (!mine) return "<p>Pick your team on Home and this shows what each of your players would cost to keep.</p>";
+    var teams = (window.SiteTeams.live && window.SiteTeams.live()) || [], t = teams.filter(function (x) { return x.team === mine; })[0];
+    if (!t || !t.roster || !t.roster.length) return "<p>No roster found for " + esc(mine) + ".</p>";
+    var rows = t.roster.map(function (p) { return { p: p, c: window.SiteTeams.keeperCost(mine, p.player) }; }).filter(function (r) { return r.c; })
+      .sort(function (a, b) { return b.c - a.c; });
+    var shown = rows.slice(0, 8).map(function (r) { return "<tr><td>" + esc(r.p.player) + "</td><td>" + esc(r.p.pos || "") + "</td><td>Round " + r.c + "</td></tr>"; }).join("");
+    return "<p>" + esc(mine) + ", latest rounds first (later rounds cost less). Ties between keepers in the same round are settled by the rules; the Keeper Planner works those out.</p>" +
+      "<table><thead><tr><th>Player</th><th>Pos</th><th>Cost</th></tr></thead><tbody>" + shown + "</tbody></table>" +
+      '<p class="sr-links"><a href="#" data-sr-go="keeperplanner">Open the Keeper Planner</a></p>';
+  }
+  function champion() {
+    var d = D() || {}, h = (d.history || []).slice().sort(function (a, b) { return b.year - a.year; })[0];
+    return h && h.standings && h.standings[0] ? { year: h.year, team: h.standings[0].team, manager: h.standings[0].manager } : null;
+  }
+  function faq() {
+    var d = D() || {}, kd = eastern(d.keeperDeadline), c = champion(), wt = waiverText(), wv = typedSetting(/^Weekly Waivers/i);
+    var keeperRule = rulesRows().filter(function (r) { return /keeper|kept/i.test(r.group + " " + r.text); }).slice(0, 3).map(function (r) { return r.text; }).join(" ");
+    var items = [
+      ["How much does it cost to keep a player?", esc(keeperRule || "See the keeper rules on the Rules page.") + " Your own numbers are in the Keeper Planner."],
+      ["When are keepers due?", kd ? esc(when(kd.toISOString())) + "." : "The commissioner hasn't set the date yet. It shows here and on Home once it's set."],
+      ["When do waivers run?", esc((wv ? "Weekly waivers run " + wv.replace(/^Game time\s*-\s*/i, "") + ". " : "") + (wt ? wt.charAt(0).toUpperCase() + wt.slice(1) + "." : ""))],
+      ["Where do I pick next year?", "See next year's draft order above. It fills in as the playoffs finish."],
+      ["Who won last season?", c ? esc(c.team) + (c.manager ? " (" + esc(c.manager) + ")" : "") + ", " + c.year + "." : "See History."],
+      ["Where are past seasons, records and rivalries?", 'Under History: <a href="#" data-sr-go="records">Record Book</a>, <a href="#" data-sr-go="rivalries">Rivalries</a> and <a href="#" data-sr-go="drafthist">Draft History</a>.']
+    ];
+    return items.filter(function (x) { return x[1]; }).map(function (x) { return "<details class=\"sr-faq\"><summary>" + esc(x[0]) + "</summary><p>" + x[1] + "</p></details>"; }).join("");
+  }
+  function renderGuide() {
+    var host = document.getElementById("sr-guide"); if (!host) return;
+    var d = D(); if (!d) return;
+    var yu = yahooUrl(), dates = keyDates(), order = orderHtml();
+    var html =
+      '<div class="card"><h3>Key dates</h3>' + (dates ? "<table>" + dates + "</table>" : "<p>No dates set yet.</p>") +
+        (yu ? '<p class="sr-links"><a href="' + esc(yu) + '" target="_blank" rel="noopener">Open the league on Yahoo</a></p>' : "") + "</div>" +
+      '<div class="card"><h3>Your keeper costs</h3>' + myKeepersHtml() + "</div>" +
+      (order ? '<div class="card" id="sr-order">' + order + "</div>" : "") +
+      '<div class="card"><h3>Search the rules</h3><input type="search" id="sr-q" placeholder="Try keeper, waiver, trade, playoff" aria-label="Search the rules" autocomplete="off"><div id="sr-hits"></div></div>' +
+      '<div class="card"><h3>Common questions</h3>' + faq() + "</div>" +
+      (Y ? '<p class="sr-note">Yahoo data updated ' + esc(when(Y.updated)) + ".</p>" : "");
+    var q = document.getElementById("sr-q"), keep = q ? q.value : "";
+    if (host.getAttribute("data-html") === html) return;
+    host.setAttribute("data-html", html);
+    host.innerHTML = html;
+    if (keep) { var nq = document.getElementById("sr-q"); nq.value = keep; search(keep); }
+  }
+  function search(v) {
+    var out = document.getElementById("sr-hits"); if (!out) return;
+    var words = String(v || "").toLowerCase().split(/\s+/).filter(function (w) { return w.length > 1; });
+    if (!words.length) { out.innerHTML = ""; return; }
+    var hits = rulesRows().filter(function (r) { var t = (r.group + " " + r.text).toLowerCase(); return words.every(function (w) { return t.indexOf(w) >= 0; }); });
+    out.innerHTML = hits.length ? "<ul class=\"sr-hit-list\">" + hits.slice(0, 20).map(function (r) {
+      var t = esc(r.text); words.forEach(function (w) { t = t.replace(new RegExp("(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig"), "<mark>$1</mark>"); });
+      return "<li><span class=\"sr-grp\">" + esc(r.group) + (r.num ? " \u00b7 Rule " + r.num : "") + "</span>" + t + "</li>";
+    }).join("") + "</ul>" : "<p>No rule mentions that. Try another word, or see the full <a href=\"#\" data-sr-go=\"rules\">Rules</a>.</p>";
+  }
+  document.addEventListener("input", function (e) { if (e.target && e.target.id === "sr-q") search(e.target.value); });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-sr-go]"); if (!a) return;
+    e.preventDefault();
+    var tab = a.getAttribute("data-sr-go"), btn = document.querySelector('nav button[data-tab="' + tab + '"]');
+    if (btn) { btn.click(); window.scrollTo(0, 0); }
+  });
+
+  // ---------- 5. Teams page note ----------
+  function teamsNote() {
+    var sec = document.getElementById("teams2026"); if (!sec || !Y || !Y.rosters) return;
+    var live = window.SiteTeams && window.SiteTeams.live ? window.SiteTeams.live() : [];
+    var on = live.some(function (t) { return t.fromYahoo; });
+    var p = document.getElementById("sr-teams-note");
+    if (!on) { if (p) p.remove(); return; }
+    var text = "Rosters from Yahoo, updated " + when(Y.updated) + ".";
+    if (!p) { p = document.createElement("p"); p.id = "sr-teams-note"; p.className = "sr-note"; var h2 = sec.querySelector("h2"); sec.insertBefore(p, h2 ? h2.nextSibling : sec.firstChild); }
+    if (p.textContent !== text) p.textContent = text;
+  }
+
+  function all() {
+    if (!ready) return;
+    [renderStale, fixRules, renderGuide, teamsNote].forEach(function (f) { try { f(); } catch (e) { console.error("League Guide:", e); } });
+  }
+  window.addEventListener("site-data-ready", function () { ready = true; all(); });
+  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest('[data-tab="guide"]'); if (b) setTimeout(all, 0); });
+  fetch("data/yahoo-league.json?v=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    if (j && j.standings) { Y = j; if (D()) ready = true; all(); }
+  }).catch(function () {});
+  setInterval(function () { if (document.visibilityState === "visible") all(); }, 300000);
 })();
 </script>
 <script>if ("serviceWorker" in navigator && /^https:/.test(location.protocol)) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }); }</script>
