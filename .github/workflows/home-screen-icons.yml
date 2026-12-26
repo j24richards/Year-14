@@ -1,0 +1,45 @@
+name: Update home-screen icon and name
+
+# The league number goes up every August 1 (2026 season = Year 14). The page
+# updates itself, but Android reads the home-screen name and icon from
+# manifest.json and the icon PNGs, which can't change on their own. This
+# redraws them from the crest in index.html.
+#
+# Runs on August 1 and the next few days in case a run gets skipped. It
+# changes nothing until the number actually goes up, so running it by hand
+# (Actions -> this workflow -> Run workflow) is always safe.
+
+on:
+  schedule:
+    # 12:00 UTC (8 AM Eastern), August 1-7.
+    - cron: "0 12 1-7 8 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  icons:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Redraw the icons if the league number changed
+        run: node scripts/make-home-icons.mjs
+
+      - name: Commit if anything changed
+        run: |
+          if [[ -z "$(git status --porcelain manifest.json icon-192.png icon-512.png apple-touch-icon.png)" ]]; then
+            echo "No change to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json icon-192.png icon-512.png apple-touch-icon.png
+          git commit -m "Update home-screen icon and name for the new season"
+          git pull --rebase
+          git push
