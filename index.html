@@ -14855,56 +14855,61 @@ fetchWeeklyMatchups();
   // ---- who is who, and every game -----------------------------------------------------
   function build() {
     if (P || !H) return P;
-    var D = siteData() || {}, hist = {}, names = {}, nick = {}, all = {};
+    // Yahoo hides other managers' accounts in past seasons and team numbers change
+    // from year to year, so a manager is found by name: the History page's name
+    // for that season's team first, then the name that goes with their Yahoo
+    // nickname in other seasons, then the nickname itself.
+    var D = siteData() || {}, hist = {}, siteName = {}, nickVotes = {};
     (D.history || []).forEach(function (h) { hist[h.year] = h.standings || []; });
-    function vote(mid, name, yr) {
-      if (!name) return; name = String(name).trim(); if (!name) return;
-      var o = names[mid] = names[mid] || {}, v = o[name] = o[name] || [0, 0]; v[0]++; if (yr > v[1]) v[1] = yr;
-    }
+    function goodNick(n) { n = String(n || "").trim(); return n && !/hidden/i.test(n) ? n : ""; }
+    function vote(nk, name) { var o = nickVotes[nk] = nickVotes[nk] || {}; o[name] = (o[name] || 0) + 1; }
     H.seasons.forEach(function (s) {
       (s.teams || []).forEach(function (t) {
-        all[t.mid] = 1;
-        var hit = matchName(hist[s.season], t.name); if (hit) vote(t.mid, hit.manager, s.season);
-        if (t.nick && (!nick[t.mid] || nick[t.mid][0] < s.season)) nick[t.mid] = [s.season, t.nick];
+        var hit = matchName(hist[s.season], t.name), nm = hit && hit.manager ? String(hit.manager).trim() : "";
+        if (nm) { siteName[s.season + "|" + t.id] = nm; if (goodNick(t.nick)) vote(goodNick(t.nick), nm); }
       });
     });
-    // Who owns each team this season (names only; no results from this season).
-    if (H.current && CUR && CUR.standings) {
-      (H.current.teams || []).forEach(function (ct) {
-        var yt = CUR.standings.filter(function (x) { return x.team_id === ct.id; })[0]; if (!yt) return;
-        all[ct.mid] = 1;
-        var hit = matchName(D.teams2026, yt.name) || (window.SiteTeams ? matchName(D.teams2026, window.SiteTeams.match(yt.name)) : null);
-        if (hit) vote(ct.mid, hit.manager, H.current.season);
-        if (!nick[ct.mid] && yt.managers && yt.managers[0]) nick[ct.mid] = [H.current.season, yt.managers[0]];
-      });
+    // This season's owners (names only; no results from this season).
+    var curNames = {};
+    if (CUR && CUR.standings) CUR.standings.forEach(function (yt) {
+      var hit = matchName(D.teams2026, yt.name) || (window.SiteTeams ? matchName(D.teams2026, window.SiteTeams.match(yt.name)) : null);
+      var nm = hit && hit.manager ? String(hit.manager).trim() : "", nk = goodNick(yt.managers && yt.managers[0]);
+      if (nm && nk) vote(nk, nm);
+      curNames[yt.team_id] = { nm: nm, nk: nk };
+    });
+    function nickName(nk) {
+      var o = nickVotes[nk], best = null; if (!o) return "";
+      Object.keys(o).forEach(function (n) { if (!best || o[n] > o[best] || (o[n] === o[best] && n.length > best.length)) best = n; });
+      return best || "";
     }
-    var byMid = {}, people = {};
-    Object.keys(all).forEach(function (mid) {
-      var o = names[mid], best = null;
-      if (o) Object.keys(o).forEach(function (n) { var v = o[n]; if (!best || v[0] > best[1][0] || (v[0] === best[1][0] && v[1] > best[1][1])) best = [n, v]; });
-      var name = best ? best[0] : (nick[mid] ? nick[mid][1] : "Unknown manager");
-      var pid = best ? "n:" + nrm(name) : "m:" + mid;
-      byMid[mid] = pid;
-      if (!people[pid]) people[pid] = { id: pid, name: name, seasons: [] };
-    });
+    var people = {};
+    function personFor(name, nick, teamName) {
+      var nm = name || (nick && nickName(nick)) || nick, pid;
+      if (nm) pid = "n:" + nrm(nm); else { pid = "u:" + nrm(teamName); nm = teamName + " (manager unknown)"; }
+      if (!people[pid]) people[pid] = { id: pid, name: nm, seasons: [] };
+      return pid;
+    }
+    var seasonPid = {};
+    H.seasons.forEach(function (s) { (s.teams || []).forEach(function (t) { seasonPid[s.season + "|" + t.id] = personFor(siteName[s.season + "|" + t.id], goodNick(t.nick), t.name); }); });
     // A name that is one half of a shared name ("Cory" and "Cory/Kevin") is the same manager.
+    var alias = {};
     Object.keys(people).forEach(function (pid) {
       var nm = people[pid].name; if (nm.indexOf("/") < 0) return;
-      nm.split("/").map(nrm).forEach(function (part) {
-        var other = "n:" + part; if (!part || !people[other] || other === pid) return;
-        Object.keys(byMid).forEach(function (m) { if (byMid[m] === other) byMid[m] = pid; });
-        delete people[other];
-      });
+      nm.split("/").map(nrm).forEach(function (part) { var other = "n:" + part; if (part && people[other] && other !== pid) { alias[other] = pid; delete people[other]; } });
     });
+    function canon(pid) { return alias[pid] || pid; }
+    Object.keys(seasonPid).forEach(function (k) { seasonPid[k] = canon(seasonPid[k]); });
+    var myName = function (teamId) { var c = curNames[teamId]; if (!c) return null; var nm = c.nm || (c.nk && nickName(c.nk)) || c.nk; return nm ? canon("n:" + nrm(nm)) : null; };
     var seasons = H.seasons.slice().sort(function (a, b) { return a.season - b.season; });
     var games = [], teamIn = {}, picks = [];
     seasons.forEach(function (s) {
       var tm = {}, ranks = {};
-      (s.teams || []).forEach(function (t) { tm[t.id] = { pid: byMid[t.mid], name: t.name, rank: t.rank }; ranks[t.id] = t.rank; if (people[byMid[t.mid]].seasons.indexOf(s.season) < 0) people[byMid[t.mid]].seasons.push(s.season); });
+      (s.teams || []).forEach(function (t) { var pid = seasonPid[s.season + "|" + t.id]; tm[t.id] = { pid: pid, name: t.name, rank: t.rank }; ranks[t.id] = t.rank; if (people[pid] && people[pid].seasons.indexOf(s.season) < 0) people[pid].seasons.push(s.season); });
       teamIn[s.season] = tm;
       (s.games || []).forEach(function (g) {
         var A = tm[g[2]], B = tm[g[4]];
-        if (!A || !B || g[3] == null || g[5] == null || (g[3] === 0 && g[5] === 0) || A.pid === B.pid) return;
+        // A side with 0.00 is a placement game nobody played, not a real result.
+        if (!A || !B || g[3] == null || g[5] == null || g[3] === 0 || g[5] === 0 || A.pid === B.pid) return;
         var o = { y: s.season, w: g[0], flag: g[1], a: A.pid, b: B.pid, as: g[3], bs: g[5], an: A.name, bn: B.name, ar: A.rank, br: B.rank };
         o.label = g[1] === 1 ? roundLabel(s, o) : g[1] === 2 ? "Consolation" : "Week " + g[0];
         games.push(o);
@@ -14927,7 +14932,7 @@ fetchWeeklyMatchups();
     var missing = histYears.filter(function (y) { return have.indexOf(y) < 0 && y !== cur; }).sort(function (a, b) { return a - b; });
     var gaps = [];
     seasons.forEach(function (s) { (s.gaps || []).forEach(function (g) { gaps.push(s.season + ": " + g); }); });
-    P = { byMid: byMid, people: people, games: games, picks: picks, seasons: seasons, have: have, missing: missing, gaps: gaps, teamIn: teamIn };
+    P = { myName: myName, people: people, games: games, picks: picks, seasons: seasons, have: have, missing: missing, gaps: gaps, teamIn: teamIn };
     return P;
   }
   function roundLabel(s, g) {
@@ -14937,24 +14942,12 @@ fetchWeeklyMatchups();
     return "Playoffs round " + (ps ? g.w - ps + 1 : "");
   }
   function pname(pid) { return P && P.people[pid] ? P.people[pid].name : "?"; }
-  function peopleSorted() { return Object.keys(P.people).map(function (k) { return P.people[k]; }).filter(function (p) { return p.seasons.length; }).sort(function (a, b) { return a.name.localeCompare(b.name); }); }
+  function peopleSorted() { return Object.keys(P.people).map(function (k) { return P.people[k]; }).filter(function (p) { return p.seasons.length; }).sort(function (a, b) { var ua = a.id.charAt(0) === "u", ub = b.id.charAt(0) === "u"; return ua !== ub ? (ua ? 1 : -1) : a.name.localeCompare(b.name); }); }
   function myPid() {
     try {
       var k = window.YH_myTeam && window.YH_myTeam(), id = Number((/\.t\.(\d+)$/.exec(String(k || "")) || [])[1]);
-      if (!id || !H.current) return null;
-      var c = H.current.teams.filter(function (t) { return t.id === id; })[0];
-      if (!c) return null;
-      var mid = c.mid, pid = null;
-      // the same name lookup build() used
-      var D = siteData() || {}, yt = CUR && CUR.standings ? CUR.standings.filter(function (x) { return x.team_id === id; })[0] : null;
-      var hit = yt ? (matchName(D.teams2026, yt.name) || (window.SiteTeams ? matchName(D.teams2026, window.SiteTeams.match(yt.name)) : null)) : null;
-      if (P.byMid[mid] && P.people[P.byMid[mid]] && P.people[P.byMid[mid]].seasons.length) return P.byMid[mid];
-      if (hit && P.people["n:" + nrm(hit.manager)] && P.people["n:" + nrm(hit.manager)].seasons.length) return "n:" + nrm(hit.manager);
-      for (var s = P.seasons.length - 1; s >= 0; s--) {
-        var t = (P.seasons[s].teams || []).filter(function (x) { return x.mid === mid; })[0];
-        if (t) { var T = P.teamIn[P.seasons[s].season][t.id]; if (T) pid = T.pid; break; }
-      }
-      return pid;
+      var pid = id ? P.myName(id) : null;
+      return pid && P.people[pid] && P.people[pid].seasons.length ? pid : null;
     } catch (e) { return null; }
   }
   function personSelect(id, cur, label, extra) {
