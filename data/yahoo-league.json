@@ -1,6 +1,6 @@
 {
   "attribution": "Fantasy data provided by Yahoo Fantasy",
-  "updated": "2026-12-27T23:46:49.712Z",
+  "updated": "2026-12-27T23:48:12.838Z",
   "league": {
     "id": "390478",
     "key": "470.l.390478",
@@ -2985,7 +2985,7 @@
               "Joe Tardif"
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/25185453132_cda7cf627a.jpg",
-            "points": 91.9,
+            "points": 92,
             "projected": 136.12,
             "win_probability": 0.5700000000000001
           },
@@ -3055,7 +3055,7 @@
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/35978639133_e214fc.jpg",
             "points": 110.56,
             "projected": 125.53,
-            "win_probability": 0.59
+            "win_probability": 0.6
           },
           {
             "team_key": "470.l.390478.t.8",
@@ -3067,7 +3067,7 @@
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 66.5,
             "projected": 111.29,
-            "win_probability": 0.41000000000000003
+            "win_probability": 0.4
           }
         ]
       }
