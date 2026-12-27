@@ -1,6 +1,6 @@
 {
   "attribution": "Fantasy data provided by Yahoo Fantasy",
-  "updated": "2026-12-27T19:24:12.040Z",
+  "updated": "2026-12-27T19:32:21.023Z",
   "league": {
     "id": "390478",
     "key": "470.l.390478",
@@ -2953,7 +2953,7 @@
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/d11af83255247059bad7fc43a0fa798193928d1e4a62dd8abe5d37b164780f7f.jpg",
             "points": 58.24,
             "projected": 86.81,
-            "win_probability": 0.22999999999999998
+            "win_probability": 0.21999999999999997
           },
           {
             "team_key": "470.l.390478.t.5",
@@ -2963,9 +2963,9 @@
               "CJD"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
-            "points": 38.6,
+            "points": 39.5,
             "projected": 104.46,
-            "win_probability": 0.77
+            "win_probability": 0.78
           }
         ]
       },
@@ -2985,7 +2985,7 @@
               "Joe Tardif"
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/25185453132_cda7cf627a.jpg",
-            "points": 65.5,
+            "points": 66,
             "projected": 136.02,
             "win_probability": 0.52
           },
@@ -3031,7 +3031,7 @@
               "Eric"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_8_e.png",
-            "points": 18.1,
+            "points": 18.4,
             "projected": 97.61,
             "win_probability": 0.06000000000000005
           }
