@@ -1,6 +1,6 @@
 {
   "attribution": "Fantasy data provided by Yahoo Fantasy",
-  "updated": "2026-12-27T20:22:43.215Z",
+  "updated": "2026-12-27T20:30:52.718Z",
   "league": {
     "id": "390478",
     "key": "470.l.390478",
@@ -2917,7 +2917,7 @@
               "Jimmie Legs"
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/9fdf07d09c8037a5a200eefa5fd0f5e0ebad2f66a3f84870a5b842142e619b92.png",
-            "points": 95.54,
+            "points": 95.64,
             "projected": 135.16,
             "win_probability": 0.87
           },
@@ -2929,7 +2929,7 @@
               "Rick"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
-            "points": 92.54,
+            "points": 92.74,
             "projected": 127.57,
             "win_probability": 0.13
           }
@@ -2985,9 +2985,9 @@
               "Joe Tardif"
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/25185453132_cda7cf627a.jpg",
-            "points": 76.4,
+            "points": 78.2,
             "projected": 136.02,
-            "win_probability": 0.5700000000000001
+            "win_probability": 0.58
           },
           {
             "team_key": "470.l.390478.t.10",
@@ -2999,7 +2999,7 @@
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_6.png",
             "points": 35.7,
             "projected": 145.95,
-            "win_probability": 0.42999999999999994
+            "win_probability": 0.42000000000000004
           }
         ]
       },
@@ -3021,7 +3021,7 @@
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 50.7,
             "projected": 122.63,
-            "win_probability": 0.95
+            "win_probability": 0.94
           },
           {
             "team_key": "470.l.390478.t.6",
@@ -3031,9 +3031,9 @@
               "Eric"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_8_e.png",
-            "points": 18.6,
+            "points": 20.8,
             "projected": 97.61,
-            "win_probability": 0.050000000000000044
+            "win_probability": 0.06000000000000005
           }
         ]
       },
@@ -3055,7 +3055,7 @@
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/35978639133_e214fc.jpg",
             "points": 102.16,
             "projected": 125.53,
-            "win_probability": 0.54
+            "win_probability": 0.5
           },
           {
             "team_key": "470.l.390478.t.8",
@@ -3065,9 +3065,9 @@
               "MIke"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
-            "points": 41.1,
+            "points": 43.8,
             "projected": 111.25,
-            "win_probability": 0.45999999999999996
+            "win_probability": 0.5
           }
         ]
       }
