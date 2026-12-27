@@ -1,6 +1,6 @@
 {
   "attribution": "Fantasy data provided by Yahoo Fantasy",
-  "updated": "2026-12-27T21:51:12.231Z",
+  "updated": "2026-12-27T22:00:42.526Z",
   "league": {
     "id": "390478",
     "key": "470.l.390478",
@@ -2917,9 +2917,9 @@
               "Jimmie Legs"
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/9fdf07d09c8037a5a200eefa5fd0f5e0ebad2f66a3f84870a5b842142e619b92.png",
-            "points": 107.44,
+            "points": 109.14,
             "projected": 135.28,
-            "win_probability": 0.94
+            "win_probability": 0.95
           },
           {
             "team_key": "470.l.390478.t.9",
@@ -2931,7 +2931,7 @@
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 92.14,
             "projected": 127.52,
-            "win_probability": 0.06000000000000005
+            "win_probability": 0.050000000000000044
           }
         ]
       },
@@ -2963,7 +2963,7 @@
               "CJD"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
-            "points": 48.3,
+            "points": 48.86,
             "projected": 65.28,
             "win_probability": 0.010000000000000009
           }
@@ -2985,9 +2985,9 @@
               "Joe Tardif"
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/25185453132_cda7cf627a.jpg",
-            "points": 83.5,
+            "points": 84.4,
             "projected": 136.09,
-            "win_probability": 0.49
+            "win_probability": 0.54
           },
           {
             "team_key": "470.l.390478.t.10",
@@ -2997,9 +2997,9 @@
               "Tom"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_6.png",
-            "points": 63.28,
+            "points": 64.48,
             "projected": 146.14,
-            "win_probability": 0.51
+            "win_probability": 0.45999999999999996
           }
         ]
       },
@@ -3021,7 +3021,7 @@
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 53.7,
             "projected": 122.78,
-            "win_probability": 0.95
+            "win_probability": 0.96
           },
           {
             "team_key": "470.l.390478.t.6",
@@ -3031,9 +3031,9 @@
               "Eric"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_8_e.png",
-            "points": 26.6,
+            "points": 25.5,
             "projected": 97.58,
-            "win_probability": 0.050000000000000044
+            "win_probability": 0.040000000000000036
           }
         ]
       },
@@ -3055,7 +3055,7 @@
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/35978639133_e214fc.jpg",
             "points": 110.56,
             "projected": 125.53,
-            "win_probability": 0.37
+            "win_probability": 0.38
           },
           {
             "team_key": "470.l.390478.t.8",
@@ -3067,7 +3067,7 @@
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 68.1,
             "projected": 111.28,
-            "win_probability": 0.63
+            "win_probability": 0.62
           }
         ]
       }
