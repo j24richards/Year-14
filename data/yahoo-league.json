@@ -1,6 +1,6 @@
 {
   "attribution": "Fantasy data provided by Yahoo Fantasy",
-  "updated": "2026-12-28T05:00:25.198Z",
+  "updated": "2026-12-28T21:33:13.338Z",
   "league": {
     "id": "390478",
     "key": "470.l.390478",
@@ -2918,7 +2918,7 @@
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/9fdf07d09c8037a5a200eefa5fd0f5e0ebad2f66a3f84870a5b842142e619b92.png",
             "points": 130.64,
-            "projected": 135.36,
+            "projected": 135.65,
             "win_probability": 1
           },
           {
@@ -2930,7 +2930,7 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 100.84,
-            "projected": 127.49,
+            "projected": 127.54,
             "win_probability": 0
           }
         ]
@@ -2952,7 +2952,7 @@
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/d11af83255247059bad7fc43a0fa798193928d1e4a62dd8abe5d37b164780f7f.jpg",
             "points": 81.64,
-            "projected": 86.99,
+            "projected": 87.1,
             "win_probability": 0.99
           },
           {
@@ -2986,7 +2986,7 @@
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/25185453132_cda7cf627a.jpg",
             "points": 116.7,
-            "projected": 136.05,
+            "projected": 136.5,
             "win_probability": 0.88
           },
           {
@@ -2998,7 +2998,7 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_6.png",
             "points": 108.94,
-            "projected": 146.19,
+            "projected": 145.89,
             "win_probability": 0.12
           }
         ]
@@ -3020,7 +3020,7 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 92.08,
-            "projected": 123.19,
+            "projected": 123.06,
             "win_probability": 0.99
           },
           {
@@ -3032,7 +3032,7 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_8_e.png",
             "points": 74.54,
-            "projected": 97.7,
+            "projected": 97.69,
             "win_probability": 0.010000000000000009
           }
         ]
@@ -3054,8 +3054,8 @@
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/35978639133_e214fc.jpg",
             "points": 110.56,
-            "projected": 125.53,
-            "win_probability": 0.54
+            "projected": 125.54,
+            "win_probability": 0.53
           },
           {
             "team_key": "470.l.390478.t.8",
@@ -3066,8 +3066,8 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 79.6,
-            "projected": 111.57,
-            "win_probability": 0.45999999999999996
+            "projected": 111.82,
+            "win_probability": 0.47
           }
         ]
       }
@@ -7799,7 +7799,7 @@
       "players": [
         {
           "name": "Jauan Jennings",
-          "team": "Min",
+          "team": "Was",
           "pos": "WR",
           "action": "drop",
           "from": "470.l.390478.t.10",
@@ -8688,7 +8688,7 @@
       "players": [
         {
           "name": "Jauan Jennings",
-          "team": "Min",
+          "team": "Was",
           "pos": "WR",
           "action": "add",
           "from": "freeagents",
@@ -10720,12 +10720,6 @@
         "slot": "RB"
       },
       {
-        "name": "Amon-Ra St. Brown",
-        "team": "Det",
-        "pos": "WR",
-        "slot": "WR"
-      },
-      {
         "name": "Stefon Diggs",
         "team": "Was",
         "pos": "WR",
@@ -10747,7 +10741,13 @@
         "name": "Parker Washington",
         "team": "Jax",
         "pos": "WR",
-        "slot": "W/R/T"
+        "slot": "BN"
+      },
+      {
+        "name": "Amon-Ra St. Brown",
+        "team": "Det",
+        "pos": "WR",
+        "slot": "BN"
       },
       {
         "name": "Bryce Young",
@@ -10795,7 +10795,7 @@
         "name": "Jake Bates",
         "team": "Det",
         "pos": "K",
-        "slot": "K"
+        "slot": "BN"
       },
       {
         "name": "Seahawks",
