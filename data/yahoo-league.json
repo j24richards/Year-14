@@ -1,6 +1,6 @@
 {
   "attribution": "Fantasy data provided by Yahoo Fantasy",
-  "updated": "2026-12-28T04:20:29.829Z",
+  "updated": "2026-12-28T04:29:49.758Z",
   "league": {
     "id": "390478",
     "key": "470.l.390478",
@@ -2985,9 +2985,9 @@
               "Joe Tardif"
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/25185453132_cda7cf627a.jpg",
-            "points": 111.7,
+            "points": 116.7,
             "projected": 136.2,
-            "win_probability": 0.8300000000000001
+            "win_probability": 0.87
           },
           {
             "team_key": "470.l.390478.t.10",
@@ -2997,9 +2997,9 @@
               "Tom"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_6.png",
-            "points": 108.14,
+            "points": 108.94,
             "projected": 146.18,
-            "win_probability": 0.16999999999999993
+            "win_probability": 0.13
           }
         ]
       },
@@ -3019,7 +3019,7 @@
               "nick"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
-            "points": 90.56,
+            "points": 90.92,
             "projected": 123.09,
             "win_probability": 0.99
           },
@@ -3031,7 +3031,7 @@
               "Eric"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_8_e.png",
-            "points": 70.54,
+            "points": 71.94,
             "projected": 97.7,
             "win_probability": 0.010000000000000009
           }
@@ -3055,7 +3055,7 @@
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/35978639133_e214fc.jpg",
             "points": 110.56,
             "projected": 125.53,
-            "win_probability": 0.52
+            "win_probability": 0.53
           },
           {
             "team_key": "470.l.390478.t.8",
@@ -3067,7 +3067,7 @@
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 79.6,
             "projected": 111.35,
-            "win_probability": 0.48
+            "win_probability": 0.47
           }
         ]
       }
