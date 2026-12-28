@@ -1,6 +1,6 @@
 {
   "attribution": "Fantasy data provided by Yahoo Fantasy",
-  "updated": "2026-12-28T02:56:37.135Z",
+  "updated": "2026-12-28T03:00:37.726Z",
   "league": {
     "id": "390478",
     "key": "470.l.390478",
@@ -2952,7 +2952,7 @@
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/d11af83255247059bad7fc43a0fa798193928d1e4a62dd8abe5d37b164780f7f.jpg",
             "points": 80.64,
-            "projected": 86.9,
+            "projected": 86.91,
             "win_probability": 0.99
           },
           {
@@ -2985,9 +2985,9 @@
               "Joe Tardif"
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/25185453132_cda7cf627a.jpg",
-            "points": 105.7,
-            "projected": 136.17,
-            "win_probability": 0.74
+            "points": 110.7,
+            "projected": 136.2,
+            "win_probability": 0.8
           },
           {
             "team_key": "470.l.390478.t.10",
@@ -2998,8 +2998,8 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_6.png",
             "points": 106.54,
-            "projected": 146.17,
-            "win_probability": 0.26
+            "projected": 146.18,
+            "win_probability": 0.19999999999999996
           }
         ]
       },
@@ -3020,8 +3020,8 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 81.44,
-            "projected": 123.11,
-            "win_probability": 0.98
+            "projected": 123.09,
+            "win_probability": 0.97
           },
           {
             "team_key": "470.l.390478.t.6",
@@ -3031,9 +3031,9 @@
               "Eric"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_8_e.png",
-            "points": 66.04,
+            "points": 68.14,
             "projected": 97.7,
-            "win_probability": 0.020000000000000018
+            "win_probability": 0.030000000000000027
           }
         ]
       },
