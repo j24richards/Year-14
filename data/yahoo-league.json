@@ -1,6 +1,6 @@
 {
   "attribution": "Fantasy data provided by Yahoo Fantasy",
-  "updated": "2026-12-30T23:32:32.532Z",
+  "updated": "2026-12-31T18:51:14.561Z",
   "league": {
     "id": "390478",
     "key": "470.l.390478",
@@ -3090,7 +3090,7 @@
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/9fdf07d09c8037a5a200eefa5fd0f5e0ebad2f66a3f84870a5b842142e619b92.png",
             "points": 0,
-            "projected": 138.51,
+            "projected": 139,
             "win_probability": 0.53
           },
           {
@@ -3102,7 +3102,7 @@
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/25185453132_cda7cf627a.jpg",
             "points": 0,
-            "projected": 134.23,
+            "projected": 134.44,
             "win_probability": 0.47
           }
         ]
@@ -3124,7 +3124,7 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 0,
-            "projected": 121.24,
+            "projected": 121.27,
             "win_probability": 0.5
           },
           {
@@ -3136,7 +3136,7 @@
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/35978639133_e214fc.jpg",
             "points": 0,
-            "projected": 121.7,
+            "projected": 121.65,
             "win_probability": 0.5
           }
         ]
@@ -3158,7 +3158,7 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_8_e.png",
             "points": 0,
-            "projected": 99.77,
+            "projected": 99.97,
             "win_probability": 0.38
           },
           {
@@ -3170,7 +3170,7 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 0,
-            "projected": 112.52,
+            "projected": 112.86,
             "win_probability": 0.62
           }
         ]
@@ -3192,7 +3192,7 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 0,
-            "projected": 126.18,
+            "projected": 126.48,
             "win_probability": 0.4
           },
           {
@@ -3204,7 +3204,7 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_6.png",
             "points": 0,
-            "projected": 139.21,
+            "projected": 138.89,
             "win_probability": 0.6
           }
         ]
@@ -10815,8 +10815,8 @@
         "slot": "RB"
       },
       {
-        "name": "Sean Tucker",
-        "team": "TB",
+        "name": "Bhayshul Tuten",
+        "team": "Jax",
         "pos": "RB",
         "slot": "RB"
       },
@@ -10845,8 +10845,8 @@
         "slot": "TE"
       },
       {
-        "name": "Bhayshul Tuten",
-        "team": "Jax",
+        "name": "Sean Tucker",
+        "team": "TB",
         "pos": "RB",
         "slot": "W/R/T"
       },
