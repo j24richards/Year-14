@@ -2114,6 +2114,7 @@
   <button data-tab="history" data-grp="archive">History</button>
   <button data-tab="guide" data-grp="more">Rules</button>
   <div class="yh-hidden-tabs" aria-hidden="true">
+    <button data-tab="managers" data-grp="archive" tabindex="-1">Managers</button>
     <button data-tab="results" data-grp="season" tabindex="-1">Results</button>
     <button data-tab="waivers" data-grp="season" tabindex="-1">Moves & Trades</button>
     <button data-tab="freeagents" data-grp="season" tabindex="-1">Free Agents</button>
@@ -2468,6 +2469,11 @@
     </div>
   </section>
 
+  <section id="managers">
+    <h2>Managers</h2>
+    <div class="card lh-card" id="lh-mgr"></div>
+  </section>
+
   <section id="rivalries">
     <h2>Rivalries</h2>
     <div class="card lh-card" id="lh-riv"></div>
@@ -2582,6 +2588,10 @@
           <p style="color: var(--muted); margin-top: 0; font-size: 0.82rem;">Optional. One player per line as <em>Player Name, points per game</em> (a tab between them works too). Paste as many rostered players as you can &mdash; the Trade Analyzer ranks each player against others at his position and blends that with the preseason ranking. Leave it empty to use preseason rankings only.</p>
           <textarea id="admin-ppg" rows="8" placeholder="Saquon Barkley, 18.4&#10;CeeDee Lamb, 16.9"></textarea>
           <p id="admin-ppg-status" style="color: var(--muted); font-size: 0.82rem;"></p>
+          <label for="admin-rulelog" style="display:block; margin-top: 14px; font-weight: 600;">Rules change log</label>
+          <p style="color: var(--muted); font-size: 0.82rem; margin: 4px 0 6px;">One change per line: the season it started, a bar, then what changed. Example: <code>2026 | Waiver pickups kept as keepers cost the last round</code>. Shown on the Rules page, newest first.</p>
+          <textarea id="admin-rulelog" rows="6" placeholder="2026 | What changed"></textarea>
+          <p id="admin-rulelog-status" style="color: var(--muted); font-size: 0.82rem;"></p>
         </div>
       </details>
       <details class="card admin-details">
@@ -7921,6 +7931,8 @@ function buildAdminForm(data) {
   srBuildAdmin(data);
   const ppgEl = document.getElementById("admin-ppg");
   if (ppgEl) ppgEl.value = Object.keys(data.playerPpg || {}).map(n => n + ", " + data.playerPpg[n]).join("\n");
+  const rlEl = document.getElementById("admin-rulelog");
+  if (rlEl) rlEl.value = (Array.isArray(data.ruleChanges) ? data.ruleChanges : []).map(r => r.year + " | " + r.text).join("\n");
   document.getElementById("admin-draftdate").value = data.draftDate || "";
   const kdEl = document.getElementById("admin-keeperdeadline"); if (kdEl) kdEl.value = data.keeperDeadline || "";
   document.getElementById("admin-keepers-visible").checked = !!data.keepersVisible;
@@ -10923,6 +10935,8 @@ function ensureYear14KeeperRuleRows(data) {
     const idx = group.rows.findIndex(r => r.label === label);
     group.rows.splice(idx >= 0 ? idx + 1 : group.rows.length, 0, row);
   };
+  const buyIn = (data.rulesGroups || []).find(g => g.title === "Buy-In");
+  if (buyIn && Array.isArray(buyIn.rows) && !buyIn.rows.some(r => r.label === "Bye-Week High Score")) buyIn.rows.push({ label: "Bye-Week High Score", value: "$10 off your dues for each week during the NFL bye weeks that you post the league's highest score" });
   at("Waiver Pickups", { label: "Repeat Keepers", value: "A kept player keeps the same draft round every year he is kept -- his cost does not move up for repeat keepers" });
   at("Waiver Pickups", { label: "Round Conflicts", value: "If two kept players cost the same draft round, the player with the better Fantasy Football Calculator Half-PPR ADP moves up one round, and anyone already in that round is bumped up one round further (a straight shift, no extra ADP comparison). At round 1, the better-ADP player keeps round 1 and the other moves to round 2. The Last-Round Keeper Bump below is the exception: a newly kept waiver pickup takes the last round no matter the ADP." });
   return data;
@@ -10974,6 +10988,18 @@ document.getElementById("admin-save-btn").addEventListener("click", async () => 
     CURRENT_DATA.playerPpg = parsedPpg;
     const ppgStatus = document.getElementById("admin-ppg-status");
     if (ppgStatus) ppgStatus.textContent = Object.keys(parsedPpg).length + " players saved" + (skippedPpg ? "; " + skippedPpg + " line(s) skipped (use Name, number)." : ".");
+  }
+  const rlBox = document.getElementById("admin-rulelog");
+  if (rlBox) {
+    const log = []; let skipped = 0;
+    rlBox.value.split(/\r?\n/).forEach(line => {
+      if (!line.trim()) return;
+      const m = line.match(/^\s*(\d{4})\s*[|:\-–]\s*(.+?)\s*$/);
+      if (m) log.push({ year: Number(m[1]), text: m[2] }); else skipped++;
+    });
+    CURRENT_DATA.ruleChanges = log;
+    const st = document.getElementById("admin-rulelog-status");
+    if (st) st.textContent = log.length + " change(s) saved" + (skipped ? "; " + skipped + " line(s) skipped (start each with the year, then a bar)." : ".");
   }
   CURRENT_DATA.draftDate = document.getElementById("admin-draftdate").value;
   const kdIn = document.getElementById("admin-keeperdeadline"); if (kdIn) CURRENT_DATA.keeperDeadline = kdIn.value || "";
@@ -13427,10 +13453,32 @@ fetchWeeklyMatchups();
     var ps = DATA.league && DATA.league.playoff_start_week;
     var html = "<h3>Week " + w + (ps && w >= ps ? " (playoffs)" : "") + " in review</h3><div class=\"rv\">" + items.map(function (x) {
       return '<div><div class="k">' + x[0] + '</div><div class="v">' + esc(x[1]) + '</div><div class="d">' + x[2] + "</div></div>";
-    }).join("") + '</div><p class="more"><a href="#/home/insights" data-yh-review="' + w + '">All of Week ' + w + "'s awards</a></p>";
+    }).join("") + '</div><p class="more"><a href="#/home/insights" data-yh-review="' + w + '">All of Week ' + w + "'s awards</a></p>" +
+      '<div class="yh-recap-row"><button type="button" class="yh-btn primary" data-yh-recap="' + w + '">Copy Week ' + w + ' recap</button>' +
+      (navigator.share ? '<button type="button" class="yh-btn" data-yh-recap-share="' + w + '">Share</button>' : "") + '<span class="yh-recap-msg" aria-live="polite"></span></div>';
     if (!old) { old = document.createElement("div"); old.id = "yh-review"; old.className = "card yh-review"; old.setAttribute("aria-label", "Week in review"); mxEl.parentNode.insertBefore(old, mxEl.nextSibling); }
     if (old.innerHTML !== html) old.innerHTML = html;
   }
+  // The full written recap: the awards plus every game's score.
+  function fullRecap(w) {
+    var t = recapText(w); if (!t) return "";
+    var ms = (DATA.scores && DATA.scores[w]) || [];
+    var lines = ms.filter(function (m) { return m.teams && m.teams.length === 2; }).map(function (m) {
+      var a = m.teams[0], b = m.teams[1], win = a.points >= b.points ? a : b, lose = win === a ? b : a;
+      return (m.is_consolation ? "(consolation) " : m.is_playoffs ? "(playoffs) " : "") + win.name + " " + fmt(win.points) + ", " + lose.name + " " + fmt(lose.points);
+    });
+    if (lines.length) t += "\n\nScores:\n" + lines.join("\n");
+    var site = location.origin + location.pathname;
+    return t + "\n\nMore: " + site;
+  }
+  document.addEventListener("click", function (e) {
+    var c = e.target.closest("[data-yh-recap], [data-yh-recap-share]"); if (!c) return;
+    var w = Number(c.getAttribute("data-yh-recap") || c.getAttribute("data-yh-recap-share")), text = fullRecap(w);
+    var msg = c.parentNode.querySelector(".yh-recap-msg");
+    if (!text) { if (msg) msg.textContent = "The recap isn't ready yet."; return; }
+    if (c.hasAttribute("data-yh-recap-share") && navigator.share) { navigator.share({ title: "Week " + w + " recap", text: text }).catch(function () {}); return; }
+    copyText(text, function (ok) { if (msg) msg.textContent = ok ? "Copied. Paste it into the group text." : "Couldn't copy on this device."; });
+  });
   document.addEventListener("click", function (e) {
     var a = e.target.closest("[data-yh-review]"); if (!a) return;
     awWeek = Number(a.getAttribute("data-yh-review")); tab = "awards"; if (M) renderInsights();
@@ -13989,7 +14037,7 @@ fetchWeeklyMatchups();
   .yh-jump button { border: 1px solid var(--border); background: var(--panel); color: var(--text); border-radius: 999px; padding: 6px 12px; font: inherit; font-weight: 600; cursor: pointer; min-height: 36px; }
   .yh-jump button:hover { border-color: var(--link); color: var(--link); }
 </style>
-<script>window.YH_GROUPS = [{"id": "season", "label": "Season", "tabs": [["yahoolive", "Scores"], ["results", "Results"], ["waivers", "Moves & Trades"], ["freeagents", "Free Agents"]]}, {"id": "teams", "label": "Teams", "tabs": [["teams2026", "Teams & Keepers"], ["keeperplanner", "Keeper Planner"], ["tradeanalyzer", "Trade Analyzer"]]}, {"id": "draft", "label": "Draft", "tabs": [["draftorder", "Draft Order"], ["mockdraft", "Mock Draft"], ["draft", "Draft Results"], ["drafthist", "Draft History"]]}, {"id": "archive", "label": "History", "tabs": [["history", "Champions"], ["records", "Record Book"], ["rivalries", "Rivalries"], ["teams", "Last Season"]]}, {"id": "more", "label": "Rules", "tabs": [["guide", "Guide & Rules"], ["export", "Export"]]}];</script>
+<script>window.YH_GROUPS = [{"id": "season", "label": "Season", "tabs": [["yahoolive", "Scores"], ["results", "Results"], ["waivers", "Moves & Trades"], ["freeagents", "Free Agents"]]}, {"id": "teams", "label": "Teams", "tabs": [["teams2026", "Teams & Keepers"], ["keeperplanner", "Keeper Planner"], ["tradeanalyzer", "Trade Analyzer"]]}, {"id": "draft", "label": "Draft", "tabs": [["draftorder", "Draft Order"], ["mockdraft", "Mock Draft"], ["draft", "Draft Results"], ["drafthist", "Draft History"]]}, {"id": "archive", "label": "History", "tabs": [["history", "Champions"], ["managers", "Managers"], ["records", "Record Book"], ["rivalries", "Rivalries"], ["teams", "Last Season"]]}, {"id": "more", "label": "Rules", "tabs": [["guide", "Guide & Rules"], ["export", "Export"]]}];</script>
 <script>
 /* Season labels ("2026 Draft", "2025 Archive", ...) follow the season saved in the
    league data (currentSeason.year). The page is written for 2026; when the data
@@ -15077,7 +15125,7 @@ fetchWeeklyMatchups();
 // named the way the site's History page names them.
 (function () {
   "use strict";
-  var SEC = { rivalries: "lh-riv", records: "lh-rec", drafthist: "lh-dh" };
+  var SEC = { rivalries: "lh-riv", records: "lh-rec", drafthist: "lh-dh", managers: "lh-mgr" };
   if (!document.getElementById("rivalries")) return;
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -15089,7 +15137,7 @@ fetchWeeklyMatchups();
   function rec(w, l, t) { return w + "-" + l + (t ? "-" + t : ""); }
 
   var H = null, CUR = null, loading = null, loaded = false, P = null, failed = false;
-  var sel = { riv: null, vs: "", dh: null };
+  var sel = { riv: null, vs: "", dh: null, mgr: null };
 
   function load() {
     if (loading) return loading;
@@ -15453,8 +15501,115 @@ fetchWeeklyMatchups();
     el.innerHTML = html + coverage("drafts") + credit();
   }
 
+  // ---- Managers: one page per person, every season ---------------------------------------
+  function sameMgr(a, b) {
+    var x = String(a || "").split("/").map(nrm).filter(Boolean), y = String(b || "").split("/").map(nrm).filter(Boolean);
+    if (nrm(a) && nrm(a) === nrm(b)) return true;
+    return x.some(function (p) { return y.indexOf(p) >= 0; });
+  }
+  function mgrSeasons(pid) {
+    var D = siteData() || {}, nm = pname(pid), rows = {};
+    function row(y) { return rows[y] = rows[y] || { y: y, team: "", place: null, of: null, w: 0, l: 0, t: 0, pf: 0, n: 0, pw: 0, pl: 0, cur: false }; }
+    P.seasons.forEach(function (s) {
+      var tm = P.teamIn[s.season] || {};
+      Object.keys(tm).forEach(function (id) { if (tm[id].pid === pid) { var r = row(s.season); r.team = tm[id].name; r.place = tm[id].rank; r.of = (s.teams || []).length; } });
+    });
+    P.games.forEach(function (g) {
+      if (g.flag === 2 || (g.a !== pid && g.b !== pid)) return;
+      var sl = scoreLine(g, pid), r = row(g.y), k = sl.res === "W" ? "w" : sl.res === "L" ? "l" : "t";
+      if (!r.team) r.team = sl.myTeam;
+      if (g.flag === 0) { r[k]++; r.pf += sl.ms; r.n++; }
+      else if (k === "w") r.pw++; else if (k === "l") r.pl++;
+    });
+    // The History page's final order (the commissioner's) wins over Yahoo's rank.
+    (D.history || []).forEach(function (h) {
+      (h.standings || []).forEach(function (st, i) {
+        if (st && st.manager && sameMgr(st.manager, nm)) { var r = row(h.year); r.place = i + 1; if (!r.team) r.team = st.team || ""; if (!r.of && (h.standings || []).length > 1) r.of = h.standings.length; }
+      });
+    });
+    // This season so far (Yahoo standings; added to the saved history after it ends).
+    if (CUR && CUR.standings && CUR.league) CUR.standings.forEach(function (yt) {
+      if (P.myName(yt.team_id) !== pid) return;
+      var y = Number(CUR.league.season), r = row(y);
+      if (r.n) return;
+      r.team = yt.name; r.w = yt.wins || 0; r.l = yt.losses || 0; r.t = yt.ties || 0; r.pf = yt.points_for || 0; r.n = r.w + r.l + r.t; r.cur = !CUR.league.is_finished; r.yrank = yt.rank;
+    });
+    return Object.keys(rows).map(function (k) { return rows[k]; }).sort(function (a, b) { return b.y - a.y; });
+  }
+  function ordinal(n) { var s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+  function mgrKeepers(pid) {
+    var D = siteData() || {}, nm = pname(pid), out = [];
+    (D.keeperSelections || []).forEach(function (k) {
+      var who = k.manager;
+      if (!who) { var t = matchName(D.teams2026, k.team); who = t && t.manager; }
+      if (who && sameMgr(who, nm)) out.push({ team: k.team, players: (k.players || []).filter(Boolean) });
+    });
+    return out;
+  }
+  function managers() {
+    var el = $(SEC.managers); if (!el) return;
+    if (!H) { el.innerHTML = emptyState(); return; }
+    build();
+    var list = peopleSorted(); if (!list.length) { el.innerHTML = '<p class="lh-empty">No managers found in the saved seasons.</p>'; return; }
+    if (!sel.mgr || !P.people[sel.mgr]) sel.mgr = myPid() || list[0].id;
+    var me = sel.mgr, rows = mgrSeasons(me);
+    var done = rows.filter(function (r) { return !r.cur; });
+    var tot = { w: 0, l: 0, t: 0, pf: 0, n: 0, pw: 0, pl: 0 };
+    done.forEach(function (r) { tot.w += r.w; tot.l += r.l; tot.t += r.t; tot.pf += r.pf; tot.n += r.n; tot.pw += r.pw; tot.pl += r.pl; });
+    var titles = done.filter(function (r) { return r.place === 1; }).map(function (r) { return r.y; });
+    var top3 = done.filter(function (r) { return r.place && r.place <= 3; }).length;
+    var best = done.filter(function (r) { return r.place; }).sort(function (a, b) { return a.place - b.place || b.y - a.y; })[0];
+    var html = '<div class="lh-controls">' + personSelect("lh-mgr-me", me, "Manager") + "</div>";
+    html += '<div class="lh-stats">' +
+      "<div><span>Titles</span><b>" + titles.length + "</b><small>" + (titles.length ? esc(titles.slice().sort().join(", ")) : "none yet") + "</small></div>" +
+      "<div><span>Top-3 finishes</span><b>" + top3 + "</b><small>" + (best ? "best: " + ordinal(best.place) + " (" + best.y + ")" : "&nbsp;") + "</small></div>" +
+      "<div><span>Regular season</span><b>" + rec(tot.w, tot.l, tot.t) + "</b><small>" + (tot.n ? pctTxt(pct(tot.w, tot.l, tot.t)) + " · " + f1(tot.pf / tot.n) + " pts/game" : "&nbsp;") + "</small></div>" +
+      "<div><span>Playoffs</span><b>" + tot.pw + "-" + tot.pl + "</b><small>" + done.length + (done.length === 1 ? " season" : " seasons") + "</small></div></div>";
+    // Season by season
+    html += '<h3 class="lh-h">Season by season</h3><div class="lh-scroll"><table class="lh-table"><thead><tr><th>Year</th><th>Team</th><th class="n">Finish</th><th class="n">Record</th><th class="n lh-wide">Pts/game</th><th class="n">Playoffs</th></tr></thead><tbody>' +
+      rows.map(function (r) {
+        var fin = r.cur ? (r.yrank ? ordinal(r.yrank) + " now" : "in progress") : r.place ? (r.place === 1 ? "🏆 1st" : ordinal(r.place)) : "–";
+        return "<tr><td>" + r.y + "</td><td>" + esc(r.team || "–") + '</td><td class="n">' + fin + '</td><td class="n">' + (r.n ? rec(r.w, r.l, r.t) : "–") +
+          '</td><td class="n lh-wide">' + (r.n ? f1(r.pf / r.n) : "–") + '</td><td class="n">' + (r.pw + r.pl ? r.pw + "-" + r.pl : "–") + "</td></tr>";
+      }).join("") + "</tbody></table></div>";
+    // Keepers this season
+    var ks = mgrKeepers(me);
+    if (ks.length) html += '<h3 class="lh-h">Keepers this season</h3>' + ks.map(function (k) {
+      return '<p class="lh-note"><b>' + esc(k.team) + ":</b> " + (k.players.length ? esc(k.players.join(", ")) : "none") + ' · <a href="#/keeperplanner">next year\'s costs</a></p>';
+    }).join("");
+    // Rivals
+    var by = {};
+    P.games.forEach(function (g) {
+      if (g.flag === 2 || (g.a !== me && g.b !== me)) return;
+      var sl = scoreLine(g, me), o = by[sl.opp] = by[sl.opp] || { w: 0, l: 0, t: 0, n: 0 };
+      o[sl.res === "W" ? "w" : sl.res === "L" ? "l" : "t"]++; o.n++;
+    });
+    var opp = Object.keys(by).map(function (k) { var o = by[k]; o.k = k; o.p = pct(o.w, o.l, o.t); return o; });
+    if (opp.length) {
+      var most = opp.slice().sort(function (a, b) { return b.n - a.n || b.p - a.p; })[0];
+      var fair = opp.filter(function (o) { return o.n >= 4; });
+      var bestVs = fair.slice().sort(function (a, b) { return b.p - a.p || b.n - a.n; })[0], worstVs = fair.slice().sort(function (a, b) { return a.p - b.p || b.n - a.n; })[0];
+      html += '<h3 class="lh-h">Rivals</h3><div class="lh-stats">' +
+        "<div><span>Played most</span><b>" + esc(pname(most.k)) + "</b><small>" + rec(most.w, most.l, most.t) + " in " + most.n + " games</small></div>" +
+        (bestVs ? "<div><span>Best against</span><b>" + esc(pname(bestVs.k)) + "</b><small>" + rec(bestVs.w, bestVs.l, bestVs.t) + "</small></div>" : "") +
+        (worstVs ? "<div><span>Toughest</span><b>" + esc(pname(worstVs.k)) + "</b><small>" + rec(worstVs.w, worstVs.l, worstVs.t) + "</small></div>" : "") + "</div>" +
+        '<p class="lh-note"><button type="button" class="lh-link" data-lh-mgr-riv="' + esc(me) + '">Every head-to-head record for ' + esc(pname(me)) + " &rarr;</button></p>";
+    }
+    // Draft picks
+    var graded = P.picks.filter(function (d) { return d.pid === me && d.val != null; });
+    if (graded.length) {
+      var bestP = graded.slice().sort(function (a, b) { return b.val - a.val || a.pick - b.pick; }).slice(0, 3);
+      var worstP = graded.slice().sort(function (a, b) { return a.val - b.val || a.pick - b.pick; }).slice(0, 3);
+      function pickLi(d) { return "<li><b>" + esc(d.name) + "</b> (" + esc(d.pos) + ") " + d.y + ", round " + d.round + ' <span class="lh-sub">' + (d.val > 0 ? "+" : "") + d.val + " spots at " + esc(d.pos) + "</span></li>"; }
+      html += '<h3 class="lh-h">Draft picks</h3><div class="lh-two"><div><div class="lh-sub">Best value</div><ol>' + bestP.map(pickLi).join("") + '</ol></div><div><div class="lh-sub">Biggest misses</div><ol>' + worstP.map(pickLi).join("") + '</ol></div></div>' +
+        '<p class="lh-note"><a href="#/drafthist">Every draft</a> · a pick\'s value is where it finished at its position that year compared with where it was drafted.</p>';
+    }
+    html += coverage("games") + '<p class="lh-note">Finishes follow the History page. Records are regular season; consolation games aren\'t counted.</p>' + credit();
+    el.innerHTML = html;
+  }
+
   // ---- wiring ---------------------------------------------------------------------------------
-  var RENDER = { rivalries: rivalries, records: records, drafthist: drafts };
+  var RENDER = { rivalries: rivalries, records: records, drafthist: drafts, managers: managers };
   function renderActive() {
     Object.keys(RENDER).forEach(function (id) {
       var s = $(id); if (!s || !s.classList.contains("active")) return;
@@ -15467,14 +15622,17 @@ fetchWeeklyMatchups();
     Object.keys(SEC).forEach(function (id) { mo.observe($(id), { attributes: true, attributeFilter: ["class"] }); });
   }
   window.addEventListener("site-data-ready", function () { P = null; renderActive(); });
-  window.addEventListener("yh-myteam", function () { sel.riv = null; sel.dh = null; renderActive(); });
+  window.addEventListener("yh-myteam", function () { sel.riv = null; sel.dh = null; sel.mgr = null; renderActive(); });
   document.addEventListener("change", function (e) {
     var t = e.target; if (!t || !t.id) return;
     if (t.id === "lh-riv-me") { sel.riv = t.value; rivalries(); }
     else if (t.id === "lh-riv-vs") { sel.vs = t.value; rivalries(); }
     else if (t.id === "lh-dh-me") { sel.dh = t.value; drafts(); }
+    else if (t.id === "lh-mgr-me") { sel.mgr = t.value; managers(); }
   });
   document.addEventListener("click", function (e) {
+    var mb = e.target.closest("[data-lh-mgr-riv]");
+    if (mb) { sel.riv = mb.getAttribute("data-lh-mgr-riv"); sel.vs = ""; if (window.YH_activate) window.YH_activate("rivalries", true); if (window.YH_setHash) window.YH_setHash("rivalries"); rivalries(); return; }
     var b = e.target.closest("[data-lh-vs]");
     if (b) { sel.vs = b.getAttribute("data-lh-vs"); rivalries(); var c = $("lh-riv-vs"); if (c && c.scrollIntoView) c.scrollIntoView({ block: "nearest" }); return; }
     b = e.target.closest("[data-lh-pair]");
@@ -15743,6 +15901,92 @@ fetchWeeklyMatchups();
   setInterval(function () { if (document.visibilityState === "visible") all(); }, 300000);
 })();
 </script>
+<script>
+/* Rules change log (Rules page) and dues by manager (Guide). Reads the
+   commissioner data and the Yahoo file; writes nothing. */
+(function () {
+  var DUES = { entry: 50, perKeeper: 10, highScoreCredit: 10, byeWeeks: { 2026: [5, 14] }, defaultByeWeeks: [5, 14] };
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function nrm(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+  function D() { try { return window.SiteTeams && window.SiteTeams.data ? window.SiteTeams.data() : null; } catch (e) { return null; } }
+  function siteName(n) { try { return window.SiteTeams && window.SiteTeams.match ? window.SiteTeams.match(n) : n; } catch (e) { return n; } }
+  var Y = null;
+  fetch("data/yahoo-league.json?v=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { Y = j; all(); }).catch(function () {});
+
+  function ruleLog() {
+    var host = $("rules"); if (!host) return;
+    var d = D() || {}, log = (Array.isArray(d.ruleChanges) ? d.ruleChanges : []).slice().sort(function (a, b) { return b.year - a.year; });
+    var card = $("yh-rulelog");
+    if (!card) { card = document.createElement("div"); card.id = "yh-rulelog"; card.className = "card yh-rulelog"; var h2 = host.querySelector("h2"); host.insertBefore(card, h2 ? h2.nextSibling : host.firstChild); }
+    var html = "<h3>Rule changes</h3>";
+    if (!log.length) html += '<p class="yh-note">No rule changes have been logged yet. The commissioner adds them in the admin panel (Rules change log).</p>';
+    else {
+      var by = {}; log.forEach(function (r) { (by[r.year] = by[r.year] || []).push(r.text); });
+      html += Object.keys(by).sort(function (a, b) { return b - a; }).map(function (y) {
+        return '<div class="yh-rl-year"><b>' + esc(y) + "</b><ul>" + by[y].map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></div>";
+      }).join("");
+    }
+    if (card.innerHTML !== html) card.innerHTML = html;
+  }
+
+  function dues() {
+    if (!DUES) return;
+    var host = $("guide"); if (!host || !Y || !Y.scores || !Y.league) return;
+    var d = D() || {}, season = Number(Y.league.season), bw = (DUES.byeWeeks && DUES.byeWeeks[season]) || DUES.defaultByeWeeks;
+    var teams = {}, order = [];
+    (d.teams2026 || []).forEach(function (t) { var k = nrm(t.team); if (!k || teams[k]) return; teams[k] = { team: t.team, manager: t.manager || "", keepers: 0, highs: [] }; order.push(k); });
+    (d.keeperSelections || []).forEach(function (k) { var t = teams[nrm(siteName(k.team))] || teams[nrm(k.team)]; if (t) t.keepers = (k.players || []).filter(function (p) { return p && String(p).trim(); }).length; });
+    var lastDone = 0;
+    for (var w = bw[0]; w <= bw[1]; w++) {
+      var ms = Y.scores[w] || []; if (!ms.length || ms.some(function (m) { return m.status !== "postevent"; })) continue;
+      var top = null;
+      ms.forEach(function (m) { (m.teams || []).forEach(function (t) { if (!top || t.points > top.points) top = t; }); });
+      if (top) { var tk = teams[nrm(siteName(top.name))] || teams[nrm(top.name)]; if (tk) tk.highs.push(w); lastDone = w; }
+    }
+    var card = $("yh-dues");
+    if (!card) { card = document.createElement("div"); card.id = "yh-dues"; card.className = "card yh-dues"; var h2 = host.querySelector("h2"); var after = h2 ? h2.nextElementSibling : null; host.insertBefore(card, after ? after.nextSibling : host.firstChild); }
+    var total = 0, useK = DUES.perKeeper > 0, useH = DUES.highScoreCredit > 0;
+    var rows = order.map(function (k) {
+      var t = teams[k], owe = DUES.entry + DUES.perKeeper * t.keepers - DUES.highScoreCredit * t.highs.length; total += owe;
+      return "<tr><td>" + esc(t.manager) + '<small class="yh-sub">' + esc(t.team) + "</small></td>" +
+        (useK ? '<td class="n">' + t.keepers + "</td>" : "") +
+        (useH ? '<td class="n">' + t.highs.length + (t.highs.length ? '<small class="yh-sub">wk ' + t.highs.join(", ") + "</small>" : "") + "</td>" : "") +
+        '<td class="n"><b>$' + owe + "</b></td></tr>";
+    });
+    var how = "$" + DUES.entry + (useK || useH ? " entry" : " per team") + (useK ? " + $" + DUES.perKeeper + " per keeper" : "") +
+      (useH ? ", minus $" + DUES.highScoreCredit + " for each week a manager had the league's top score during the bye weeks (weeks " + bw[0] + "–" + bw[1] + (lastDone < bw[1] ? ", counted through week " + (lastDone || "–") : "") + ")" : "") + ".";
+    var cols = 1 + (useK ? 1 : 0) + (useH ? 1 : 0);
+    var html = "<h3>" + season + " dues</h3>" + '<p class="yh-note">' + how + "</p>" +
+      '<table class="yh-dues-t"><thead><tr><th>Manager</th>' + (useK ? '<th class="n">Keepers</th>' : "") + (useH ? '<th class="n">Top wks</th>' : "") + '<th class="n">Owes</th></tr></thead><tbody>' + rows.join("") +
+      '</tbody><tfoot><tr><td colspan="' + cols + '">Total</td><td class="n"><b>$' + total + "</b></td></tr></tfoot></table>";
+    if (card.innerHTML !== html) card.innerHTML = html;
+  }
+  function all() { try { ruleLog(); } catch (e) { console.error("Rule log:", e); } try { dues(); } catch (e) { console.error("Dues:", e); } }
+  window.addEventListener("site-data-ready", all);
+  setInterval(function () { if (document.visibilityState === "visible") all(); }, 60000);
+  setTimeout(all, 2500);
+})();
+</script>
+<style>
+  .yh-rulelog h3, .yh-dues h3 { margin: 0 0 8px; font-size: 1.02rem; }
+  .yh-rl-year { display: grid; grid-template-columns: 52px 1fr; gap: 8px; padding: 8px 0; border-top: 1px solid var(--border); }
+  .yh-rl-year:first-of-type { border-top: 0; }
+  .yh-rl-year ul { margin: 0; padding-left: 18px; }
+  .yh-dues-t { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  .yh-dues-t th, .yh-dues-t td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  .yh-dues-t .n { text-align: right; white-space: nowrap; }
+  .yh-dues-t tfoot td { border-bottom: 0; font-weight: 700; }
+  .yh-sub { display: block; color: var(--muted); font-size: 0.8rem; font-weight: 400; }
+  .yh-dues-t td.n .yh-sub { font-size: 0.75rem; }
+  .yh-dues-t th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .yh-recap-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+  .yh-recap-msg { color: var(--muted); font-size: 0.88rem; }
+  #lh-mgr .lh-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  #lh-mgr .lh-two ol { margin: 6px 0 0; padding-left: 20px; }
+  #lh-mgr .lh-two li { margin: 4px 0; }
+  @media (max-width: 640px) { #lh-mgr .lh-two { grid-template-columns: 1fr; } }
+</style>
 <script>if ("serviceWorker" in navigator && /^https:/.test(location.protocol)) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }); }</script>
 <style id="polish-2026-12">
   /* Mock Draft "Rosters are set" banner: flat card like the rest of the redesign */
