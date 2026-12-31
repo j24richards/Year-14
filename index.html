@@ -1980,6 +1980,25 @@
   /* second countdown line */
   .countdown-card .countdown-next { margin-top: 8px; font-size: 0.85rem; opacity: 0.9; }
 </style>
+<script>
+/* Share one download of each data/yahoo-*.json file across the page's
+   scripts (they used to fetch the same file 4-5 times per load). Each caller
+   gets its own copy; a fresh download happens after 60 seconds. */
+(function () {
+  var of = window.fetch; if (!of) return; var cache = {};
+  window.fetch = function (u, o) {
+    var url = typeof u === "string" ? u : (u && u.url) || "";
+    var m = url.match(/(?:^|\/)data\/(yahoo-[a-z0-9-]+\.json)/i);
+    if (!m || (o && o.method && o.method.toUpperCase() !== "GET")) return of.apply(this, arguments);
+    var k = m[1], e = cache[k];
+    if (!e || Date.now() - e.t > 60000) {
+      e = cache[k] = { t: Date.now(), p: of.apply(this, arguments) };
+      e.p.then(function (r) { if (!r.ok) delete cache[k]; }, function () { delete cache[k]; });
+    }
+    return e.p.then(function (r) { return r.clone(); });
+  };
+})();
+</script>
 <script src="adp-pool.js"></script>
 <style>
   /* League Guide, settings from Yahoo, out-of-date notice (Dec 2026) */
@@ -2090,29 +2109,29 @@
 <nav>
   <button data-tab="home" class="active">Home</button>
   <button data-tab="yahoolive" data-grp="season">Season</button>
-  <button data-tab="keepers" data-grp="keepers">Keepers &amp; Draft</button>
+  <button data-tab="teams2026" data-grp="teams">Teams</button>
+  <button data-tab="draftorder" data-grp="draft">Draft</button>
   <button data-tab="history" data-grp="archive">History</button>
-  <button data-tab="guide" data-grp="more">Guide &amp; Rules</button>
+  <button data-tab="guide" data-grp="more">Rules</button>
   <div class="yh-hidden-tabs" aria-hidden="true">
     <button data-tab="results" data-grp="season" tabindex="-1">Results</button>
-    <button data-tab="waivers" data-grp="season" tabindex="-1">Moves</button>
-    <button data-tab="trades" data-grp="season" tabindex="-1">Trades</button>
+    <button data-tab="waivers" data-grp="season" tabindex="-1">Moves & Trades</button>
     <button data-tab="freeagents" data-grp="season" tabindex="-1">Free Agents</button>
-    <button data-tab="teams2026" data-grp="season" tabindex="-1">Teams</button>
-    <button data-tab="keeperplanner" data-grp="keepers" tabindex="-1">Keeper Planner</button>
-    <button data-tab="tradeanalyzer" data-grp="keepers" tabindex="-1">Trade Analyzer</button>
-    <button data-tab="draft" data-grp="keepers" tabindex="-1">2026 Draft</button>
-    <button data-tab="draftorder" data-grp="keepers" tabindex="-1">Draft Order</button>
-    <button data-tab="mockdraft" data-grp="keepers" tabindex="-1">Mock Draft</button>
-    <button data-tab="draft2025" data-grp="archive" tabindex="-1">2025 Draft</button>
-    <button data-tab="trades2025" data-grp="archive" tabindex="-1">2025 Trades</button>
-    <button data-tab="teams" data-grp="archive" tabindex="-1">2025 Teams</button>
-    <button data-tab="rivalries" data-grp="archive" tabindex="-1">Rivalries</button>
+    <button data-tab="keeperplanner" data-grp="teams" tabindex="-1">Keeper Planner</button>
+    <button data-tab="tradeanalyzer" data-grp="teams" tabindex="-1">Trade Analyzer</button>
+    <button data-tab="mockdraft" data-grp="draft" tabindex="-1">Mock Draft</button>
+    <button data-tab="draft" data-grp="draft" tabindex="-1">Draft Results</button>
+    <button data-tab="drafthist" data-grp="draft" tabindex="-1">Draft History</button>
     <button data-tab="records" data-grp="archive" tabindex="-1">Record Book</button>
-    <button data-tab="drafthist" data-grp="archive" tabindex="-1">Draft History</button>
-    <button data-tab="rules" data-grp="more" tabindex="-1">Rules</button>
+    <button data-tab="rivalries" data-grp="archive" tabindex="-1">Rivalries</button>
+    <button data-tab="teams" data-grp="archive" tabindex="-1">Last Season</button>
     <button data-tab="export" data-grp="more" tabindex="-1">Export</button>
-    <button data-tab="admin" tabindex="-1">Admin</button>
+    <button data-tab="keepers" tabindex="-1">keepers</button>
+    <button data-tab="trades" tabindex="-1">trades</button>
+    <button data-tab="draft2025" tabindex="-1">draft2025</button>
+    <button data-tab="trades2025" tabindex="-1">trades2025</button>
+    <button data-tab="rules" tabindex="-1">rules</button>
+    <button data-tab="admin" tabindex="-1">admin</button>
   </div>
 </nav>
 <div class="mobile-nav">
@@ -7334,6 +7353,7 @@ let STANDINGS_IMPORT_PENDING = null;
 // weeklyResults: [{ week: 3, games: [{ a: "Team", b: "Team", sa: 143.36, sb: 99.56 }] }]
 const SEASON_CFG = { regSeasonWeeks: 14 };
 let SR_VIEW_WEEK = null;
+let SR_VIEW_PICKED = false; // true once the visitor taps a week
 
 function srEsc(s) {
   return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -7650,16 +7670,18 @@ function srRenderResultsPage(data) {
   if (body) body.style.display = weeks.length ? "" : "none";
   srRenderGrades(data);
   if (!weeks.length) { weeksEl.innerHTML = ""; return; }
-  if (SR_VIEW_WEEK == null || !weeks.some(w => w.week === SR_VIEW_WEEK)) SR_VIEW_WEEK = weeks[weeks.length - 1].week;
+  if (!SR_VIEW_PICKED || SR_VIEW_WEEK == null || !weeks.some(w => w.week === SR_VIEW_WEEK)) SR_VIEW_WEEK = weeks[weeks.length - 1].week;
   weeksEl.innerHTML = "";
   weeks.forEach(w => {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "wr-week-btn" + (w.week === SR_VIEW_WEEK ? " active" : "");
     b.textContent = w.week > SEASON_CFG.regSeasonWeeks ? "Wk " + w.week + " (playoffs)" : "Wk " + w.week;
-    b.addEventListener("click", () => { SR_VIEW_WEEK = w.week; srRenderResultsPage(CURRENT_DATA || data); });
+    b.addEventListener("click", () => { SR_VIEW_WEEK = w.week; SR_VIEW_PICKED = true; srRenderResultsPage(CURRENT_DATA || data); });
     weeksEl.appendChild(b);
   });
+  const actBtn = weeksEl.querySelector(".wr-week-btn.active");
+  if (actBtn) requestAnimationFrame(() => { weeksEl.scrollLeft = Math.max(0, actBtn.offsetLeft - weeksEl.offsetLeft - 40); });
   const wk = weeks.find(w => w.week === SR_VIEW_WEEK);
   document.getElementById("results-week-title").textContent = "Week " + wk.week;
   document.getElementById("results-week-games").innerHTML = srGamesHtml(wk.games);
@@ -8706,7 +8728,17 @@ const MOCK_DRAFT_POOL = MOCK_DRAFT_POOL_RAW.map(r => ({ player: r[0], nfl: r[1],
 // ---------------------------------------------------------------------
 const MOCK_RANK_SITE = "y14";
 const MOCK_RANK_ADJUST = 0; // QB spots gained for this league's 6-pt passing TD (0 = no league adjustment)
-const MOCK_RANK_STATE = { choice: "yahoo", sets: {}, loaded: false, custom: [], lastLabel: "Yahoo ADP", lastNote: "" };
+// League-adjusted ranking (the default). Every QB moves up MOCK_QB_BASE_BOOST
+// spots, then QBs who also run get MOCK_QB_STYLE_BOOST on top. Year 14 pays
+// 4 points per passing TD and 6 per rushing TD, so a QB's rushing is what
+// separates him from other QBs here. MOCK_PPR_BASE_SET: which alternate
+// ranking set to start from ("" = Yahoo ADP).
+const MOCK_QB_BASE_BOOST = 0;
+const MOCK_QB_STYLE_BOOST = { runner: 6, mobile: 3 };
+const MOCK_PPR_BASE_SET = "";
+const MOCK_LEAGUE_RANK_LABEL = "League-adjusted (rushing QBs up)";
+const MOCK_LEAGUE_RANK_NOTE = "Yahoo ADP, with QBs who run moved up because Year 14 scores rushing (6-pt rush TD) well above passing (4-pt pass TD). Big rushers +6 spots, QBs who run some +3, pocket passers unchanged.";
+const MOCK_RANK_STATE = { choice: "league", sets: {}, loaded: false, custom: [], lastLabel: "Yahoo ADP", lastNote: "" };
 const MOCK_RANK_KEY = "mockRankings:" + MOCK_RANK_SITE;
 const MOCK_RANK_PICK_KEY = "mockRankChoice:" + MOCK_RANK_SITE;
 
@@ -8776,17 +8808,57 @@ function mrParsePaste(text) {
   return { entries: found, miss };
 }
 
+// How much each QB runs, for the league-adjusted ranking. A judgment call
+// from recent seasons, not a stat feed -- edit it each preseason. Anyone not
+// listed counts as a pocket passer (no style boost). "runner" = rushing is a
+// big part of his weekly score; "mobile" = runs some.
+const MOCK_QB_STYLE = {
+  "Josh Allen": "runner", "Lamar Jackson": "runner", "Jalen Hurts": "runner", "Jayden Daniels": "runner",
+  "Drake Maye": "mobile", "Jaxson Dart": "mobile", "Kyler Murray": "mobile", "Bo Nix": "mobile",
+  "Caleb Williams": "mobile", "Malik Willis": "mobile", "Daniel Jones": "mobile", "Justin Herbert": "mobile"
+};
+function mrQbBoost(p) {
+  if (p.pos !== "QB") return 0;
+  return MOCK_QB_BASE_BOOST + ((MOCK_QB_STYLE_BOOST || {})[MOCK_QB_STYLE[p.player]] || 0);
+}
+// Base order for the league-adjusted ranking: the named alternate set if it
+// matched at least 150 players here (a short late-season list would bury
+// too many players at their default spot), otherwise Yahoo ADP.
+function mrLeagueBase() {
+  const s = MOCK_PPR_BASE_SET ? MOCK_RANK_STATE.sets[MOCK_PPR_BASE_SET] : null;
+  if (s) {
+    const m = mrMatchFfc(s);
+    if (m.matched >= 150) return { order: m.order, from: s.label || "alternate ranking" };
+  }
+  return { order: MOCK_DRAFT_POOL.slice(), from: "Yahoo ADP" };
+}
+function mrLeagueOrder() {
+  const base = mrLeagueBase();
+  const at = new Map(base.order.map((p, i) => [p, i + 1]));
+  // QBs win ties with the player whose spot they move into.
+  const order = base.order.slice().sort((a, b) =>
+    (at.get(a) - mrQbBoost(a) - (mrQbBoost(a) ? 0.25 : 0)) - (at.get(b) - mrQbBoost(b) - (mrQbBoost(b) ? 0.25 : 0)) || at.get(a) - at.get(b));
+  return { order, from: base.from };
+}
+
 function mrOptions() {
-  const opts = [{ id: "yahoo", label: "Yahoo ADP (default)", note: "The site's built-in order, refreshed from Yahoo." }];
+  const opts = [
+    { id: "league", label: MOCK_LEAGUE_RANK_LABEL + " (default)", note: MOCK_LEAGUE_RANK_NOTE },
+    { id: "yahoo", label: "Yahoo ADP", note: "The site's built-in order, refreshed from Yahoo, with no league adjustment." }
+  ];
   Object.keys(MOCK_RANK_STATE.sets).forEach(id => {
     const s = MOCK_RANK_STATE.sets[id];
     opts.push({ id: "set:" + id, label: s.label || id, note: s.note || "", fetched: s.fetched });
   });
-  if (MOCK_RANK_ADJUST) opts.push({ id: "adjusted", label: "League-adjusted (QBs boosted)", note: "Yahoo's order with every QB moved up " + MOCK_RANK_ADJUST + " spots, because this league pays 6 points for a passing TD (Yahoo's default is 4)." });
+  if (MOCK_RANK_ADJUST && !MOCK_QB_BASE_BOOST) opts.push({ id: "adjusted", label: "League-adjusted (QBs boosted)", note: "Yahoo's order with every QB moved up " + MOCK_RANK_ADJUST + " spots, because this league pays 6 points for a passing TD (Yahoo's default is 4)." });
   MOCK_RANK_STATE.custom.forEach(c => opts.push({ id: "custom:" + c.id, label: "★ " + c.name, note: "Your pasted list: " + c.names.length + " players ranked; anyone you left out keeps his default spot." }));
   return opts;
 }
 function mrResolve(choice) {
+  if (choice === "league") {
+    const lo = mrLeagueOrder();
+    return { label: MOCK_LEAGUE_RANK_LABEL, order: lo.order, from: lo.from };
+  }
   if (choice === "adjusted" && MOCK_RANK_ADJUST) {
     return { label: "League-adjusted", order: mrSortPool((p, def) => def - (p.pos === "QB" ? MOCK_RANK_ADJUST : 0) - (p.pos === "QB" ? 0.25 : 0)) };
   }
@@ -8816,7 +8888,7 @@ function mrRefreshUI() {
   const sel = document.getElementById("mockdraft-rank-select");
   if (!sel) return;
   const opts = mrOptions();
-  if (!opts.some(o => o.id === MOCK_RANK_STATE.choice)) MOCK_RANK_STATE.choice = "yahoo";
+  if (!opts.some(o => o.id === MOCK_RANK_STATE.choice)) MOCK_RANK_STATE.choice = "league";
   sel.innerHTML = "";
   opts.forEach(o => {
     const el = document.createElement("option");
@@ -8831,6 +8903,7 @@ function mrRefreshUI() {
     try {
       const r = mrResolve(cur.id);
       if (r.total != null && r.matched < r.total) extra = " " + r.matched + " of " + r.total + " players matched this league's pool.";
+      if (r.from) extra += " Starting order right now: " + r.from + ".";
     } catch (e) {}
     note.textContent = (cur.note || "") + extra + (cur.fetched ? " Updated " + cur.fetched + "." : "");
   }
@@ -8863,7 +8936,7 @@ function mrInitUI() {
   const saved = mrLoad(MOCK_RANK_KEY);
   MOCK_RANK_STATE.custom = Array.isArray(saved) ? saved.filter(c => c && c.id && c.name && Array.isArray(c.names)) : [];
   const pick = mrLoad(MOCK_RANK_PICK_KEY);
-  if (typeof pick === "string") MOCK_RANK_STATE.choice = pick;
+  if (typeof pick === "string") MOCK_RANK_STATE.choice = (pick === "adjusted" && MOCK_QB_BASE_BOOST) ? "league" : pick;
   const box = document.createElement("div");
   box.id = "mockdraft-rank-box";
   box.className = "mockdraft-rank-box";
@@ -13828,7 +13901,95 @@ fetchWeeklyMatchups();
   apply(pref());
 })();
 </script>
-<script>window.YH_GROUPS = [{"id": "season", "label": "Season", "tabs": [["yahoolive", "Live Scores"], ["results", "Results"], ["waivers", "Moves"], ["trades", "Trades"], ["freeagents", "Free Agents"], ["teams2026", "Teams"]]}, {"id": "keepers", "label": "Keepers & Draft", "tabs": [["keepers", "Keepers"], ["keeperplanner", "Keeper Planner"], ["tradeanalyzer", "Trade Analyzer"], ["draft", "2026 Draft"], ["draftorder", "Draft Order"], ["mockdraft", "Mock Draft"]]}, {"id": "archive", "label": "History", "tabs": [["history", "History"], ["rivalries", "Rivalries"], ["records", "Record Book"], ["drafthist", "Draft History"], ["teams", "2025 Teams"], ["draft2025", "2025 Draft"], ["trades2025", "2025 Trades"]]}, {"id": "more", "label": "Guide & Rules", "tabs": [["guide", "League Guide"], ["rules", "Rules"], ["export", "Export"]]}];</script>
+<script>
+/* Fewer, fuller pages (Dec 2026). Some pages now show related pages right
+   under them, so the same information isn't spread over several tabs:
+   Teams + Keepers, Moves + Trades, last season's Teams + Draft + Trades, and
+   Guide + Rules. Nothing is removed: each part keeps its own section, and an
+   old link (#/keepers, #/rules, ...) opens the combined page at that part. */
+(function () {
+  var COMP = {"teams2026": ["keepers"], "waivers": ["trades"], "teams": ["draft2025", "trades2025"], "guide": ["rules"]};
+  var HOST = {}; Object.keys(COMP).forEach(function (h) { COMP[h].forEach(function (c) { HOST[c] = h; }); });
+  function $(id) { return document.getElementById(id); }
+  var main = document.querySelector("main"); if (!main) return;
+  // Put each companion right after its host so they read as one page.
+  Object.keys(COMP).forEach(function (h) {
+    var host = $(h); if (!host || host.parentNode !== main) return;
+    var after = host;
+    COMP[h].forEach(function (c) { var el = $(c); if (el && el.parentNode === main) { main.insertBefore(el, after.nextSibling); el.classList.add("yh-companion"); after = el; } });
+  });
+  // "On this page" links at the top of each combined page.
+  function jumpBars() {
+    Object.keys(COMP).forEach(function (h) {
+      var host = $(h); if (!host || host.querySelector(":scope > .yh-jump")) return;
+      var parts = [host].concat(COMP[h].map($)).filter(Boolean);
+      var bar = document.createElement("div"); bar.className = "yh-jump";
+      bar.innerHTML = '<span>On this page:</span>' + parts.map(function (p) {
+        var t = p.querySelector("h2"); var label = t ? t.textContent.replace(/\s+/g, " ").trim() : p.id;
+        return '<button type="button" data-jump="' + p.id + '">' + label.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") + "</button>";
+      }).join("");
+      var sub = host.querySelector(":scope > .yh-subnav");
+      host.insertBefore(bar, sub ? sub.nextSibling : host.firstChild);
+    });
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-jump]"); if (!b) return;
+    var el = $(b.getAttribute("data-jump")); if (!el) return;
+    var top = el.getBoundingClientRect().top + scrollY - 70; window.scrollTo({ top: el === $(HOST[el.id] || "") ? 0 : Math.max(0, top), behavior: "smooth" });
+  });
+  // Find a Player goes to the top of Teams & Keepers.
+  function moveSearch() {
+    var card = document.querySelector("#keepers > .player-search-card"), t = $("teams2026");
+    if (!card || !t) return;
+    var bar = t.querySelector(":scope > .yh-subnav");
+    t.insertBefore(card, bar ? bar.nextSibling : t.firstChild);
+  }
+  var busy = false;
+  function sync() {
+    if (busy) return; busy = true;
+    try {
+      var act = [].filter.call(main.children, function (x) { return x.tagName === "SECTION" && x.classList.contains("active") && !x.classList.contains("yh-companion-on"); });
+      var cur = act[0];
+      if (cur && HOST[cur.id]) {
+        // An old link to a part of a combined page: open the page, scroll to the part.
+        var part = cur;
+        if (window.YH_activate) window.YH_activate(HOST[cur.id], false);
+        if (window.YH_setHash) { try { history.replaceState(null, "", "#/" + HOST[part.id]); } catch (e) {} }
+        cur = $(HOST[part.id]);
+        setTimeout(function () { part.scrollIntoView({ block: "start" }); }, 60);
+      }
+      Object.keys(HOST).forEach(function (c) {
+        var el = $(c); if (!el) return;
+        var on = !!(cur && HOST[c] === cur.id);
+        el.classList.toggle("active", on); el.classList.toggle("yh-companion-on", on);
+      });
+      // Results: bring the selected week's button into view.
+      if (cur && cur.id === "results") requestAnimationFrame(function () {
+        var we = $("results-weeks"), wb = we && we.querySelector(".wr-week-btn.active");
+        if (wb) we.scrollLeft = Math.max(0, wb.offsetLeft - we.offsetLeft - 40);
+      });
+    } finally { busy = false; }
+  }
+  new MutationObserver(function () { sync(); }).observe(main, { attributes: true, subtree: false, childList: false, attributeFilter: ["class"] });
+  [].forEach.call(main.children, function (x) { if (x.tagName === "SECTION") new MutationObserver(sync).observe(x, { attributes: true, attributeFilter: ["class"] }); });
+  document.addEventListener("DOMContentLoaded", function () { moveSearch(); jumpBars(); sync(); });
+  window.addEventListener("load", function () { moveSearch(); jumpBars(); sync(); });
+  setTimeout(function () { moveSearch(); jumpBars(); sync(); }, 1500);
+  // The "Live data — synced" line only shows when something is wrong.
+  var note = $("sync-note");
+  function quiet() { if (!note) return; var t = note.textContent.trim(); note.classList.toggle("yh-quiet", /^Live data/.test(t)); }
+  if (note) { new MutationObserver(quiet).observe(note, { childList: true, characterData: true, subtree: true }); quiet(); }
+})();
+</script>
+<style>
+  .sync-note.yh-quiet { display: none !important; }
+  main > section.yh-companion { border-top: 1px solid var(--border); margin-top: 28px; padding-top: 22px; }
+  main > section.yh-companion > .yh-subnav { display: none; }
+  .yh-jump { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 14px; font-size: 0.85rem; color: var(--muted); }
+  .yh-jump button { border: 1px solid var(--border); background: var(--panel); color: var(--text); border-radius: 999px; padding: 6px 12px; font: inherit; font-weight: 600; cursor: pointer; min-height: 36px; }
+  .yh-jump button:hover { border-color: var(--link); color: var(--link); }
+</style>
+<script>window.YH_GROUPS = [{"id": "season", "label": "Season", "tabs": [["yahoolive", "Scores"], ["results", "Results"], ["waivers", "Moves & Trades"], ["freeagents", "Free Agents"]]}, {"id": "teams", "label": "Teams", "tabs": [["teams2026", "Teams & Keepers"], ["keeperplanner", "Keeper Planner"], ["tradeanalyzer", "Trade Analyzer"]]}, {"id": "draft", "label": "Draft", "tabs": [["draftorder", "Draft Order"], ["mockdraft", "Mock Draft"], ["draft", "Draft Results"], ["drafthist", "Draft History"]]}, {"id": "archive", "label": "History", "tabs": [["history", "Champions"], ["records", "Record Book"], ["rivalries", "Rivalries"], ["teams", "Last Season"]]}, {"id": "more", "label": "Rules", "tabs": [["guide", "Guide & Rules"], ["export", "Export"]]}];</script>
 <script>
 /* Season labels ("2026 Draft", "2025 Archive", ...) follow the season saved in the
    league data (currentSeason.year). The page is written for 2026; when the data
@@ -14855,8 +15016,8 @@ fetchWeeklyMatchups();
     var ph = phase(); if (ph === lastPhase) return; lastPhase = ph;
     var more = bar.querySelector('[data-go="more"]'), moreHtml = more ? more.outerHTML : "";
     bar.innerHTML = (ph === "off" ?
-      btn("home", "Home", "home") + btn("keepers", "Keepers", "keepers") + btn("keeperplanner", "Planner", "planner") + btn("draft", "Draft", "draft") :
-      btn("home", "Home", "home") + btn("yahoolive", "Scores", "scores") + btn(MOVES_ID, "Moves", "moves") + btn("standings", "Standings", "standings")) + moreHtml;
+      btn("home", "Home", "home") + btn("teams2026", "Teams", "keepers") + btn("keeperplanner", "Planner", "planner") + btn("draftorder", "Draft", "draft") :
+      btn("home", "Home", "home") + btn("yahoolive", "Scores", "scores") + btn(MOVES_ID, "Moves", "moves") + btn("teams2026", "Teams", "keepers")) + moreHtml;
   }
   // "Standings" lives on Home; send the tap there.
   document.addEventListener("click", function (e) {
@@ -14867,7 +15028,7 @@ fetchWeeklyMatchups();
     location.hash = "#/home/standings"; window.scrollTo(0, 0);
   }, true);
   window.YH_sheetGroups = function () {
-    var G = (window.YH_GROUPS || []).slice(), ph = phase(), order = ph === "off" ? ["keepers", "season", "archive", "more"] : ["season", "archive", "keepers", "more"];
+    var G = (window.YH_GROUPS || []).slice(), ph = phase(), order = ph === "off" ? ["teams", "draft", "season", "archive", "more"] : ["season", "teams", "draft", "archive", "more"];
     G.sort(function (a, b) { return order.indexOf(a.id) - order.indexOf(b.id); });
     return G;
   };
@@ -15529,7 +15690,7 @@ fetchWeeklyMatchups();
     var html =
       '<div class="card"><h3>Key dates</h3>' + (dates ? "<table>" + dates + "</table>" : "<p>No dates set yet.</p>") +
         (yu ? '<p class="sr-links"><a href="' + esc(yu) + '" target="_blank" rel="noopener">Open the league on Yahoo</a></p>' : "") + "</div>" +
-      '<div class="card"><h3>Your keeper costs</h3>' + myKeepersHtml() + "</div>" +
+      '<p class="yh-note">Every player\'s keeper cost is on <a href="#/keeperplanner">Teams &rarr; Keeper Planner</a>.</p>' +
       (order ? '<div class="card" id="sr-order">' + order + "</div>" : "") +
       '<div class="card"><h3>Search the rules</h3><input type="search" id="sr-q" placeholder="Try keeper, waiver, trade, playoff" aria-label="Search the rules" autocomplete="off"><div id="sr-hits"></div></div>' +
       '<div class="card"><h3>Common questions</h3>' + faq() + "</div>" +
