@@ -5990,11 +5990,22 @@ function renderTradesSection(data) {
 // a bench receiver with none (both ~0) and let the "fair trade" suggester
 // pair them off.
 const TRADE_KEEPER_WEIGHT = 0.25;
-let TRADE_RANK_MAP = null;
+let TRADE_RANK_MAP = null, TRADE_RANK_STAMP = "";
+// Players are ranked by this league's own order -- the mock draft's
+// "League-adjusted" ranking, which follows each league's scoring -- not raw
+// Yahoo ADP. Rebuilt when the ranking sets or QB touchdown file arrive.
+function tradeRankStamp() {
+  try { return Object.keys(MOCK_RANK_STATE.sets || {}).join(",") + "|" + (MOCK_RANK_STATE.qbTd ? MOCK_RANK_STATE.qbTd.season + ":" + MOCK_RANK_STATE.qbTd.avg : ""); } catch (e) { return "pool"; }
+}
+function tradeRankOrder() {
+  try { if (typeof mrLeagueOrder === "function") return mrLeagueOrder().order; } catch (e) {}
+  return MOCK_DRAFT_POOL;
+}
 function tradeRankMap() {
-  if (!TRADE_RANK_MAP) {
-    TRADE_RANK_MAP = {};
-    MOCK_DRAFT_POOL.forEach((p, i) => { TRADE_RANK_MAP[String(p.player || "").trim().toLowerCase()] = i + 1; });
+  const stamp = tradeRankStamp();
+  if (!TRADE_RANK_MAP || TRADE_RANK_STAMP !== stamp) {
+    TRADE_RANK_MAP = {}; TRADE_RANK_STAMP = stamp;
+    tradeRankOrder().forEach((p, i) => { TRADE_RANK_MAP[String(p.player || "").trim().toLowerCase()] = i + 1; });
   }
   return TRADE_RANK_MAP;
 }
@@ -6023,8 +6034,35 @@ function tradeAnalyzerRank(data, entry) {
 const TRADE_LIVE_WEIGHT = 0.4;
 const TRADE_LIVE_MIN_AT_POS = 6;
 let TRADE_LIVE_CACHE = null;
+// Each player's points per game this season in THIS league's scoring, from
+// the Yahoo weekly lineups (every rostered player, starters and bench).
+// Used when the commissioner hasn't pasted points per game in Admin.
+// Weeks where a player scored exactly 0 (bye, injury, inactive) aren't counted;
+// a player needs TRADE_AUTO_MIN_GAMES games.
+let TRADE_AUTO_PPG = null;
+const TRADE_AUTO_MIN_GAMES = 4;
+fetch("data/yahoo-lineups.json?v=" + Date.now(), { cache: "no-store" })
+  .then(r => (r.ok ? r.json() : null))
+  .then(j => {
+    if (!j || !j.lineups) return;
+    const reg = (typeof SEASON_CFG !== "undefined" && SEASON_CFG.regSeasonWeeks) || 14, sum = {}, n = {}, name = {};
+    Object.keys(j.lineups).forEach(w => {
+      if (Number(w) > reg) return;
+      const wk = j.lineups[w] || {};
+      Object.keys(wk).forEach(tk => (wk[tk] || []).forEach(p => {
+        if (!p || !p.name || p.points == null || Number(p.points) === 0) return;
+        const k = String(p.name).trim().toLowerCase();
+        sum[k] = (sum[k] || 0) + Number(p.points); n[k] = (n[k] || 0) + 1; name[k] = p.name;
+      }));
+    });
+    const out = {};
+    Object.keys(sum).forEach(k => { if (n[k] >= TRADE_AUTO_MIN_GAMES) out[name[k]] = Math.round((sum[k] / n[k]) * 100) / 100; });
+    if (Object.keys(out).length) { TRADE_AUTO_PPG = out; if (typeof CURRENT_DATA !== "undefined" && CURRENT_DATA) { try { renderTradeAnalyzer(CURRENT_DATA); } catch (e) {} } }
+  })
+  .catch(() => {});
 function tradeLiveIndex(data) {
-  const src = data && data.playerPpg;
+  const pasted = data && data.playerPpg && Object.keys(data.playerPpg).length ? data.playerPpg : null;
+  const src = pasted || TRADE_AUTO_PPG;
   if (!src) return null;
   if (TRADE_LIVE_CACHE && TRADE_LIVE_CACHE.src === src) return TRADE_LIVE_CACHE;
   const key = n => String(n || "").trim().toLowerCase();
@@ -6295,20 +6333,35 @@ function renderKeeperPlanner(data) {
 }
 
 function renderTradeAnalyzer(data) {
+  try { mrEnsureLoaded(); } catch (e) {}
   const liveNote = document.getElementById("ta-live-note");
   if (liveNote) {
     const idx = tradeLiveIndex(data);
     liveNote.style.display = idx && idx.count ? "" : "none";
-    if (idx && idx.count) liveNote.textContent = "Values include in-season points per game for " + idx.count + " players, blended with the preseason ranking.";
+    if (idx && idx.count) liveNote.textContent = "Values include this season's points per game in this league's scoring for " + idx.count + " players" +
+      (data && data.playerPpg && Object.keys(data.playerPpg).length ? " (pasted in Admin)" : " (from Yahoo's weekly results)") + ", blended with " + (typeof MOCK_LEAGUE_RANK_LABEL !== "undefined" ? "the " + MOCK_LEAGUE_RANK_LABEL.replace(/^League-adjusted/, "league-adjusted") + " ranking" : "the preseason ranking") + ".";
   }
   const teamSelA = document.getElementById("ta-team-a");
   const teamSelB = document.getElementById("ta-team-b");
   if (!teamSelA || !teamSelB) return;
-  const teams = data.teams || [];
+  // Current rosters from Yahoo, each player's cost to keep NEXT season worked
+  // out by the Keeper Planner with this league's rules (escalation, waiver
+  // round, trades). Falls back to the saved rosters if Yahoo isn't loaded.
+  let teams = data.teams || [];
+  try {
+    const live = window.SiteTeams && window.SiteTeams.live ? window.SiteTeams.live() : [];
+    if (live && live.length && live.some(t => (t.roster || []).length)) {
+      teams = live.map(t => ({ team: t.team, roster: (t.roster || []).map(p => ({ player: p.player, pos: p.pos, nfl: p.nfl,
+        keeperCost: (window.SiteTeams.keeperCost ? window.SiteTeams.keeperCost(t.team, p.player) : null) })) }));
+    }
+  } catch (e) { teams = data.teams || []; }
+  const keepA = teamSelA.value, keepB = teamSelB.value;
   const options = teams.map(t => "<option value=\"" + t.team + "\">" + t.team + "</option>").join("");
   teamSelA.innerHTML = options;
   teamSelB.innerHTML = options;
   if (teams.length > 1) teamSelB.selectedIndex = 1;
+  if (keepA && teams.some(t => t.team === keepA)) teamSelA.value = keepA;
+  if (keepB && teams.some(t => t.team === keepB)) teamSelB.value = keepB;
 
   function rosterFor(teamName) {
     const t = teams.find(x => x.team === teamName);
@@ -8988,13 +9041,16 @@ function mrInitUI() {
     mrRefreshUI();
   });
   mrRefreshUI();
-  if (!MOCK_RANK_STATE.loaded) {
-    MOCK_RANK_STATE.loaded = true;
-    fetch("data/mock-rankings.json?cb=" + Math.floor(Date.now() / 3600000), { cache: "no-store" })
-      .then(r => r.ok ? r.json() : null)
-      .then(j => { if (j && j.sets) { MOCK_RANK_STATE.sets = j.sets; mrRefreshUI(); } })
-      .catch(() => {});
-  }
+  mrEnsureLoaded();
+}
+// Rankings data used by both the mock draft and the Trade Analyzer.
+function mrEnsureLoaded() {
+  if (MOCK_RANK_STATE.loaded) return;
+  MOCK_RANK_STATE.loaded = true;
+  fetch("data/mock-rankings.json?cb=" + Math.floor(Date.now() / 3600000), { cache: "no-store" })
+    .then(r => r.ok ? r.json() : null)
+    .then(j => { if (j && j.sets) { MOCK_RANK_STATE.sets = j.sets; mrRefreshUI(); if (typeof CURRENT_DATA !== "undefined" && CURRENT_DATA) { try { renderTradeAnalyzer(CURRENT_DATA); } catch (e) {} } } })
+    .catch(() => {});
 }
 function mrAfterStart() {
   const t = document.querySelector(".mockdraft-begin-text");
