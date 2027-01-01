@@ -1,6 +1,6 @@
 {
   "attribution": "Fantasy data provided by Yahoo Fantasy",
-  "updated": "2027-01-01T03:29:02.733Z",
+  "updated": "2027-01-01T03:33:04.678Z",
   "league": {
     "id": "390478",
     "key": "470.l.390478",
@@ -3125,7 +3125,7 @@
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 0,
             "projected": 112.71,
-            "win_probability": 0.33999999999999997
+            "win_probability": 0.35
           },
           {
             "team_key": "470.l.390478.t.7",
@@ -3137,7 +3137,7 @@
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/35978639133_e214fc.jpg",
             "points": 21.4,
             "projected": 121.59,
-            "win_probability": 0.66
+            "win_probability": 0.65
           }
         ]
       },
