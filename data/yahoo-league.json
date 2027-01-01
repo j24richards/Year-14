@@ -1,6 +1,6 @@
 {
   "attribution": "Fantasy data provided by Yahoo Fantasy",
-  "updated": "2027-01-01T03:11:35.997Z",
+  "updated": "2027-01-01T03:22:19.934Z",
   "league": {
     "id": "390478",
     "key": "470.l.390478",
@@ -3125,7 +3125,7 @@
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 0,
             "projected": 112.71,
-            "win_probability": 0.35
+            "win_probability": 0.33999999999999997
           },
           {
             "team_key": "470.l.390478.t.7",
@@ -3135,9 +3135,9 @@
               "Benjamin"
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/35978639133_e214fc.jpg",
-            "points": 19.1,
+            "points": 21.4,
             "projected": 121.59,
-            "win_probability": 0.65
+            "win_probability": 0.66
           }
         ]
       },
@@ -3159,7 +3159,7 @@
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_8_e.png",
             "points": 0,
             "projected": 101.87,
-            "win_probability": 0.59
+            "win_probability": 0.6
           },
           {
             "team_key": "470.l.390478.t.8",
@@ -3171,7 +3171,7 @@
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 2.7,
             "projected": 92.88,
-            "win_probability": 0.41000000000000003
+            "win_probability": 0.4
           }
         ]
       },
@@ -3191,9 +3191,9 @@
               "Rick"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
-            "points": 35.68,
+            "points": 37.16,
             "projected": 127.41,
-            "win_probability": 0.39
+            "win_probability": 0.4
           },
           {
             "team_key": "470.l.390478.t.10",
@@ -3205,7 +3205,7 @@
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_6.png",
             "points": 39.1,
             "projected": 139.05,
-            "win_probability": 0.61
+            "win_probability": 0.6
           }
         ]
       }
