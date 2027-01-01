@@ -1,6 +1,6 @@
 {
   "attribution": "Fantasy data provided by Yahoo Fantasy",
-  "updated": "2027-01-01T04:26:43.380Z",
+  "updated": "2027-01-01T04:33:27.004Z",
   "league": {
     "id": "390478",
     "key": "470.l.390478",
@@ -3125,7 +3125,7 @@
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 0,
             "projected": 112.71,
-            "win_probability": 0.21999999999999997
+            "win_probability": 0.19999999999999996
           },
           {
             "team_key": "470.l.390478.t.7",
@@ -3135,9 +3135,9 @@
               "Benjamin"
             ],
             "logo": "https://yahoofantasysports-res.cloudinary.com/image/upload/t_s192sq/fantasy-logos/35978639133_e214fc.jpg",
-            "points": 38.2,
-            "projected": 121.59,
-            "win_probability": 0.78
+            "points": 42.5,
+            "projected": 121.78,
+            "win_probability": 0.8
           }
         ]
       },
@@ -3158,8 +3158,8 @@
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_8_e.png",
             "points": 0,
-            "projected": 101.87,
-            "win_probability": 0.59
+            "projected": 101.79,
+            "win_probability": 0.6
           },
           {
             "team_key": "470.l.390478.t.8",
@@ -3171,7 +3171,7 @@
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
             "points": 4,
             "projected": 92.88,
-            "win_probability": 0.41000000000000003
+            "win_probability": 0.4
           }
         ]
       },
@@ -3191,9 +3191,9 @@
               "Rick"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_1.png",
-            "points": 50.48,
-            "projected": 127.41,
-            "win_probability": 0.43999999999999995
+            "points": 56.4,
+            "projected": 127.61,
+            "win_probability": 0.49
           },
           {
             "team_key": "470.l.390478.t.10",
@@ -3203,9 +3203,9 @@
               "Tom"
             ],
             "logo": "https://s.yimg.com/cv/apiv2/default/nfl/nfl_6.png",
-            "points": 48.3,
+            "points": 49.3,
             "projected": 139.05,
-            "win_probability": 0.56
+            "win_probability": 0.51
           }
         ]
       }
